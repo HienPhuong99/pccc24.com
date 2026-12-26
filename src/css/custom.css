@@ -64,3 +64,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     .SLIDER-PRODUCT-CT:not(.owl-loaded) > * { flex-basis: calc(20% - 12px); }
     #service-sliders:not(.owl-loaded) > * { flex-basis: calc(25% - 11.25px); }
 }
+
+/* Màn cảm ứng: chạm vào nhãn thì mở danh mục, không rời trang */
+@media (hover: none) { .has-dropdown > a { pointer-events: none; } }
+
+/* Xoay máy tính bảng khi menu đang mở: menu ẩn đi thì trang phải cuộn được */
+@media (min-width: 890px) { body.overflow-hidden { overflow: visible; } }
+
+/* Nút xóa sẵn có của trình duyệt đè lên kính lúp */
+.text-search::-webkit-search-cancel-button { display: none; }
+
+/* Hộp hỗ trợ đang đóng: không nhận tiêu điểm; nút mở có viền khi dùng bàn phím */
+.def-content.unsee { visibility: hidden; }
+.out-circle:has(:focus-visible) { outline: 2px solid #0369a1; outline-offset: 2px; }

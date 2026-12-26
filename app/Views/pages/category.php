@@ -4,7 +4,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('seo') ?>
-<?= seoTags($page_type->name, '', null, 'website', [breadcrumbLd([$page_type->name => url_to('pages.category', $page_type->slug)])]) ?>
+<?= seoTags($page_type->name, '', null, 'website', [breadcrumbLd([$page_type->name => url_to('pages.category', $page_type->slug)])], listText($page_type->name, $pages)) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>

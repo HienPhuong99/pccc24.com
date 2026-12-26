@@ -32956,6 +32956,14 @@
   .toogle-menu-main{
     display: none;
   }
+  @media (max-width: 767.98px) {
+    .toogle-menu-main{
+      display: inline-block;
+    }
+    .sidebar-open .toogle-menu-main{
+      margin-left: 250px;
+    }
+  }
   .w-full{
     width: 100%;
   }

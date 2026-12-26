@@ -4,7 +4,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('seo') ?>
-<?= seoTags('Tin tức phòng cháy chữa cháy', '', null, 'website', [breadcrumbLd(['Tin tức' => url_to('articles.index')]), rowListLd('Tin tức', $articles, 'articles.show')]) ?>
+<?= seoTags('Tin tức phòng cháy chữa cháy', '', null, 'website', [breadcrumbLd(['Tin tức' => url_to('articles.index')]), rowListLd('Tin tức', $articles, 'articles.show')], listText('Tin tức phòng cháy chữa cháy', $articles)) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>

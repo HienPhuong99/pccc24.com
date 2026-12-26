@@ -55,4 +55,12 @@ abstract class BaseController extends Controller
 
         // E.g.: $this->session = \Config\Services::session();
     }
+
+    /** Chuyển hẳn sang URL đúng, giữ tham số quảng cáo (gclid, utm_*...). */
+    protected function moved(string $url)
+    {
+        $query = $this->request->getUri()->getQuery();
+
+        return redirect()->to($url . ($query === '' ? '' : '?' . $query), 301);
+    }
 }

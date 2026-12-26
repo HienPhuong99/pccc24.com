@@ -7,7 +7,7 @@
 <?= seoTags($service_type->name ?? 'Dịch vụ phòng cháy chữa cháy', $service_type->description ?? '', null, 'website', [
     breadcrumbLd(['Dịch vụ' => url_to('services.index')] + (isset($service_type) ? [$service_type->name => url_to('services.category', $service_type->slug)] : [])),
     rowListLd($service_type->name ?? 'Dịch vụ', $services, 'services.show'),
-]) ?>
+], listText($service_type->name ?? 'Dịch vụ phòng cháy chữa cháy', $services)) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>

@@ -74,8 +74,13 @@ $( document ).ready(function(){
 		    }
 		})
 		.catch((error) => {			
-			showError();
-			parse_errors(error.response.data, event.target);	      	   
+			const data = error.response && error.response.data;
+			if (data && data.message) {
+				CustomAlert({ body: data.message, danger: true });
+			} else {
+				showError();
+			}
+			parse_errors(data, event.target);	      	   
 		});	
 	    
 	}); 

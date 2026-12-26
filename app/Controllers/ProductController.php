@@ -30,7 +30,7 @@ class ProductController extends BaseController
         if ($product) {
             // Đổi tên sản phẩm làm đổi slug: chuyển URL cũ về URL mới
             if ($product->slug !== $slug) {
-                return redirect()->to(url_to('products.show', $product->slug, $product->id), 301);
+                return $this->moved(url_to('products.show', $product->slug, $product->id));
             }
 
             $products = $productModel->where('category_id', $product->category_id)->findAll(4, 0);

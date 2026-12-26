@@ -4,7 +4,7 @@ Liên hệ
 <?= $this->endSection() ?>
 
 <?= $this->section('seo') ?>
-<?= seoTags('Liên hệ', '', null, 'website', [breadcrumbLd(['Liên hệ' => current_url()]), ['@type' => 'ContactPage', 'name' => 'Liên hệ', 'url' => current_url(), 'about' => ['@id' => base_url('#doanh-nghiep')]]]) ?>
+<?= seoTags('Liên hệ', '', null, 'website', [breadcrumbLd(['Liên hệ' => current_url()]), ['@type' => 'ContactPage', 'name' => 'Liên hệ', 'url' => current_url(), 'about' => ['@id' => base_url('#doanh-nghiep')]]], 'Liên hệ ' . plain(getSettingKey('company', false)) . '. Điện thoại: ' . getSettingKey('phone', false) . '. Địa chỉ: ' . getSettingKey('address', false)) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>

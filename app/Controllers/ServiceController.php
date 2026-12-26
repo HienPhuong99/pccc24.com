@@ -35,6 +35,9 @@ class ServiceController extends BaseController
         $serviceType    = $serviceTypeModel->where('slug', $slug)->first();
         $serviceModel   = new ServiceModel();
         if ($serviceType) {
+            if ($serviceType->slug !== $slug) {
+                return $this->moved(url_to('services.category', $serviceType->slug));
+            }
             // $services = $serviceModel->where('service_type_id', $serviceType->id)
             //     ->orderBy('id', 'DESC')
             //     ->paginate(20);
@@ -73,7 +76,7 @@ class ServiceController extends BaseController
         }
 
         if ($service->slug !== $slug) {
-            return redirect()->to(url_to('services.show', $service->slug, $service->id), 301);
+            return $this->moved(url_to('services.show', $service->slug, $service->id));
         }
 
         $serviceTypeModel = new ServiceTypeModel();

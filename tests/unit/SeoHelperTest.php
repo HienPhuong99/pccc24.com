@@ -21,6 +21,7 @@ final class SeoHelperTest extends CIUnitTestCase
         $this->assertSame('Bình "4kg" & van', plain("<p>Bình</p><p>&quot;4kg&quot; &amp;&nbsp;\n van</p>"));
         $this->assertSame('&lt;b&gt; &quot;x&quot;', plainEsc('&lt;b&gt; "x"'));
         $this->assertSame('', plain(null));
+        $this->assertSame('Nhà xưởng <300m2: chi phí', plain('Nhà xưởng <300m2: <b>chi phí</b>'));
     }
 
     public function testJsonLdCannotCloseTheScriptTag(): void
@@ -48,6 +49,13 @@ final class SeoHelperTest extends CIUnitTestCase
         $this->assertSame('450000', $ld['offers']['price']);
         $this->assertSame('Mô tả', $ld['description']);
         $this->assertArrayNotHasKey('aggregateRating', $ld);
+    }
+
+    public function testListTextBecomesTheDescriptionOnlyWhenNoneIsSet(): void
+    {
+        $text = listText('Tin tức', [(object) ['name' => 'Bài &amp; một'], (object) ['name' => 'Bài hai']]);
+        $this->assertSame('Tin tức: Bài & một, Bài hai', $text);
+        $this->assertSame('', listText('Tin tức', []));
     }
 
     public function testSpamFilterLetsAdParametersThrough(): void

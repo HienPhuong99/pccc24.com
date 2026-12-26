@@ -5,7 +5,7 @@ RewriteBase /
 RewriteCond %{HTTP_HOST} ^(www\.)?pccc24\.com$ [NC]
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteRule ^(.*)$ https://pccc24.com/$1 [L,NE,R=301]
+RewriteRule ^(.*)$ https://pccc24.com/$1 [L,R=301]
 
 # Bỏ dấu / ở cuối URL, trừ thư mục có thật
 RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} !-d

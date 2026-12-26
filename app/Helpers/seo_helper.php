@@ -3,7 +3,9 @@
 /** HTML hoặc văn bản có thực thể -> một dòng chữ thuần. */
 function plain($html): string
 {
-    $text = html_entity_decode(strip_tags(str_replace('<', ' <', (string) $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    // Dấu < không mở thẻ ("<300m2") phải giữ lại, nếu không strip_tags cắt mất phần sau
+    $html = preg_replace('/<(?![a-z\/!?])/i', '&lt;', (string) $html);
+    $text = html_entity_decode(strip_tags(str_replace('<', ' <', $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
     return trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $text) ?? '');
 }
@@ -27,6 +29,17 @@ function jsonLd(array $data): string
     $json = json_encode(['@context' => 'https://schema.org'] + $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_INVALID_UTF8_SUBSTITUTE);
 
     return '<script type="application/ld+json">' . $json . "</script>\n";
+}
+
+/** "Tên trang: mục 1, mục 2..." làm mô tả cho trang danh sách chưa có mô tả riêng. */
+function listText(string $title, iterable $rows): string
+{
+    $names = [];
+    foreach ($rows as $row) {
+        $names[] = plain($row->name);
+    }
+
+    return $names === [] ? '' : $title . ': ' . implode(', ', $names);
 }
 
 /** @param array $items ['Tên' => 'URL', ...] theo đúng thứ tự đường dẫn hiển thị trên trang */

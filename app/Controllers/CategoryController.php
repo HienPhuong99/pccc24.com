@@ -16,6 +16,9 @@ class CategoryController extends BaseController
         $sorted         = is_string($sorted) && ctype_digit($sorted) ? (int) $sorted : '';
         $category       = $categoryModel->where('slug', $slug)->first();
         if ($category) {
+            if ($category->slug !== $slug) {
+                return $this->moved(url_to('categories.show', $category->slug));
+            }
             $productModel    = new ProductModel();
             $productModelPopular = new ProductModel();
 

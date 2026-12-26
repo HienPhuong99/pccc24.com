@@ -4,7 +4,7 @@ Sản phẩm phòng cháy chữa cháy
 <?= $this->endSection() ?>
 
 <?= $this->section('seo') ?>
-<?= seoTags('Sản phẩm phòng cháy chữa cháy', '', null, 'website', [breadcrumbLd(['Sản phẩm' => url_to('products.index')]), productListLd('Sản phẩm', $products)]) ?>
+<?= seoTags('Sản phẩm phòng cháy chữa cháy', '', null, 'website', [breadcrumbLd(['Sản phẩm' => url_to('products.index')]), productListLd('Sản phẩm', $products)], listText('Sản phẩm phòng cháy chữa cháy', $products)) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>

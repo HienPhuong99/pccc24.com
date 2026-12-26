@@ -58,7 +58,7 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chỉ có trên máy, ch
 
 1. **Sao lưu** mã và cơ sở dữ liệu đang chạy.
 2. Kiểm tra hosting có **PHP 8.2 trở lên** (nên 8.3). Trang thật đang chạy PHP 8.1.34, bản mới không chạy được trên đó.
-   Muốn ở lại PHP 8.1: `git revert` commit "nâng CodeIgniter", rồi chạy `composer install`.
+   Muốn ở lại PHP 8.1: `git revert` commit "nâng CodeIgniter", rồi chạy `composer install`. Đã thử cách này trên PHP 8.1.34: đạt 101/101 kiểm tra chức năng.
 3. Tải lên toàn bộ mã, gồm cả `vendor/`. **Giữ nguyên** trên máy chủ: `.env`, `writable/`, `public/uploads/` (chỉ thêm file `public/uploads/.htaccess`).
 4. Trong cPanel, mục MultiPHP Manager, chọn lại PHP 8.2+ cho tên miền **sau khi** tải lên, vì `.htaccess` trong bản này còn ghi PHP 8.1.
 5. **Xóa trên máy chủ** (tải đè không tự xóa): `public/scan.php`, `public/sitemap.xml`, `public/error_log`, `public/static/jquery-3.5.1.min.js`, `sitemap.xml` và `robots.txt` ở thư mục gốc. Còn `public/sitemap.xml` thì sitemap mới không hiện ra.
@@ -76,7 +76,7 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chỉ có trên máy, ch
 - [ ] Đổi mật khẩu quản trị và cơ sở dữ liệu: mã nguồn cũ có mật khẩu mẫu yếu trong `app/Database/Seeds/Admin.php`, và file `env` ở thư mục gốc có một mật khẩu trông như thật.
 - [ ] Mã đo chuyển đổi Google Ads nằm ở **mọi** trang dịch vụ nên xem trang cũng tính là "liên hệ"; ngoài ra `gtag` chưa được nạp trong mã nguồn. Nên chuyển sang bấm gọi/Zalo qua Tag Manager.
 - [ ] Link TikTok đang trỏ về trang chủ `tiktok.com`, cần link kênh thật.
-- [ ] Viết mô tả riêng cho: Sản phẩm, Dịch vụ, Tin tức, Liên hệ, 3 loại dịch vụ, trang Giới thiệu. Kiểm tra khóa `site_description` trong Cài đặt vì trang chủ thật chưa có mô tả.
+- [ ] Viết mô tả riêng cho: Sản phẩm, Dịch vụ, Tin tức, Liên hệ, 3 loại dịch vụ, và khóa `site_description` (trang chủ) trong Cài đặt. Khi chưa có, trang tự ghép mô tả từ tên các mục đang hiển thị.
 - [ ] Nhập giá cho sản phẩm bán lẻ: chỉ sản phẩm có giá mới có dữ liệu Product cho Google.
 - [ ] Thêm phần hỏi đáp thật (giá nạp bình, thời gian thi công, hồ sơ nghiệm thu) ở trang dịch vụ: đây là phần giúp nhiều nhất cho AEO và GEO.
 - [ ] Mô tả ảnh (`alt`) còn thiếu trong nội dung trang Giới thiệu, sửa trong trình soạn thảo.

@@ -8,13 +8,16 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 
 class PageController extends BaseController
 {
-    public function category($slug): string
+    public function category($slug)
     {
         $pageTypeModel   = new PageTypeModel();
         $pageModel   = new PageModel();
         $pageType = $pageTypeModel->where('slug', $slug)->first();
         if (! $pageType) {
             throw PageNotFoundException::forPageNotFound();
+        }
+        if ($pageType->slug !== $slug) {
+            return $this->moved(url_to('pages.category', $pageType->slug));
         }
         $pages = $pageModel->where('page_type_id', $pageType->id)
             ->where('slug NOT LIKE', 'tac-gia-%')
@@ -34,6 +37,9 @@ class PageController extends BaseController
         $pageTypeModel   = new PageTypeModel();
         $page = $pageModel->where('slug', $slug)->first();
         if ($page) {
+            if ($page->slug !== $slug) {
+                return $this->moved(url_to('pages.show', $page->slug));
+            }
             $pageType = $pageTypeModel->where('id', $page->page_type_id)->first();
             if (! $pageType) {
                 throw PageNotFoundException::forPageNotFound();

@@ -4,7 +4,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('seo') ?>
-<?= seoTags(getSettingKey('site_title', false), getSettingKey('site_description', false)) ?>
+<?= seoTags(getSettingKey('site_title', false), getSettingKey('site_description', false), null, 'website', [], listText(getSettingKey('company', false), getInitCategory())) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>

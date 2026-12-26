@@ -32,7 +32,7 @@ class ArticleController extends BaseController
 
         // Đổi tên bài làm đổi slug: chuyển URL cũ về URL mới
         if ($article->slug !== $slug) {
-            return redirect()->to(url_to('articles.show', $article->slug, $article->id), 301);
+            return $this->moved(url_to('articles.show', $article->slug, $article->id));
         }
 
         $data = [

@@ -48,6 +48,12 @@ $( document ).ready(function(){
 		if ($.lightbox && $.lightbox.close) $.lightbox.close();
 	})
 
+	// Bấm chuột để lại tiêu điểm trong menu: rời chuột thì bỏ, nếu không menu mở mãi (:focus-within)
+	$('.has-dropdown, .itemProduct').on('mouseleave', function(){
+		const el = document.activeElement;
+		if (this.contains(el) && !el.matches(':focus-visible')) el.blur();
+	})
+
 	$("#toggle-menu-ct-mobile").click(function(){
 		$(this).attr('aria-expanded', !$(".menu-ct-mobile").toggleClass('hidden').hasClass('hidden'))
 	})
