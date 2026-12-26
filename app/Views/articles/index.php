@@ -30,13 +30,13 @@
         </div>
 
         <div class="content-body mt-2">
-            <?php foreach ($articles as $article) : ?>
+            <?php foreach ($articles as $i => $article) : ?>
             <div class="sm:flex xs-s:grid gap-5 mt-4 sm:mb-10 xs-s:mb-5 xs-s:border-b sm:border-none xs-s:pb-5 sm:pb-0">
                 <a href="<?= url_to('articles.show', $article->slug, $article->id) ?>"
                     class="sm:w-40 xs-s:w-full min-w-[10rem]" tabindex="-1" aria-hidden="true">
 
                     <?php if ($article->image_url) : ?>
-                    <img src="<?= imagePath($article->image_url) ?>" width="600" height="400" loading="lazy" alt="<?= plainEsc($article->name) ?>" class="h-full w-full rounded object-cover">
+                    <img <?= imageAttrs($article->image_url, '(min-width: 640px) 160px, 100vw') ?> <?= $i ? 'loading="lazy"' : 'fetchpriority="high"' ?> alt="<?= plainEsc($article->name) ?>" class="h-full w-full rounded object-cover">
                     <?php else : ?>
                     <div class="w-full h-24 rounded bg-slate-100 md:block xs-s:hidden"></div>
                     <?php endif ?>

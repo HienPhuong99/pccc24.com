@@ -47,7 +47,7 @@
 
         <div class="content-body mt-2">
             <h1 class="text-2xl mb-4 font-medium"><?= $service->name ?></h1>
-            <?= $service->content ?>
+            <?= contentHtml($service->content) ?>
         </div>
     </div>
 </div>

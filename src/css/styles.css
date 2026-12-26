@@ -107,7 +107,7 @@
   padding-left: 10px;
   color: #fff;
 }
-.popular-label-icon i {
+.popular-label-icon .icon {
   font-size: 22px;
 }
 .popular-label .text {
@@ -131,12 +131,14 @@
   width: 100% !important;
   border-bottom: 2px solid #ebebeb !important;
 }
-.itemProduct:hover {
-  @apply opacity-75;
-}
-.itemProduct:hover .previewProduct,
-.itemProduct:focus-within .previewProduct {
-  display: block;
+@media (hover: hover) {
+  .itemProduct:hover {
+    @apply opacity-75;
+  }
+  .itemProduct:hover .previewProduct,
+  .itemProduct:focus-within .previewProduct {
+    display: block;
+  }
 }
 .previewProduct {
   text-align: center;

@@ -35,11 +35,9 @@
     <?= $this->renderSection('seo') ?>
     <?= siteLd() ?>
     <link rel="icon" href="/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/static/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/fonts/roboto-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
     <link href="<?= mix('/css/app.css'); ?>" rel="stylesheet">
-    <link href="/static/boxicons/css/boxicons.min.css" rel="stylesheet">
     <script>
     let baseUrl = "<?= base_url() ?>";
     </script>
@@ -74,7 +72,7 @@
                         </svg>
                     </button>
                     <a href="/" class="flex items-center">
-                        <img src="<?= esc(getSettingKey('logo')) ?>" alt="<?= getSettingKey('company') ?>" class="logo-desktop" />
+                        <img <?= imageAttrs(getSettingKey('logo'), '(min-width: 890px) 200px, 80px') ?> alt="<?= getSettingKey('company') ?>" class="logo-desktop" />
                     </a>
                 </div>
                 <div class="lg-g:w-3/5 lg-g:block xs-s:hidden">
@@ -171,7 +169,7 @@
                                 class="form-control pl-2 text-search  h-full w-full rounded" />
                             <button aria-label="Tìm kiếm"
                                 class="absolute top-0 right-0 w-9 h-full text-xl text-gray-500 flex items-center justify-center">
-                                <i class='bx bx-search'></i>
+                                <?= icon('search') ?>
                             </button>
                         </div>
                     </form>
@@ -231,14 +229,14 @@
                             </p>
                             <div style="border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;">
                                 <iframe title="Bản đồ"
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4902.871758792556!2d106.7338033114599!3d10.871174557392548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317527bcfca46939%3A0x108ef6acd59f3328!2zQ8O0bmcgdHkgUENDQyBIb8OgbmcgUXXDom4gUGjDoXQ!5e1!3m2!1svi!2s!4v1784104195084!5m2!1svi!2s"
+                                    data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4902.871758792556!2d106.7338033114599!3d10.871174557392548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317527bcfca46939%3A0x108ef6acd59f3328!2zQ8O0bmcgdHkgUENDQyBIb8OgbmcgUXXDom4gUGjDoXQ!5e1!3m2!1svi!2s!4v1784104195084!5m2!1svi!2s"
                                     width="100%"
                                     height="150"
                                     style="border:0; display:block;"
                                     allowfullscreen=""
-                                    loading="lazy"
                                     referrerpolicy="no-referrer-when-downgrade">
                                 </iframe>
+                                <noscript><iframe title="Bản đồ" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4902.871758792556!2d106.7338033114599!3d10.871174557392548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317527bcfca46939%3A0x108ef6acd59f3328!2zQ8O0bmcgdHkgUENDQyBIb8OgbmcgUXXDom4gUGjDoXQ!5e1!3m2!1svi!2s!4v1784104195084!5m2!1svi!2s" width="100%" height="150" loading="lazy" style="border:0"></iframe></noscript>
                             </div>
                         </div>
                     </div>
@@ -266,12 +264,12 @@
 
             <div class="p-2">
                 <a href="/">
-                    <img src="<?= esc(getSettingKey('logo')) ?>" alt="<?= getSettingKey('company') ?>" loading="lazy" />
+                    <img <?= imageAttrs(getSettingKey('logo'), '(min-width: 890px) 200px, 80px') ?> alt="<?= getSettingKey('company') ?>" loading="lazy" />
                 </a>
             </div>
             <form action="<?= url_to("products.search") ?>" role="search" class="p-2 flex gap-2">
                 <input type="search" name="q" placeholder="Tìm kiếm" aria-label="Tìm kiếm sản phẩm" class="border rounded px-2 h-10 w-full min-w-0" />
-                <button aria-label="Tìm kiếm" class="w-10 h-10 shrink-0 text-xl text-gray-500 border rounded"><i class="bx bx-search"></i></button>
+                <button aria-label="Tìm kiếm" class="w-10 h-10 shrink-0 text-xl text-gray-500 border rounded"><?= icon('search', 'inline') ?></button>
             </form>
             <ul class="w-64 mt-1">
 

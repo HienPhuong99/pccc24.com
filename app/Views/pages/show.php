@@ -44,11 +44,19 @@
             background-color: #f8fafc !important;
             background: #f8fafc !important;
         }
+        /* Bảng chỉ dùng để chia cột (không viền): trên điện thoại xếp dọc, ô số liệu xếp hai ô một hàng */
+        @media (max-width: 640px) {
+            .content-body table[border="0"]:is(:has(td[rowspan]), :not(:has(img))),
+            .content-body table[border="0"]:is(:has(td[rowspan]), :not(:has(img))) tbody { display: block; width: 100% !important; height: auto !important; }
+            .content-body table[border="0"]:is(:has(td[rowspan]), :not(:has(img))) tr { display: flex; flex-wrap: wrap; height: auto !important; }
+            .content-body table[border="0"]:is(:has(td[rowspan]), :not(:has(img))) td { flex: 1 1 40%; height: auto !important; }
+            .content-body table[border="0"]:has(td[rowspan]) td { flex-basis: 100%; }
+        }
         </style>
 
         <div class="content-body mt-2">
             <h1 class="text-2xl mb-4 font-medium"><?= $page->name ?></h1>
-            <?= $page->content ?>
+            <?= contentHtml($page->content) ?>
         </div>
     </div>
 </div>

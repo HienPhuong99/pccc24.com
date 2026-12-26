@@ -51,9 +51,9 @@
             <div class="col-span-2">
                 <div class="md:pr-5 xs-s:pr-0">
                     <div class="max-h-[360px] flex items-center justify-center bg-white relative rounded shadow">
-                        <img data-id="lightbox-<?= $product->id ?>" src="<?= imagePath($product->image_url) ?>"
-                            alt="<?= plainEsc($product->name) ?>" fetchpriority="high" class="img-product-responsive max-h-[360px] lightbox"
-                            data-href="<?= imagePath($product->image_url) ?>">
+                        <img data-id="lightbox-<?= $product->id ?>" <?= imageAttrs($product->image_url, '(min-width: 768px) 360px, 100vw') ?>
+                            alt="<?= plainEsc($product->name) ?>" fetchpriority="high" class="img-product-responsive max-h-[360px] object-contain lightbox"
+                            data-href="<?= esc(imagePath($product->image_url)) ?>">
 
                     </div>
 
@@ -100,7 +100,7 @@
                 <div class="product-policy my-5 p-4 rounded bg-white-100">
                     <?php foreach ($product_policies as $product_policy) : ?>
                     <div class="flex items-center gap-2 my-2">
-                        <img src="<?= esc(imagePath($product_policy->image_url)) ?>" class="w-8 h-8" alt="" loading="lazy" />
+                        <img <?= imageAttrs($product_policy->image_url, '32px') ?> class="w-8 h-8" alt="" loading="lazy" />
                         <?= $product_policy->content ?>
                     </div>
                     <?php endforeach ?>
@@ -155,7 +155,7 @@
         <div class="mt-5 border-t pt-4">
             <h2 class="text-2xl">Thông tin sản phẩm</h2>
             <div class="content-body">
-                <?= $product->content ?>
+                <?= contentHtml($product->content, false) ?>
             </div>
         </div>
     </div>

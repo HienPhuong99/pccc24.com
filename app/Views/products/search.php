@@ -18,8 +18,8 @@ Tìm kiếm sản phẩm <?= esc($query) ?>
 
         <div class="content-body mt-2">
             <div class="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-3 xs-s:grid-cols-2 gap-5 mt-5">
-                <?php foreach ($products as $product) : ?>
-                <?= view('products/card', ['item' => $product, 'preview' => false]) ?>
+                <?php foreach ($products as $i => $product) : ?>
+                <?= view('products/card', ['item' => $product, 'preview' => false, 'eager' => $i < 2]) ?>
                 <?php endforeach ?>
             </div>
             <div class="paginate-container mt-5">

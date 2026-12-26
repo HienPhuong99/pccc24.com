@@ -46,12 +46,26 @@ function getSettingKey($key, $escape = true)
     return $value;
 }
 
-function getZaloSupports()
+/** Các kênh liên hệ của hộp hỗ trợ, theo thứ tự sắp trong trang quản trị */
+function getSupports(): array
 {
-    $supportModel = new SupportModel();
-    $supports = $supportModel->where('support_type', 'zalo')->orderBy('sorted', 'ASC')->findAll();
+    static $supports;
 
-    return $supports;
+    return $supports ??= (new SupportModel())->orderBy('sorted', 'ASC')->findAll();
+}
+
+function supportLink($support): string
+{
+    $content = trim((string) $support->content);
+    $number  = preg_replace('/[^\d+]/', '', $content);
+
+    return match ($support->support_type) {
+        'phone'         => 'tel:' . $number,
+        'zalo'          => 'https://zalo.me/' . preg_replace('/[\s.]/', '', $content),
+        'messenger'     => 'https://m.me/' . $content,
+        'mail', 'email' => 'mailto:' . $content,
+        default         => '',
+    };
 }
 
 function getInitCategory()

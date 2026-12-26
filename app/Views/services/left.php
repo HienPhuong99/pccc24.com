@@ -2,7 +2,7 @@
 <div class="flex justify-between items-center">
     <div class="w-full">
         <label class="popular-label popular-label-icon w-full">
-            <i class="bx bx-cog"></i>
+            <?= icon('cog') ?>
             <span class="text">
                 Dịch vụ
             </span>

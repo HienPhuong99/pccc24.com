@@ -38,6 +38,7 @@ class Upload
             $filepath = $newName;
             $data['image_url'] = $filepath;
             $photoModel->insert($data);
+            WebpImage::make($newName);
 
             return $filepath;
         } else {
@@ -54,6 +55,7 @@ class Upload
             $photoModel->delete($photo->id);
             if (realpath('uploads/' . $photoImage))
                 unlink('uploads/' . $photoImage);
+            WebpImage::delete($photoImage);
         }
     }
 }

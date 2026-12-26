@@ -51,7 +51,18 @@ class SpamQueryStringFilter implements FilterInterface
         'zarsrc',       // Zalo
         'msclkid',      // Microsoft/Bing Click ID
         'ref',          // Referral tracking
+        'campaignid',   // ValueTrack của Google Ads khi tắt tự gắn thẻ
+        'adgroupid',
+        'keyword',
+        'matchtype',
+        'device',
+        'network',
+        'creative',
+        'sfnsn',        // Facebook trên di động
     ];
+
+    /** Có một trong các tham số này thì là lượt vào từ quảng cáo hoặc từ công cụ kiểm tra thẻ của Google */
+    private const AD_PARAMS = ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'fbclid', 'ttclid', 'msclkid', 'zarsrc', 'utm_source', 'utm_campaign', 'gtm_debug', 'gtm_preview'];
 
     /**
      * Các prefix spam phổ biến dùng trong query dạng path (không có "=").
@@ -112,6 +123,11 @@ class SpamQueryStringFilter implements FilterInterface
 
         // ── 2. Validate tất cả query parameter keys theo whitelist ──
         parse_str($queryString, $params);
+        // Khách bấm quảng cáo hoặc người kiểm tra thẻ: mẫu theo dõi có thể gắn thêm tham số bất kỳ,
+        // chặn là mất tiền quảng cáo. Trang vẫn có canonical sạch nên không ảnh hưởng SEO.
+        if (array_intersect_key(array_change_key_case($params), array_flip(self::AD_PARAMS))) {
+            return;
+        }
         foreach (array_keys($params) as $key) {
             $lowerKey = strtolower((string) $key);
             if (! str_starts_with($lowerKey, 'utm_') && !in_array($lowerKey, self::ALLOWED_PARAMS, true)) {

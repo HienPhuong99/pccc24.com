@@ -1,12 +1,6 @@
 html, body, * {
     font-family: 'Roboto', sans-serif !important;
 }
-/* Trả lại font cho icon Boxicons (bị rule ép Roboto ở trên phá) */
-.bx, .bx::before,
-[class^="bx-"], [class^="bx-"]::before,
-[class*=" bx-"], [class*=" bx-"]::before {
-    font-family: 'boxicons' !important;
-}
 
 /* Test kích cỡ, màu, H1, H2, H3 */
 
@@ -77,3 +71,23 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 /* Hộp hỗ trợ đang đóng: không nhận tiêu điểm; nút mở có viền khi dùng bàn phím */
 .def-content.unsee { visibility: hidden; }
 .out-circle:has(:focus-visible) { outline: 2px solid #0369a1; outline-offset: 2px; }
+
+/* Số điện thoại trong bài: bấm gọi được, nhìn vẫn như chữ thường */
+.content-body a.tel-text { color: inherit; }
+
+/* Màn thấp (điện thoại xoay ngang): hộp hỗ trợ cuộn bên trong thay vì tràn lên trên */
+.def-content { max-height: calc(100vh - 135px); overflow-y: auto; }
+
+/* Vùng chạm đủ rộng cho ngón tay, hình thức giữ nguyên */
+.menu-mobile li > a, .menu-mobile .li-parent > div > a { display: block; flex: 1; padding: 6px 0; margin: -6px 0; }
+@media (max-width: 890px) {
+    a[href^="tel:"], a[href^="mailto:"], .info-footer a, .footer-link li a, .crumb a { padding-block: 6px; }
+    .footer-link li a, .crumb a { display: inline-block; margin-block: -6px; }
+    .owl-theme .owl-dots .owl-dot { padding-block: 5px; margin-block: -5px; }
+}
+
+/* Ảnh phóng to trên điện thoại dùng hết bề ngang */
+@media (max-width: 768px) {
+    #lightbox-container { padding: 0; }
+    #lightbox-container img { max-width: 100%; }
+}

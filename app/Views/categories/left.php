@@ -4,7 +4,7 @@
     <div class="flex justify-between items-center mb-2">
         <div class="w-full">
             <label class="popular-label popular-label-icon w-full">
-                <i class="bx bxs-hot"></i>
+                <?= icon('hot') ?>
                 <span class="text">
                     Sản phẩm nổi bật
                 </span>
@@ -15,7 +15,7 @@
         <?php foreach ($products_popular as $ph) : ?>
             <a class="w-full flex gap-2 mb-5" href="<?= url_to('products.show',  $ph->slug,  $ph->id) ?>">
                 <div class="min-w-[120px] w-[120px] border rounded">
-                    <img class="w-full max-h-full rounded" src="<?= imagePath($ph->image_url) ?>" alt="" loading="lazy" />
+                    <img class="w-full max-h-full rounded" <?= imageAttrs($ph->image_url, '120px') ?> alt="" loading="lazy" />
                 </div>
                 <div class="">
                     <div class="limit-line limit-line-3 text-base mb-2">

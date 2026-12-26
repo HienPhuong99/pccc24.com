@@ -31,13 +31,14 @@ class PageController extends BaseController
         return view('pages/category', $data);
     }
 
-    public function show($slug)
+    public function show($slug, ...$extra)
     {
         $pageModel   = new PageModel();
         $pageTypeModel   = new PageTypeModel();
         $page = $pageModel->where('slug', $slug)->first();
         if ($page) {
-            if ($page->slug !== $slug) {
+            // $extra: địa chỉ cũ có phần thừa phía sau
+            if ($page->slug !== $slug || $extra !== []) {
                 return $this->moved(url_to('pages.show', $page->slug));
             }
             $pageType = $pageTypeModel->where('id', $page->page_type_id)->first();

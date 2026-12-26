@@ -1,5 +1,3 @@
-import { createRoot } from "react-dom/client";
-import ProductPreview from './reactjs/components/products/ProductPreview.js'
 // Hàm lấy số hình của slider
 window.getInfo = function(event){
   var element = event.target;         
@@ -499,19 +497,37 @@ window.makeArraySlider = (lists, perChunk) => {
 }
 
 // Xem nhanh sản phẩm
-let previewRoot = null;
 window.previewProduct = (id) => {
-  axios.get(`/v1/products/${id}`)
-  .then(({data}) => {
+  $.getJSON(`/v1/products/${id}`).done((product) => {
     if(window.innerWidth <= 768){
-      window.location.href = routePath('products.show', data);
+      window.location.href = routePath('products.show', product);
       return;
     }
-    previewRoot = previewRoot || createRoot(document.getElementById('ProductPreviewApp'));
-    previewRoot.render(<ProductPreview product={data}/>);
+    const text = (value) => $('<i>').text(value).html().replaceAll('"', '&quot;');
+    const field = (label, value) => value ? `<div><span class="mr-1">${label}:</span><span class="text-base text-slate-900">${text(value)}</span></div>` : '';
+    $('#ProductPreviewApp').html(`
+      <button type="button" aria-label="Đóng" onclick="closePreview()" class="rounded-full border bg-slate-100 cursor-pointer hover:text-white hover:bg-amber-200 flex items-center justify-center p-2 absolute -top-5 -right-5 z-20">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="p-5 max-h-full">
+        <div class="grid grid-cols-4 max-h-full">
+          <div class="col-span-2 max-h-full">
+            <div class="w-full flex items-center justify-center h-full pr-4">
+              <img class="preview-image" src="${text(imagePath(product.image_url))}" alt="${text(product.name)}">
+            </div>
+          </div>
+          <div class="col-span-2">
+            <h2 class="text-xl"><a href="${routePath('products.show', product)}">${text(product.name)}</a></h2>
+            <div class="text-slate-400 mt-2 flex gap-4">${field('Mã sản phẩm', product.product_code)}${field('Xuất xứ', product.origin)}</div>
+            <div class="flex mt-3"><span class="text-amber-600 text-lg py-2">${priceProduct(product.price)}</span></div>
+            <div class="custom-scroll-bar overflow-auto content-preview mt-4"><div>${product.content ?? ''}</div></div>
+          </div>
+        </div>
+      </div>`);
     $("#preview-box").removeClass('hidden')
   })
 }
+
 window.closePreview = () => {
   $("#preview-box").addClass('hidden')
 }
@@ -522,6 +538,7 @@ window.hideFilter = () => {
 }
 
 window.closeMenu = () => {
+  if (window.menuWatcher) { menuWatcher.destroy(); menuWatcher = null; }
   $('.menu-mobile').addClass('hidden')
   $('body').removeClass('overflow-hidden')
   $('.show-menu').attr('aria-expanded', false).trigger('focus')

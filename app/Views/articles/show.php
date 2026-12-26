@@ -44,7 +44,7 @@
 
         <div class="content-body mt-2">
             <h1 class="text-2xl mb-4 font-medium"><?= $article->name ?></h1>
-            <?= $article->content ?>
+            <?= contentHtml($article->content) ?>
         </div>
     </div>
 </div>

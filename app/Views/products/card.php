@@ -1,11 +1,11 @@
 <?php /** Ô sản phẩm dùng chung cho trang chủ, danh mục, tìm kiếm */ ?>
-<div class="rounded h-72 pt-2 bg-white shadow relative itemProduct">
+<div class="rounded h-[312px] pt-2 bg-white shadow relative itemProduct">
     <a class="w-full" href="<?= url_to('products.show', $item->slug, $item->id) ?>">
         <div class="h-44 w-full mx-auto flex items-center justify-center">
-            <img class="h-full !w-auto max-w-full object-contain" src="<?= esc(imagePath($item->image_url)) ?>" alt="<?= plainEsc($item->name) ?>" loading="lazy" />
+            <img class="h-full !w-auto max-w-full object-contain" <?= imageAttrs($item->image_url, '(min-width: 1000px) 230px, (min-width: 680px) 30vw, 45vw') ?> alt="<?= plainEsc($item->name) ?>" <?= empty($eager) ? 'loading="lazy"' : 'fetchpriority="high"' ?> />
         </div>
         <div class="grid gap-1 text-center px-2 mt-3">
-            <span class="limit-line limit-line-2 h-12 text-base">
+            <span class="limit-line limit-line-3 h-[72px] text-base">
                 <?= $item->name ?>
             </span>
             <span class="text-base text-amber-600">

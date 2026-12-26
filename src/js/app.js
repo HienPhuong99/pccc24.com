@@ -1,15 +1,5 @@
-window.axios = require('axios');
 import 'owl.carousel';
 import './function.js';
-import './custom-alert.js';
-import './custom-confirm.js';
-//import './reactjs/components/footer/FooterApp.jsx'
-//import './reactjs/components/carts/CartIndexApp.jsx'
-//import './reactjs/components/checkout/CheckoutIndexApp.jsx'
-import './reactjs/components/search/SortSearch.jsx'
-//import './reactjs/components/auth/Auth.jsx'
-//import './reactjs/components/ads/AdApp.jsx'
-import './reactjs/components/support/SupportApp.jsx'
 $( document ).ready(function(){
 	$(window).on('scroll', function () {
 		var scroll = $(window).scrollTop();
@@ -40,6 +30,18 @@ $( document ).ready(function(){
 		$('.menu-mobile').removeClass('hidden').find('a, button').first().trigger('focus');
 		$('body').addClass('overflow-hidden');
 		$(this).attr('aria-expanded', true);
+		// Nút Quay lại của Android đóng menu thay vì rời trang
+		if (window.CloseWatcher) {
+			window.menuWatcher = new CloseWatcher();
+			menuWatcher.onclose = () => { window.menuWatcher = null; closeMenu(); }
+		}
+	})
+	// Trình duyệt giữ nguyên trang khi bấm Quay lại: đóng những gì đang mở dở
+	window.addEventListener('pageshow', (e) => {
+		if (!e.persisted) return;
+		if (!$('.menu-mobile').hasClass('hidden')) closeMenu();
+		closePreview();
+		$('.sort-close').trigger('click');
 	})
 	$(document).on('keydown', (e) => {
 		if (e.key !== 'Escape') return;
@@ -268,75 +270,26 @@ $( document ).ready(function(){
 
 	// Tên cho nút băng chuyền; bảng cuộn ngang dùng được bằng bàn phím
 	$('.owl-dots').each((_, box) => $(box).children().each((i, el) => $(el).attr('aria-label', `Ảnh ${i + 1}`)))
-	$('.owl-prev').attr('aria-label', 'Trước')
-	$('.owl-next').attr('aria-label', 'Sau')
+	$('.owl-prev').attr('aria-label', 'Trước').removeAttr('role')
+	$('.owl-next').attr('aria-label', 'Sau').removeAttr('role')
 	$('.content-body').filter((_, el) => el.scrollWidth > el.clientWidth).attr('tabindex', 0)
 
-	$(".formAjax").on('submit', function(event) {
-	  event.preventDefault();
-	  var action = $(this).attr('action');
-	  var formData = new FormData(event.target);
-	  axios.post(action,
-			formData
-		)
-		.then((response)=>{
-				if(response.data.redirect){
-					let ms = "Thành công"
-					if(response.data.message){
-						ms = response.data.message;
-					}
-						let conf = {
-                title: false,
-                body: ms,
-                btn_yes: false,
-                classname: 'popup-alert',
-                has_overlay: false
-            }
-            CustomAlert(conf, (confirm, element) => {
-                window.location.href = response.data.redirect;
-            })
-		    } 
-		    else if(response.data.reload){
-		    	window.location.reload();
-		    }
+	// Sắp xếp sản phẩm trong danh mục
+	const toggleSort = (box, open) => box.find('.sort-box').toggleClass('hidden', !open).end().children('button').attr('aria-expanded', open)
+	$('.SortSearch > button').on('click', function(){
+		const box = $(this).parent();
+		toggleSort(box, box.find('.sort-box').hasClass('hidden'))
+	})
+	$('.sort-close').on('click', function(){ toggleSort($(this).closest('.SortSearch'), false) })
+	$('[data-sort]').on('click', function(){
+		window.location.href = removeUrlParam('page', replaceUrlParam('sorted', this.dataset.sort))
+	})
 
-		    else{
-		      	remove_errors();
-		      	let message = 'Thành công';
-		      	if (response.data.message){
-		        	message = response.data.message;	        
-		      	}
-		      	
-		      	let conf = {            
-			        title: "Thông báo",
-			        body: message,
-			      };
-
-			      CustomAlert(conf);	
-		    }
-		})
-		.catch((error) => {				
-			parse_errors(error.response.data, event.target);	      	   
-		});	
-	    
-	}); 
-
-	$('.qty-down').click(function(e) {
-		e.preventDefault();
-		var $quantity = $(this).parents(".quantity-box").find(".quantity")
-	    var q = $quantity.val();
-	    q = parseInt(q) - 1;
-	    q = q < 1 ? 1 : q;
-	    $quantity.val(q);
-	    $quantity.trigger('change');
-	});
-
-	$('.qty-up').click(function(e) {
-		e.preventDefault();
-		var $quantity = $(this).parents(".quantity-box").find(".quantity")
-	    var q = $quantity.val();
-	    q = parseInt(q) + 1;
-	    $quantity.val(q);
-	    $quantity.trigger('change');
-	});
+	// Bản đồ ở chân trang chỉ tải khi khách cuộn gần tới
+	const maps = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+		if (!isIntersecting) return;
+		target.src = target.dataset.src;
+		maps.unobserve(target);
+	}), { rootMargin: '300px' })
+	$('iframe[data-src]').each((_, el) => maps.observe(el))
 })

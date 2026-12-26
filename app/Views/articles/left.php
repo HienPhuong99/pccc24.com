@@ -3,7 +3,7 @@
     <div class="flex justify-between items-center mb-2">
         <div class="w-full">
             <label class="popular-label popular-label-icon w-full">
-                <i class="bx bxs-hot"></i>
+                <?= icon('hot') ?>
                 <span class="text">
                     Tin nổi bật
                 </span>
@@ -15,7 +15,7 @@
             <a class="block w-full bg-white shadow-sm overflow-hidden mb-5 border hover:opacity-90 transition-opacity" style="border-radius: 6px;" href="<?= url_to('articles.show',  $pa->slug,  $pa->id) ?>">
                 
                 <div class="w-full h-44 overflow-hidden bg-slate-100" style="border-top-left-radius: 6px; border-top-right-radius: 6px;">
-                    <img class="w-full h-full object-cover" style="border-top-left-radius: 6px; border-top-right-radius: 6px;" src="<?= imagePath($pa->image_url) ?>" width="600" height="400" loading="lazy" alt="" />
+                    <img class="w-full h-full object-cover" style="border-top-left-radius: 6px; border-top-right-radius: 6px;" <?= imageAttrs($pa->image_url, '300px') ?> loading="lazy" alt="" />
                 </div>
                 
                 <div class="p-3 pt-1 text-center">

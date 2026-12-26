@@ -48,6 +48,7 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chỉ có trên máy, ch
 - [x] Dùng được bằng bàn phím và trình đọc màn hình.
 - [x] Không chặn hiển thị vì JS; bộ nhớ đệm dài cho CSS/JS có mã phiên bản.
 - [x] Menu quản trị mở được trên điện thoại và máy tính bảng.
+- [x] Tăng tốc và sửa giao diện di động trên dữ liệu thật: xem mục 8.
 
 ## 5. Kiểm thử
 
@@ -73,7 +74,12 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chỉ có trên máy, ch
 5. `.htaccess` trong bản này đã ghi sẵn `ea-php83`. **Hosting không có PHP 8.3 thì phải sửa 2 chỗ `ea-php83`** ở cuối `.htaccess` thành bản đang chọn (ví dụ `ea-php84`, cũng đã thử đạt) trước khi tải lên, nếu không máy chủ có thể trả mã PHP ra dạng chữ.
 6. **Xóa trên máy chủ** (tải đè không tự xóa): `public/scan.php`, `public/sitemap.xml`, `public/error_log`, `public/static/jquery-3.5.1.min.js`, `sitemap.xml` và `robots.txt` ở thư mục gốc. Còn `public/sitemap.xml` thì sitemap mới không hiện ra.
 7. Mở thử trang chủ, một sản phẩm, một bài viết, `/san-pham`, `/sitemap.xml`, `/llms.txt`, đăng nhập quản trị (phải đăng nhập lại một lần), lưu thử một bài.
-8. Trong Google Search Console, gửi lại `https://pccc24.com/sitemap.xml`.
+8. **Tạo ảnh WebP cho ảnh đang có** (một lần, khoảng 5 phút, thêm khoảng 140 MB). Trong cPanel, mở Terminal, hoặc Cron Jobs đặt chạy một lần rồi xóa, với lệnh:
+   ```bash
+   cd ~/public_html && /usr/local/bin/ea-php83 spark anh:webp
+   ```
+   Lệnh không đổi ảnh gốc và chạy lại bao nhiêu lần cũng được. Chưa chạy thì trang vẫn đúng, chỉ là còn dùng ảnh gốc nặng. Ảnh tải lên sau này tự có bản WebP. Muốn bỏ: xóa thư mục `public/uploads/_w`.
+9. Trong Google Search Console, gửi lại `https://pccc24.com/sitemap.xml`.
 
 **Nếu phải ở lại PHP 8.1**, chạy lần lượt trên máy trước bước 4. Lệnh đầu báo 2 xung đột là đúng dự kiến:
 
@@ -118,10 +124,53 @@ Hằng ngày:
 ## 7. Việc cần chủ trang quyết định
 
 - [ ] Đổi mật khẩu quản trị và cơ sở dữ liệu: mã nguồn cũ có mật khẩu mẫu yếu trong `app/Database/Seeds/Admin.php`, và file `env` ở thư mục gốc có một mật khẩu trông như thật.
-- [ ] Mã đo chuyển đổi Google Ads nằm ở **mọi** trang dịch vụ nên xem trang cũng tính là "liên hệ"; ngoài ra `gtag` chưa được nạp trong mã nguồn. Nên chuyển sang bấm gọi/Zalo qua Tag Manager.
+- [ ] Đo chuyển đổi Google Ads theo cú bấm gọi/Zalo: xem mục 8, việc quan trọng nhất cho quảng cáo.
 - [ ] Link TikTok đang trỏ về trang chủ `tiktok.com`, cần link kênh thật.
 - [ ] Viết mô tả riêng cho: Sản phẩm, Dịch vụ, Tin tức, Liên hệ, 3 loại dịch vụ, và khóa `site_description` (trang chủ) trong Cài đặt. Khi chưa có, trang tự ghép mô tả từ tên các mục đang hiển thị.
 - [ ] Nhập giá cho sản phẩm bán lẻ: chỉ sản phẩm có giá mới có dữ liệu Product cho Google.
 - [ ] Thêm phần hỏi đáp thật (giá nạp bình, thời gian thi công, hồ sơ nghiệm thu) ở trang dịch vụ: đây là phần giúp nhiều nhất cho AEO và GEO.
 - [ ] Mô tả ảnh (`alt`) còn thiếu trong nội dung trang Giới thiệu, sửa trong trình soạn thảo.
 - [ ] Màu chữ cam ở giá và chữ trắng trên nền đỏ chưa đạt độ tương phản khuyến nghị; giữ nguyên vì yêu cầu giữ phong cách.
+
+## 8. Tốc độ, di động và quảng cáo (đo trên dữ liệu thật)
+
+### Kết quả đo
+
+Lighthouse 13.9.1, giả lập điện thoại mạng 4G chậm, trên máy, mỗi trang đo 3 lần lấy số giữa. Đã chặn thẻ Google để không làm bẩn số liệu quảng cáo, nên điểm trên trang thật sẽ thấp hơn một chút.
+
+| Trang | Điểm trước | Điểm sau | Ảnh/chữ lớn nhất hiện sau | Dung lượng |
+|---|---|---|---|---|
+| Trang chủ | 74 | 98 | 13,8 s → 2,1 s | 8.016 → 602 KB |
+| Sản phẩm | 76 | 100 | 6,8 s → 1,1 s | 5.445 → 351 KB |
+| Danh mục Bình chữa cháy | 86 | 100 | 4,0 s → 1,1 s | 5.239 → 311 KB |
+| Chi tiết sản phẩm 402 | 96 | 100 | 2,6 s → 1,5 s | 907 → 195 KB |
+| Tin tức | 85 | 99 | 4,2 s → 2,0 s | 3.634 → 653 KB |
+| Bài viết 142 | 89 | 100 | 1,6 s → 0,9 s | 3.129 → 234 KB |
+| Dịch vụ | 84 | 99 | 4,5 s → 2,2 s | 9.039 → 643 KB |
+
+### Đã làm
+
+- [x] Ảnh WebP nhiều cỡ, trình duyệt tự chọn cỡ vừa màn hình. Địa chỉ ảnh gốc, ảnh chia sẻ và dữ liệu cho Google giữ nguyên. So với ảnh gốc: độ giống trung bình 0,99 trên 1.
+- [x] Mọi ảnh, kể cả trong bài viết, có sẵn chiều rộng và cao nên trang không nhảy khi đang tải.
+- [x] JavaScript trang khách từ 89 KB còn 17 KB (đã nén): bỏ React và axios, hình thức giữ nguyên.
+- [x] Phông Roboto đặt ngay trên máy chủ, 4 biểu tượng vẽ thẳng thay cho cả bộ phông biểu tượng.
+- [x] Bản đồ chỉ tải khi khách cuộn gần tới. Bấm Quay lại thì trang cũ hiện ngay.
+- [x] Bấm quảng cáo có thêm tham số theo dõi lạ không còn ra trang 404; Google Tag Assistant dùng được.
+- [x] Số điện thoại công ty trong bài viết và sản phẩm bấm gọi được. Link Zalo và email trong hộp hỗ trợ hết sai.
+- [x] Tìm "bình co2", "bình 4kg" ra đúng sản phẩm (trước đây trống).
+- [x] Di động: tên sản phẩm hiện 3 dòng để thấy dung tích, cả hàng menu bấm được, hộp hỗ trợ không tràn khi xoay ngang, ảnh phóng to hết bề ngang, trang Giới thiệu hết bị ép cột.
+
+### Đề xuất tiếp, xếp theo lợi ích
+
+Chưa làm vì cần chủ trang, IT hoặc người chạy quảng cáo quyết định.
+
+1. **Đo cú bấm gọi và Zalo trong Tag Manager.** Mã chuyển đổi hiện đặt ở trang dịch vụ không ghi được gì vì `gtag` chưa được nạp; nếu sau này nạp `gtag` thì mỗi lượt *xem* trang dịch vụ lại bị tính là một liên hệ. Cách làm, theo thứ tự:
+   - Trong Tag Manager, tạo thẻ Google Ads Conversion: ID `17975864228`, nhãn `_paGCOL60P8bEKTXx_tC`, cùng thẻ Conversion Linker cho mọi trang.
+   - Hai trình kích hoạt kiểu "Click - Just Links": Click URL bắt đầu bằng `tel:`, và Click URL khớp `zalo\.me|m\.me`.
+   - Thử bằng chế độ Preview, xong mới xóa đoạn mã trong `app/Views/services/show.php`.
+   - Kiểm tra trước trong Tag Manager xem đã có thẻ nào như vậy chưa, để không đếm hai lần.
+2. **Nút gọi ở đầu trang trên di động.** Màn hình đầu hiện có 2 nút Zalo nhưng muốn gọi phải bấm hai lần. Góc phải đầu trang đang trống, đủ chỗ cho một nút gọi.
+3. **Bật LiteSpeed Cache cho khách chưa đăng nhập**, giữ khoảng 5 phút. Máy chủ thật đang chạy LiteSpeed nên không cần đổi hosting. Phải loại trừ `/admin`, và nên để IT bật.
+4. **Thay ảnh sản phẩm in chữ "Hết hàng"** nếu hàng đã về, hoặc xếp các sản phẩm đó xuống cuối. Tìm "bình" hiện ra toàn ảnh này trước.
+5. **Rà lại số thẻ trong Tag Manager.** Sau khi tối ưu, thẻ quảng cáo là phần nặng còn lại; bỏ thẻ không còn dùng thì nhanh hơn mà không mất số liệu.
+6. **Viết mô tả ảnh (`alt`)** cho ảnh trong bài: giúp Google Hình ảnh, không ảnh hưởng tốc độ.

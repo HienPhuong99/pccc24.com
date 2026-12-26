@@ -75,7 +75,11 @@ class ProductController extends BaseController
         $productModel   = new ProductModel();
         $query          = $this->request->getGet('q');
         $query          = is_string($query) ? trim($query) : '';
-        $products       = $productModel->like('name', $query)->paginate(20);
+        // Tìm theo từng từ: "bình co2" ra cả "Bình chữa cháy khí CO2"
+        foreach (preg_split('/\s+/u', $query, 10, PREG_SPLIT_NO_EMPTY) ?: [] as $word) {
+            $productModel->like('name', $word);
+        }
+        $products       = $productModel->paginate(20);
         $productPopulars = $productModel->where('popular', 1)->findAll(5, 0);
 
         $data = [

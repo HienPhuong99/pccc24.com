@@ -7,7 +7,7 @@ Không tìm thấy trang
 
 <div class="flex justify-center gap-10 mt-4">
     <div class="border rounded p-3 flex items-center text-red-pccc text-xl text-center">
-        <i class='bx bx-error-alt mr-2'></i>
+        <?= icon('error', 'mr-2') ?>
         <h1>Không tìm thấy dữ liệu</h1>
     </div>
 </div>

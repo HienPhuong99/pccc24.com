@@ -42,7 +42,7 @@
         <div class="main-slider w-full lg-g:w-4/5">
             <div class="sliders owl-carousel owl-theme owl-has-dot" id="sliders">
                 <?php foreach ($sliders as $i => $slider) : ?>
-                    <img src="<?= esc(imagePath($slider->image_url)) ?>" class="ad-slider" alt="<?= plainEsc($slider->name) ?>" <?= imageSize($slider->image_url) ?> <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
+                    <img <?= imageAttrs($slider->image_url, '(min-width: 890px) 80vw, 100vw') ?> class="ad-slider" alt="<?= plainEsc($slider->name) ?>" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
                 <?php endforeach ?>
             </div>
         </div>
@@ -59,7 +59,7 @@
                         <?php if ($policy->url) : ?>
                             <a href="<?= $policy->url ?>" class="flex items-center gap-4">
                                 <div class="!w-12 min-w-[3rem]">
-                                    <img src="<?= imagePath($policy->image_url) ?>" alt="" loading="lazy" class="w-12">
+                                    <img <?= imageAttrs($policy->image_url, '48px') ?> alt="" loading="lazy" class="w-12">
                                 </div>
                                 <div>
                                     <p class="text-lg text-gray-800 uppercase"><?= $policy->name ?></p>
@@ -69,7 +69,7 @@
                         <?php else : ?>
                             <div class="flex items-center gap-4">
                                 <div class="!w-12 min-w-[3rem]">
-                                    <img src="<?= imagePath($policy->image_url) ?>" alt="" loading="lazy" class="w-12">
+                                    <img <?= imageAttrs($policy->image_url, '48px') ?> alt="" loading="lazy" class="w-12">
                                 </div>
                                 <div>
                                     <p class="text-lg text-gray-800 uppercase"><?= $policy->name ?></p>
@@ -100,7 +100,7 @@
                         <a href="<?= $ct2->url ?>" class="flex-1 grid items-start justify-center gap-2">
                             <div
                                 class="bg-violet-200 lg:w-[150px] lg:h-[150px] md:w-[120px] xs-s:w-[100px] md:h-[120px] xs-s:h-[100px] xs:w-[110px] xs:h-[110px] support-images rounded-full relative overflow-hidden flex items-center justify-center mx-auto">
-                                <img src="<?= imagePath($ct2->image_url) ?>" alt="" loading="lazy"
+                                <img <?= imageAttrs($ct2->image_url, '150px') ?> alt="" loading="lazy"
                                     class="max-w-[100%]  object-contain">
                                 <span><?= $ct2->description ?></span>
                             </div>
@@ -164,7 +164,7 @@
             <a href="<?= url_to('articles.show', $article->slug, $article->id) ?>" class="col-span-1 grid">
                 <div class="md:h-48 xs-s:h-32">
                     <?php if ($article->image_url) : ?>
-                        <img src="<?= imagePath($article->image_url) ?>" width="600" height="400" loading="lazy" alt="<?= plainEsc($article->name) ?>" class="h-full w-full object-cover">
+                        <img <?= imageAttrs($article->image_url, '(min-width: 768px) 25vw, 50vw') ?> loading="lazy" alt="<?= plainEsc($article->name) ?>" class="h-full w-full object-cover">
                     <?php endif ?>
                 </div>
                 <h2 class="mt-4 limit-line limit-line-2 h-[50px] text-blue text-base font-medium">
