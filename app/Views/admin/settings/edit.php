@@ -23,12 +23,12 @@
                 <label for="name">
                     Setting Label
                 </label>
-                <input type="text" name="setting_label" class="form-control required" id="setting_label" value="<?= $setting->setting_label ?>">
-                <input type="hidden" name="setting_key" value="<?= $setting->setting_key ?>">
+                <input type="text" name="setting_label" class="form-control required" id="setting_label" value="<?= esc($setting->setting_label) ?>">
+                <input type="hidden" name="setting_key" value="<?= esc($setting->setting_key) ?>">
             </div>
             <div class="form-group">
                 <label>Setting Value</label>
-                <textarea name="setting_value" class="form-control required <?= $setting->is_html == 1 ? "editor" : "" ?>" id="setting_value"><?= $setting->setting_value ?></textarea>
+                <textarea name="setting_value" class="form-control required <?= $setting->is_html == 1 ? "editor" : "" ?>" id="setting_value"><?= esc($setting->setting_value) ?></textarea>
             </div>
         </div>
         <!-- /.card-body -->

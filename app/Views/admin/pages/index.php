@@ -27,12 +27,12 @@
             <tr id="item-<?= $page->id ?>">
                 <td class="text-center"><?= $key + 1 ?></td>
                 <td>
-                    <?= $page->name ?>
+                    <?= esc($page->name) ?>
                 </td>
                 <td>
-                    <?= $page->category_name ?>
+                    <?= esc($page->category_name) ?>
                 </td>
-                <td><?= $page->description ?></td>
+                <td><?= esc(strip_tags((string) $page->description)) ?></td>
                 <td>
                     <?= $page->created_at ?>
                 </td>

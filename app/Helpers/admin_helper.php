@@ -14,9 +14,9 @@ if (!function_exists('settingValue')) {
     function settingValue($value)
     {
         if (str_contains($value, 'uploads')) {
-            return "<img src=" . $value . " >";
+            return '<img src="' . esc($value, 'attr') . '" alt="">';
         }
-        return $value;
+        return esc(strip_tags((string) $value));
     }
 }
 

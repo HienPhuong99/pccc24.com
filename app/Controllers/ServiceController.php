@@ -29,7 +29,7 @@ class ServiceController extends BaseController
         return view('services/index', $data);
     }
 
-    public function category($slug): string
+    public function category($slug)
     {
         $serviceTypeModel = new ServiceTypeModel();
         $serviceType    = $serviceTypeModel->where('slug', $slug)->first();
@@ -59,7 +59,7 @@ class ServiceController extends BaseController
 
             return view('services/index', $data);
         } else {
-            return view('errors/notfound');
+            throw PageNotFoundException::forPageNotFound();
         }
     }
 

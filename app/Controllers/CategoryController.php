@@ -4,7 +4,7 @@ namespace App\Controllers;
 
 use App\Models\CategoryModel;
 use App\Models\ProductModel;
-use CodeIgniter\Database\BaseBuilder;
+use CodeIgniter\Exceptions\PageNotFoundException;
 
 class CategoryController extends BaseController
 {
@@ -12,7 +12,8 @@ class CategoryController extends BaseController
     public function show($slug)
     {
         $categoryModel  = new CategoryModel();
-        $sorted         = $this->request->getVar('sorted') ?? '';
+        $sorted         = $this->request->getGet('sorted');
+        $sorted         = is_string($sorted) && ctype_digit($sorted) ? (int) $sorted : '';
         $category       = $categoryModel->where('slug', $slug)->first();
         if ($category) {
             $productModel    = new ProductModel();
@@ -50,7 +51,7 @@ class CategoryController extends BaseController
 
             return view('categories/show', $data);
         } else {
-            return view('errors/notfound');
+            throw PageNotFoundException::forPageNotFound();
         }
     }
 }

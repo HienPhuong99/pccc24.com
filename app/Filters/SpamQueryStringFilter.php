@@ -32,13 +32,23 @@ class SpamQueryStringFilter implements FilterInterface
         'page_type',    // Lọc loại trang (admin)
 
         // ── Marketing / Tracking parameters ───────────────
-        'utm_source',
-        'utm_medium',
-        'utm_campaign',
-        'utm_term',
-        'utm_content',
+        // (mọi khóa bắt đầu bằng utm_ đều được phép, xem before())
         'fbclid',       // Facebook Click ID
+        'mibextid',     // Facebook app
+        'igsh',         // Instagram
+        'igshid',
         'gclid',        // Google Click ID
+        'gclsrc',
+        'dclid',
+        'gbraid',       // Google Ads (iOS)
+        'wbraid',
+        'gad_source',   // Google Ads tự gắn thẻ
+        'gad_campaignid',
+        'srsltid',      // Google Merchant Center
+        '_gl',          // Google Analytics liên miền
+        '_ga',
+        'ttclid',       // TikTok
+        'zarsrc',       // Zalo
         'msclkid',      // Microsoft/Bing Click ID
         'ref',          // Referral tracking
     ];
@@ -103,8 +113,8 @@ class SpamQueryStringFilter implements FilterInterface
         // ── 2. Validate tất cả query parameter keys theo whitelist ──
         parse_str($queryString, $params);
         foreach (array_keys($params) as $key) {
-            $lowerKey = strtolower($key);
-            if (!in_array($lowerKey, self::ALLOWED_PARAMS, true)) {
+            $lowerKey = strtolower((string) $key);
+            if (! str_starts_with($lowerKey, 'utm_') && !in_array($lowerKey, self::ALLOWED_PARAMS, true)) {
                 throw PageNotFoundException::forPageNotFound();
             }
         }

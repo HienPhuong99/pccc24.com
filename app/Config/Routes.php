@@ -12,7 +12,6 @@ $routes->post('admin/login', 'Admin\AuthController::saveLogin');
 $routes->group('admin', ['filter' => 'auth-admin', 'namespace' => 'App\Controllers\Admin'], static function ($routes) {
     $routes->get('/', 'AdminController::index');
     $routes->get('logout', 'AuthController::logout');
-    $routes->resource('users', ['controller' => 'UserController']);
     $routes->resource('categories', ['controller' => 'CategoryController']);
     $routes->resource('products', ['controller' => 'ProductController']);
     $routes->resource('services', ['controller' => 'ServiceController']);
@@ -35,26 +34,25 @@ $routes->group('admin', ['filter' => 'auth-admin', 'namespace' => 'App\Controlle
 $routes->group('v1', ['namespace' => 'App\Controllers\V1'], static function ($routes) {
     $routes->get('categories', 'CategoryController::index');
     $routes->get('products/(:num)', 'ProductController::show/$1');
-    $routes->post('carts', 'CartController::create', ['as' => 'v1.carts.store']);
     $routes->get('supports', 'SupportController::index', ['as' => 'v1.supports.index']);
 });
 
-$routes->get('/', 'HomeController::index',);
+$routes->get('/', 'HomeController::index');
 $routes->get('/contacts', 'HomeController::contact');
-$routes->get('/pages/type/(:any)', 'PageController::category/$1', ['as' => "pages.category"]);
-$routes->get('/pages/(:any)', 'PageController::show/$1', ['as' => "pages.show"]);
+$routes->get('/pages/type/(:segment)', 'PageController::category/$1', ['as' => "pages.category"]);
+$routes->get('/pages/(:segment)', 'PageController::show/$1', ['as' => "pages.show"]);
 $routes->get('/san-pham', 'ProductController::index', ['as' => "products.index"]);
 $routes->get('/san-pham/tim-kiem', 'ProductController::search', ['as' => "products.search"]);
-$routes->get('/san-pham/(:any)/(:num)', 'ProductController::show/$1/$2', ['as' => "products.show"]);
-$routes->get('/san-pham/(:any)', 'CategoryController::show/$1', ['as' => "categories.show"]);
+$routes->get('/san-pham/(:segment)/(:num)', 'ProductController::show/$1/$2', ['as' => "products.show"]);
+$routes->get('/san-pham/(:segment)', 'CategoryController::show/$1', ['as' => "categories.show"]);
 
 //Dịch vụ
 $routes->get('/dich-vu', 'ServiceController::index', ['as' => 'services.index']);
-$routes->get('/dich-vu/(:any)/(:num)', 'ServiceController::show/$1/$2', ['as' => 'services.show']);
-$routes->get('/dich-vu/(:any)', 'ServiceController::category/$1', ['as' => 'services.category']);
+$routes->get('/dich-vu/(:segment)/(:num)', 'ServiceController::show/$1/$2', ['as' => 'services.show']);
+$routes->get('/dich-vu/(:segment)', 'ServiceController::category/$1', ['as' => 'services.category']);
 // tin tuc
 $routes->get('/tin-tuc', 'ArticleController::index', ['as' => 'articles.index']);
-$routes->get('/tin-tuc/(:any)/(:num)', 'ArticleController::show/$1/$2', ['as' => 'articles.show']);
+$routes->get('/tin-tuc/(:segment)/(:num)', 'ArticleController::show/$1/$2', ['as' => 'articles.show']);
 
 
-$routes->get('/(:segment)', 'PageTypeController::show/$1', ['as' => "page-types.show"]);
+$routes->set404Override('App\Controllers\ErrorController::index');

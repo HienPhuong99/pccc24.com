@@ -29,14 +29,14 @@
         <tr id="item-<?= $article->id ?>">
             <td class="text-center"><?= $key + 1 ?></td>
             <td>
-                <?= $article->name ?>
+                <?= esc($article->name) ?>
             </td>
             <td>
                 <?php if ($article->image_url) { ?>
                 <img src="<?= imagePath($article->image_url) ?>" class="image-small">
                 <?php } ?>
             </td>
-            <td><?= $article->description ?></td>
+            <td><?= esc(strip_tags((string) $article->description)) ?></td>
             <td>
                 <?= $article->created_at ?>
             </td>

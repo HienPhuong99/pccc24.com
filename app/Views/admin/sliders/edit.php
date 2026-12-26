@@ -27,14 +27,14 @@
                     Tên
                 </label>
                 <input type="text" name="name" class="form-control" id="name" placeholder="Nhập tên"
-                    value="<?=$slider->name?>">
+                    value="<?= esc($slider->name) ?>">
             </div>
             <div class="form-group">
                 <label for="name">
                     Url
                 </label>
                 <input type="text" name="url" class="form-control" id="url" placeholder="Nhập url"
-                    value="<?=$slider->url?>">
+                    value="<?= esc($slider->url) ?>">
             </div>
 
             <div class="form-group required">
@@ -52,7 +52,7 @@
             <div class="form-group">
                 <div class="grid">
                     <label for="image">Hình ảnh</label>
-                    <input type="file" class="upload-file required" id="image" name="image" accept="image/*">
+                    <input type="file" class="upload-file required" id="image" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
                 </div>
                 <div class="mt-2">
                     <?php if ($slider->image_url) : ?>

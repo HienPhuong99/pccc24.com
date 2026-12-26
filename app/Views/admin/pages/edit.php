@@ -32,7 +32,7 @@
                     Tên thông tin
                 </label>
                 <input type="text" required name="name" class="form-control" id="name" placeholder="Nhập tên"
-                    value="<?= $page->name ?>">
+                    value="<?= esc($page->name) ?>">
             </div>
 
             <div class="form-group">
@@ -40,12 +40,12 @@
                     Tiêu đề
                 </label>
                 <input type="text" name="title" class="form-control required" id="title" placeholder="Nhập tiêu đề"
-                    value="<?= $page->title?>">
+                    value="<?= esc($page->title) ?>">
             </div>
             <div class="form-group">
                 <label>Mô tả</label>
                 <input type="text" name="description" class="form-control" id="description" placeholder="Mô tả nhỏ"
-                    value="<?= $page->description ?>">
+                    value="<?= esc($page->description) ?>">
             </div>
 
             <div class="form-group">
@@ -54,7 +54,7 @@
                     <option value="">--Chọn--</option>
                     <?php foreach ($page_types as $parent) : ?>
                     <option value="<?= $parent->id ?>" <?= $page->page_type_id == $parent->id ? 'selected' : '' ?>>
-                        <?= $parent->name ?>
+                        <?= esc($parent->name) ?>
                     </option>
                     <?php endforeach ?>
                 </select>
@@ -62,7 +62,7 @@
             <div class="form-group">
                 <div class="grid">
                     <label for="exampleInputFile">Hình ảnh</label>
-                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/*">
+                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
                 </div>
                 <div class="mt-2">
                     <?php if ($page->image_url) : ?>
@@ -74,12 +74,12 @@
             </div>
             <div class="form-group">
                 <label>Trang web(Nếu không có nội dung sẽ link đến địa chỉ trang web)</label>
-                <textarea name="url" class="form-control" id="url" placeholder="Trang web"><?= $page->url ?></textarea>
+                <textarea name="url" class="form-control" id="url" placeholder="Trang web"><?= esc($page->url) ?></textarea>
             </div>
             <div class="form-group">
                 <label>Nội dung</label>
                 <textarea name="content" class="form-control required editor" id="content"
-                    placeholder="Nội dung"><?= $page->content ?></textarea>
+                    placeholder="Nội dung"><?= esc($page->content) ?></textarea>
             </div>
 
         </div>

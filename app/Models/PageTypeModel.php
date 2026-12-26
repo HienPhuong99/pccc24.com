@@ -17,14 +17,14 @@ class PageTypeModel extends Model
         'slug',
         'description',
         'sorted',
-        //'position', // 1: Main menu, 2: Footer menu,
-        //'category', // article, service, information, other
+        'position', // 1: Main menu, 2: Footer menu,
+        'category', // article, service, information, other
         'actived',
         'popular', // nổi bật
     ];
 
     // Dates
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';

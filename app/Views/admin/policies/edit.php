@@ -27,7 +27,7 @@
                     Tên
                 </label>
                 <input type="text" name="name" class="form-control required" id="name" placeholder="Nhập tên"
-                    value="<?= $policy->name ?>">
+                    value="<?= esc($policy->name) ?>">
             </div>
 
 
@@ -49,7 +49,7 @@
             <div class="form-group">
                 <div class="grid">
                     <label for="exampleInputFile">Hình ảnh</label>
-                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/*">
+                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
                 </div>
                 <div class="mt-2">
                     <?php if ($policy->image_url) : ?>
@@ -63,12 +63,12 @@
             <div class="form-group">
                 <label>Url</label>
                 <textarea name="url" class="form-control" id="url"
-                    placeholder="Trang web"><?= $policy->url ?></textarea>
+                    placeholder="Trang web"><?= esc($policy->url) ?></textarea>
             </div>
             <div class="form-group">
                 <label>Mô tả</label>
                 <textarea name="description" class="editor-mini form-control required" id="description"
-                    placeholder="Mô tả nhỏ"><?= $policy->description ?></textarea>
+                    placeholder="Mô tả nhỏ"><?= esc($policy->description) ?></textarea>
             </div>
         </div>
         <!-- /.card-body -->

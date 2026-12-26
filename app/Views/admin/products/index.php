@@ -31,17 +31,17 @@
             <tr id="item-<?= $product->id ?>">
                 <td class="text-center"><?= $key + 1 ?></td>
                 <td>
-                    <?= $product->name ?>
+                    <?= esc($product->name) ?>
                 </td>
                 <td>
                     <?php if ($product->image_url) { ?>
                         <img src="<?= imagePath($product->image_url) ?>" class="image-small">
                     <?php } ?>
                 </td>
-                <td><?= $product->price ?></td>
+                <td><?= esc($product->price) ?></td>
                 <td>
                     <a href="<?= url_to('admin/products') . "?category_id=" . $product->category_id ?>">
-                        <?= $product->category_name ?>
+                        <?= esc($product->category_name) ?>
                     </a>
                 </td>
                 <td></td>

@@ -85,6 +85,9 @@ class ArticleController extends AdminBaseController
     {
         $articleModel   = new ArticleModel();
         $article        = $articleModel->find($id);
+        if (! $article) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'article'   => $article
         ];

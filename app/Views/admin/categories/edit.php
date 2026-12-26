@@ -32,17 +32,17 @@
                     Tên Danh mục
                 </label>
                 <input type="text" required name="name" class="form-control" id="name" placeholder="Nhập tên"
-                    value="<?= $category->name ?>">
+                    value="<?= esc($category->name) ?>">
             </div>
             <div class="form-group">
                 <label>Mô tả</label>
                 <input type="text" name="description" class="form-control" id="description" placeholder="Mô tả nhỏ"
-                    value="<?= $category->description ?>">
+                    value="<?= esc($category->description) ?>">
             </div>
 <!-- Thêm  -->  
             <div class="form-group">
                 <label for="content">Bài viết nhóm mặt hàng</label>
-                <textarea name="content" class="form-control editor" id="content" rows="10"> <?= $category->content ?> </textarea>
+                <textarea name="content" class="form-control editor" id="content" rows="10"> <?= esc($category->content) ?> </textarea>
             </div>
 
             <div class="form-group">
@@ -51,7 +51,7 @@
                     <option value="">--Chọn--</option>
                     <?php foreach ($categories as $parent) : ?>
                     <option value="<?= $parent->id ?>" <?= $category->parent_id == $parent->id ? 'selected' : '' ?>>
-                        <?= $parent->name ?>
+                        <?= esc($parent->name) ?>
                     </option>
                     <?php endforeach ?>
                 </select>
@@ -77,7 +77,7 @@
             <div class="form-group">
                 <div class="grid">
                     <label for="exampleInputFile">Hình ảnh</label>
-                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/*">
+                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
                 </div>
                 <div class="mt-2">
                     <?php if ($category->image_url) : ?>

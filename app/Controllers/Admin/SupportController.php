@@ -74,6 +74,9 @@ class SupportController extends AdminBaseController
     {
         $supportModel   = new SupportModel();
         $support        = $supportModel->find($id);
+        if (! $support) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'support'   => $support
         ];

@@ -28,7 +28,7 @@
                 <td class="text-center"><?= $key + 1 ?></td>
                 <td>
                     <a href="<?= url_to('admin/categories') . "?parent_id=" . $category->id ?>">
-                        <?= $category->name ?>
+                        <?= esc($category->name) ?>
                     </a>
                 </td>
                 <td>
@@ -36,7 +36,7 @@
                         <img src="<?= imagePath($category->image_url) ?>" class="image-small">
                     <?php } ?>
                 </td>
-                <td><?= $category->description ?></td>
+                <td><?= esc(strip_tags((string) $category->description)) ?></td>
                 <td><?= $category->created_at ?></td>
                 <td class="text-center">
                     <a href="<?= url_to('Admin\CategoryController::edit', $category->id) ?>" class="btn btn-success btn-sm mt-1 mb-1" data-turbolinks="false">Sửa</a>

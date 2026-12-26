@@ -15,6 +15,6 @@ class ProductController extends Controller
         $productModel = new ProductModel();
         $product = $productModel->find($id);
 
-        return $this->respond($product);
+        return $product ? $this->respond($product) : $this->failNotFound();
     }
 }

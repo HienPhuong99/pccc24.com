@@ -28,7 +28,7 @@
             <div class="form-group">
                 <div class="grid">
                     <label for="exampleInputFile">Hình ảnh</label>
-                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/*">
+                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
                 </div>
                 <div class="mt-2">
                     <?php if ($product_policy->image_url) : ?>
@@ -42,7 +42,7 @@
             <div class="form-group">
                 <label>Nội dung</label>
                 <textarea name="content" class="form-control required editor" id="content"
-                    placeholder="Nội dung"><?= $product_policy->content ?></textarea>
+                    placeholder="Nội dung"><?= esc($product_policy->content) ?></textarea>
             </div>
         </div>
         <!-- /.card-body -->

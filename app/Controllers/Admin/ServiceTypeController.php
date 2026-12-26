@@ -27,6 +27,9 @@ class ServiceTypeController extends AdminBaseController
     {
         $serviceModel = new ServiceTypeModel();
         $serviceType   = $serviceModel->find($id);
+        if (! $serviceType) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'service_type' => $serviceType,
         ];
@@ -54,7 +57,7 @@ class ServiceTypeController extends AdminBaseController
 
         if (!$this->validate($fields)) {
             // The validation failed.
-            return $this->respond(['errors' => $this->validator->getErrors()]);
+            return $this->respond(['errors' => $this->validator->getErrors()], 400);
         }
 
 

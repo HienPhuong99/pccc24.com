@@ -48,7 +48,7 @@
                     <option value="">--Chọn--</option>
                     <?php foreach ($categories as $category) : ?>
                         <option value="<?= $category->id ?>">
-                            <?= $category->name ?>
+                            <?= esc($category->name) ?>
                         </option>
                     <?php endforeach ?>
                 </select>
@@ -56,7 +56,7 @@
             <div class="form-group">
                 <div class="grid">
                     <label for="exampleInputFile">Hình ảnh</label>
-                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/*">
+                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
                 </div>
                 <div class="mt-2">
                     <img style="max-width:800px" src="/images/no-image.png" class="preview">

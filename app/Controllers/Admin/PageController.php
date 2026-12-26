@@ -19,7 +19,7 @@ class PageController extends AdminBaseController
         $query          = $this->request->getVar('q') ?? null;
         $category       = $this->request->getVar('category') ?? null;
         $pageModel = $pageModel->select("pages.*, page_types.name as category_name")
-            ->join('page_types', 'page_types.id=pages.page_type_id');
+            ->join('page_types', 'page_types.id=pages.page_type_id', 'left');
 
         if ($page_type_id) {
             $pageModel = $pageModel->where('page_type_id', $page_type_id);
@@ -106,6 +106,9 @@ class PageController extends AdminBaseController
         $pageModel   = new PageModel();
         $pageTypeModel   = new PageTypeModel();
         $page        = $pageModel->find($id);
+        if (! $page) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'page'      => $page,
             'page_types' => $pageTypeModel->findAll()

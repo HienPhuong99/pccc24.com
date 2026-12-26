@@ -76,6 +76,9 @@ class PolicyController extends AdminBaseController
     {
         $policyModel   = new PolicyModel();
         $policy        = $policyModel->find($id);
+        if (! $policy) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'policy'   => $policy
         ];

@@ -17,7 +17,8 @@ class SliderController extends AdminBaseController
         $sliders = $sliderModel->orderBy('created_at', 'DESC')
             ->paginate(20);
         $data = [
-            'sliders' => $sliders
+            'sliders' => $sliders,
+            'pager' => $sliderModel->pager,
         ];
         return view('admin/sliders/index', $data);
     }
@@ -76,6 +77,9 @@ class SliderController extends AdminBaseController
     {
         $sliderModel   = new SliderModel();
         $slider        = $sliderModel->find($id);
+        if (! $slider) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'slider'      => $slider,
         ];
@@ -93,7 +97,6 @@ class SliderController extends AdminBaseController
             'name'          => $this->request->getVar('name'),
             'position'      => $this->request->getVar('position'),
             'url'           => $this->request->getVar('url'),
-            'enable'        => $this->request->getVar('enable') == 'on' ? 1 : 0,
         ];
 
         $file = $this->request->getFile('image');

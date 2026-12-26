@@ -30,7 +30,7 @@
                 <label for="name">
                     Tên danh mục (<span>*</span>)
                 </label>
-                <input type="text" name="name" class="form-control required" id="name" placeholder="Nhập tên" value="<?= $page_type->name ?>">
+                <input type="text" name="name" class="form-control required" id="name" placeholder="Nhập tên" value="<?= esc($page_type->name) ?>">
             </div>
             <div class="form-group">
                 <label for="name">
@@ -60,7 +60,7 @@
             </div>
             <div class="form-group">
                 <label>Mô tả</label>
-                <textarea name="description" class="form-control required" id="description" placeholder="Mô tả nhỏ"><?= $page_type->description ?></textarea>
+                <textarea name="description" class="form-control required" id="description" placeholder="Mô tả nhỏ"><?= esc($page_type->description) ?></textarea>
             </div>
             <div class="form-group">
                 <label for="name">

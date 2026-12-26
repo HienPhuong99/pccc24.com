@@ -27,10 +27,10 @@
             <tr id="item-<?= $service_type->id ?>">
                 <td class="text-center"><?= $key + 1 ?></td>
                 <td>
-                    <?= $service_type->name ?>
+                    <?= esc($service_type->name) ?>
                 </td>
 
-                <td><?= $service_type->description ?></td>
+                <td><?= esc(strip_tags((string) $service_type->description)) ?></td>
                 <td class="text-center">
                     <?php if ($service_type->enabled) : ?>
                         <span class="badge badge-success">Hiện</span>

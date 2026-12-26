@@ -1,8 +1,9 @@
 <!doctype html>
-<html>
+<html lang="vi">
 
 <head>
     <title>Admin</title>
+    <meta name="robots" content="noindex, nofollow">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="csrf-token" content="<?= csrf_hash() ?>">
@@ -28,60 +29,32 @@
             if (!href) return;
 
             var performDelete = function() {
-                var csrfData = {};
-                csrfData['<?= csrf_token() ?>'] = '<?= csrf_hash() ?>';
-                csrfData['_method'] = 'DELETE';
+                var headers = {
+                    'X-CSRF-TOKEN': '<?= csrf_hash() ?>',
+                    'X-Requested-With': 'XMLHttpRequest'
+                };
+                var done = function(response) {
+                    var id = (response.data && response.data.id) || href.split('/').pop();
+                    $("#item-" + id).slideUp(500, function() { $(this).remove(); });
+                    showSuccess();
+                };
+                var failed = function(error) {
+                    var message = error.response && error.response.data && error.response.data.message;
+                    if (message) {
+                        CustomAlert({ title: "Thông báo", body: message, danger: true });
+                    } else {
+                        showError();
+                    }
+                };
 
-                axios({
-                    method: 'delete',
-                    url: href,
-                    data: csrfData,
-                    headers: {
-                        'X-CSRF-TOKEN': '<?= csrf_hash() ?>',
-                        'X-Requested-With': 'XMLHttpRequest'
-                    }
-                })
-                .then(function(response) {
-                    var id = (response && response.data && response.data.id) ? response.data.id : null;
-                    if (!id) {
-                        var parts = href.split('/');
-                        id = parts[parts.length - 1];
-                    }
-                    if (id) {
-                        $("#item-" + id).slideUp(500, function() { $(this).remove(); });
-                    }
-                    if (typeof showSuccess === 'function') {
-                        showSuccess();
-                    }
-                })
-                .catch(function(error) {
-                    // Fallback to POST with _method=DELETE if WAF / host blocks raw HTTP DELETE
-                    axios.post(href, csrfData, {
-                        headers: {
-                            'X-CSRF-TOKEN': '<?= csrf_hash() ?>',
-                            'X-Requested-With': 'XMLHttpRequest'
-                        }
-                    })
-                    .then(function(response) {
-                        var id = (response && response.data && response.data.id) ? response.data.id : null;
-                        if (!id) {
-                            var parts = href.split('/');
-                            id = parts[parts.length - 1];
-                        }
-                        if (id) {
-                            $("#item-" + id).slideUp(500, function() { $(this).remove(); });
-                        }
-                        if (typeof showSuccess === 'function') {
-                            showSuccess();
-                        }
-                    })
-                    .catch(function(err) {
-                        if (typeof showError === 'function') {
-                            showError();
-                        } else {
-                            alert("Không thể xóa được mục này");
-                        }
-                    });
+                axios.delete(href, { headers: headers }).then(done).catch(function(error) {
+                    // Một số hosting chặn phương thức DELETE: gửi lại bằng POST
+                    var status = error.response ? error.response.status : 0;
+                    if ([403, 405, 501].indexOf(status) === -1) return failed(error);
+                    axios.post(href, new URLSearchParams({
+                        _method: 'DELETE',
+                        '<?= csrf_token() ?>': '<?= csrf_hash() ?>'
+                    }), { headers: headers }).then(done).catch(failed);
                 });
             };
 
@@ -106,6 +79,12 @@
         $(document).on('click', '.destroy-item-resource', function(event) {
             event.preventDefault();
             destroyItem(event, this);
+        });
+
+        // Mở / đóng menu trái
+        $(document).on('click', '.toogle-menu-main', function(event) {
+            event.preventDefault();
+            $('body').toggleClass(window.innerWidth < 768 ? 'sidebar-open' : 'sidebar-collapse');
         });
     </script>
     <script type="text/javascript" src="/static/tinymce/tinymce.min.js"></script>

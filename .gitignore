@@ -131,5 +131,6 @@ nb-configuration.xml
 __MACOSX/
 error_log
 node_modules/
-public/uploads/
+public/uploads/*
+!public/uploads/.htaccess
 /env

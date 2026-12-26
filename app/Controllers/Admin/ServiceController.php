@@ -102,6 +102,9 @@ class ServiceController extends AdminBaseController
     {
         $serviceModel   = new ServiceModel();
         $service        = $serviceModel->find($id);
+        if (! $service) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $serviceTypeModel = new ServiceTypeModel();
         $service_types = $serviceTypeModel->where('enabled', 1)->findAll();
         $data = [

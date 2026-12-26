@@ -32,26 +32,26 @@
                     Tên sản phẩm
                 </label>
                 <input type="text" name="name" class="form-control required" id="name" placeholder="Nhập tên"
-                    value="<?= $product->name ?>">
+                    value="<?= esc($product->name) ?>">
             </div>
             <div class="form-group">
                 <label for="name">
                     Tiêu đề
                 </label>
                 <input type="text" name="title" class="form-control required" id="title" placeholder="Nhập tiêu đề"
-                    value="<?= $product->title ?>">
+                    value="<?= esc($product->title) ?>">
             </div>
             <div class="form-group">
                 <label for="price">
                     Giá
                 </label>
                 <input type="text" name="price" class="form-control" id="price" placeholder="Nhập giá sản phẩm"
-                    value="<?= $product->price ?? "" ?>">
+                    value="<?= esc($product->price ?? "") ?>">
             </div>
             <div class="form-group">
                 <label>Mô tả</label>
                 <textarea name="description" class="form-control required" id="description"
-                    placeholder="Mô tả nhỏ"><?= $product->description ?></textarea>
+                    placeholder="Mô tả nhỏ"><?= esc($product->description) ?></textarea>
             </div>
 
             <div class="form-group required" id="parent_id">
@@ -73,7 +73,7 @@
             <div class="form-group">
                 <div class="grid">
                     <label for="exampleInputFile">Hình ảnh</label>
-                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/*">
+                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
                 </div>
                 <div class="mt-2">
                     <?php if ($product->image_url) : ?>
@@ -87,7 +87,7 @@
             <div class="form-group">
                 <label>Nội dung</label>
                 <textarea name="content" class="form-control required editor" id="content"
-                    placeholder="Nội dung"><?= $product->content ?></textarea>
+                    placeholder="Nội dung"><?= esc($product->content) ?></textarea>
             </div>
 
             <div class="form-group">

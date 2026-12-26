@@ -72,6 +72,9 @@ class PropertyController extends AdminBaseController
     {
         $propertyModel   = new PropertyModel();
         $property        = $propertyModel->find($id);
+        if (! $property) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'property'   => $property
         ];

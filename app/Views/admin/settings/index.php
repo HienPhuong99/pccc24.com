@@ -20,7 +20,7 @@
             <tr id="item-<?= $setting->id ?>">
                 <td class="text-center"><?= $key + 1 ?></td>
                 <td>
-                    <?= $setting->setting_label ?>
+                    <?= esc($setting->setting_label) ?>
                 </td>
 
                 <td class="imgsetting">

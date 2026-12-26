@@ -10,6 +10,7 @@ class CategoryModel extends Model
 {
     protected $table = 'categories';
     protected $primaryKey = 'id';
+    protected $useTimestamps = true;
     protected $returnType    = \App\Entities\Category::class;
     protected $allowedFields = [
         'name',

@@ -1,0 +1,4 @@
+# Thư mục ảnh: không bao giờ chạy mã, chỉ phục vụ ảnh
+<FilesMatch "(?i)\.(php\d*|phtml|phar|cgi|pl|s?html?|xhtml|svg|js)$">
+	Require all denied
+</FilesMatch>

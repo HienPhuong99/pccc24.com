@@ -3,6 +3,7 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\Admin\AdminBaseController;
+use App\Models\PageModel;
 use App\Models\PageTypeModel;
 use CodeIgniter\API\ResponseTrait;
 
@@ -69,6 +70,9 @@ class PageTypeController extends AdminBaseController
     {
         $pageTypeModel   = new PageTypeModel();
         $pageType        = $pageTypeModel->find($id);
+        if (! $pageType) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'page_type'   => $pageType
         ];
@@ -116,6 +120,9 @@ class PageTypeController extends AdminBaseController
      */
     public function delete($id)
     {
+        if ((new PageModel())->where('page_type_id', $id)->countAllResults() > 0) {
+            return $this->respond(['message' => 'Danh mục còn trang con. Hãy chuyển hoặc xóa các trang đó trước.'], 409);
+        }
         $pageTypeModel = new PageTypeModel();
         $pageTypeModel->delete($id);
 

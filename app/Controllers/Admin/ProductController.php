@@ -16,7 +16,7 @@ class ProductController extends AdminBaseController
         $category_id  = $this->request->getVar('category_id') ?? null;
         $query        = $this->request->getVar('q') ?? null;
         $productModel = new ProductModel();
-        $productModel = $productModel->select("products.*, categories.name as category_name")->join('categories', 'categories.id=products.category_id');
+        $productModel = $productModel->select("products.*, categories.name as category_name")->join('categories', 'categories.id=products.category_id', 'left');
         if ($category_id) {
             $productModel = $productModel->where('category_id', $category_id);
         }
@@ -26,6 +26,7 @@ class ProductController extends AdminBaseController
 
         $products     = $productModel->orderBy('created_at', 'DESC')->paginate(20);
         $data = [
+            'query' => $query,
             'products' => $products,
             'pager' => $productModel->pager,
         ];
@@ -75,7 +76,7 @@ class ProductController extends AdminBaseController
             'content'       => $this->request->getVar('content'),
             'category_id'   => intval($category_id),
             'slug'          => makeSlug($name),
-            'price'         => $this->request->getVar('price'),
+            'price'         => (int) preg_replace('/\D/', '', (string) $this->request->getVar('price')),
             'supplier_id'   => $this->request->getVar('supplier_id'),
             'sorted'        => $this->request->getVar('sorted') ? intval($this->request->getVar('sorted')) : 999,
         
@@ -101,6 +102,9 @@ class ProductController extends AdminBaseController
     {
         $productModel   = new ProductModel();
         $product        = $productModel->find($id);
+        if (! $product) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'product'   => $product
         ];
@@ -140,7 +144,7 @@ class ProductController extends AdminBaseController
             'content'       => $this->request->getVar('content'),
             'category_id'   => intval($category_id),
             'slug'          => makeSlug($name),
-            'price'         => $this->request->getVar('price'),
+            'price'         => (int) preg_replace('/\D/', '', (string) $this->request->getVar('price')),
             'popular'       => $this->request->getVar('popular') == 'on' ? 1 : 0,
             'supplier_id'   => $this->request->getVar('supplier_id'),
             'sorted'        => $this->request->getVar('sorted') ? intval($this->request->getVar('sorted')) : 999,

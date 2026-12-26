@@ -29,14 +29,14 @@
             <tr id="item-<?= $service->id ?>">
                 <td class="text-center"><?= $key + 1 ?></td>
                 <td>
-                    <?= $service->name ?>
+                    <?= esc($service->name) ?>
                 </td>
                 <td>
                     <?php if ($service->image_url) { ?>
                         <img src="<?= imagePath($service->image_url) ?>" class="image-small">
                     <?php } ?>
                 </td>
-                <td><?= $service->description ?></td>
+                <td><?= esc(strip_tags((string) $service->description)) ?></td>
                 <td>
                     <?= $service->created_at ?>
                 </td>

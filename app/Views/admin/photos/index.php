@@ -33,7 +33,7 @@
                     <?php } ?>
                 </td>
                 <td>
-                    <?= $photo->name ?>
+                    <?= esc($photo->name) ?>
                 </td>
                 <td>
                     <span onclick="copyClipboard(this)" class="tooltip-clipboard text-lg cursor-pointer hover:text-slate-400 mr-1" data-value="<?= imagePath($photo->image_url) ?>">

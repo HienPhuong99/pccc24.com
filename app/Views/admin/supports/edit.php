@@ -30,12 +30,12 @@
                 <label for="name">
                     Tên
                 </label>
-                <input type="text" name="name" value="<?= $support->name ?>" class="form-control required" id="name" placeholder="Nhập tên">
+                <input type="text" name="name" value="<?= esc($support->name) ?>" class="form-control required" id="name" placeholder="Nhập tên">
             </div>
 
             <div class="form-group">
                 <label>Nội dung</label>
-                <textarea name="content" class="form-control required" id="content" placeholder="Số điện thoại/email/zalo..."><?= $support->content ?></textarea>
+                <textarea name="content" class="form-control required" id="content" placeholder="Số điện thoại/email/zalo..."><?= esc($support->content) ?></textarea>
             </div>
 
             <div class="form-group required" id="parent_id">
@@ -58,7 +58,7 @@
             <!-- <div class="form-group">
                 <div class="grid">
                     <label for="exampleInputFile">Hình ảnh</label>
-                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/*">
+                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
                 </div>
                 <div class="mt-2">
                     <?php if ($support->image_url) : ?>

@@ -57,6 +57,8 @@ class AuthController extends AdminBaseController
         // Đăng nhập thành công — xóa bộ đếm
         $cache->delete($cacheKey);
 
+        // Đổi mã phiên để mã có từ trước khi đăng nhập không dùng lại được
+        session()->regenerate(true);
         session()->set('admin_logined', [
             'id' => $user->id,
             'name' => $user->name,

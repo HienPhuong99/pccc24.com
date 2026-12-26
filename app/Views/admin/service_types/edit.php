@@ -31,13 +31,13 @@
                     Tên loại dịch vụ
                 </label>
                 <input type="text" name="name" class="form-control required" id="name" placeholder="Nhập tên"
-                    value="<?= $service_type->name ?>">
+                    value="<?= esc($service_type->name) ?>">
             </div>
 
             <div class="form-group">
                 <label>Mô tả</label>
                 <textarea name="description" class="form-control required" id="description"
-                    placeholder="Mô tả nhỏ"><?= $service_type->description ?></textarea>
+                    placeholder="Mô tả nhỏ"><?= esc($service_type->description) ?></textarea>
             </div>
             <div class="form-group">
                 <label for="enabled">Trạng thái</label>

@@ -2,22 +2,32 @@
 
 namespace App\Libraries;
 
-use CodeIgniter\Files\File;
 use App\Models\PhotoModel;
 
 class Upload
 {
+    /** Loại ảnh được nhận, xác định theo nội dung file chứ không theo tên. */
+    private const IMAGE_TYPES = [
+        'image/jpeg' => 'jpg',
+        'image/png'  => 'png',
+        'image/gif'  => 'gif',
+        'image/webp' => 'webp',
+    ];
+
     public static function upload($file)
     {
-        if ($file->isValid() && !$file->hasMoved()) {
+        if ($file && $file->isValid() && !$file->hasMoved()) {
+            $extension = self::IMAGE_TYPES[$file->getMimeType()] ?? null;
+            if ($extension === null) {
+                throw new UploadException('Chỉ nhận ảnh JPG, PNG, GIF hoặc WebP.', 400);
+            }
+
             $photoModel = new PhotoModel();
             $data = [
                 'name'       => $file->getClientName(),
                 'image_size' => $file->getSize()
             ];
-            //$randomName = $file->getRandomName();
             $originalName = pathinfo($file->getName(), PATHINFO_FILENAME);
-            $extension = $file->getExtension();
             $imageRoot = 'uploads/';
             $slugName = url_title($originalName, '-', true);
             $newName = $slugName . time() . '.' . $extension;
@@ -35,7 +45,7 @@ class Upload
     public static function destroyPhoto($url)
     {
         $photoModel = new PhotoModel();
-        $photo = $photoModel->where('id', $url)->orWhere('image_url', $url)->first();
+        $photo = $photoModel->where('image_url', $url)->first();
         if ($photo) {
             $photoImage = $photo->image_url;
             $photoModel->delete($photo->id);

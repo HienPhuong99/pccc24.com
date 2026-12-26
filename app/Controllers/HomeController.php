@@ -38,15 +38,11 @@ class HomeController extends BaseController
         ORDER BY sorted ASC, id DESC
         LIMIT 5)";
         }
-        if(count($sql) > 0){
-            $sql_string = implode(' UNION ALL ', $sql);
-            $db = db_connect();
-            $query = $db->query($sql_string);
-        }
+        $rows = $sql ? db_connect()->query(implode(' UNION ALL ', $sql))->getResult() : [];
         
         foreach ($categories as $ct2) {
             $pr = [];
-            foreach ($query->getResult() as $row) {
+            foreach ($rows as $row) {
                 if ($ct2->id == $row->category_id) {
                     $pr[] = $row;
                 }

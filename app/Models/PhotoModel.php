@@ -16,7 +16,7 @@ class PhotoModel extends Model
     protected $allowedFields    = ['name', 'image_url', 'image_size'];
 
     // Dates
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';

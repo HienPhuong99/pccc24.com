@@ -28,9 +28,9 @@
                     <?php } ?>
                 </td>
                 <td>
-                    <?= $slider->name ?>
+                    <?= esc($slider->name) ?>
                 </td>
-                <td><?= $slider->url ?></td>
+                <td><?= esc($slider->url) ?></td>
 
                 <td class="text-center">
                     <a href="<?= url_to('Admin\SliderController::edit', $slider->id) ?>" class="btn btn-success btn-sm mt-1 mb-1" data-turbolinks="false">Sửa</a>
@@ -39,6 +39,7 @@
             </tr>
         <?php endforeach ?>
     </table>
+    <div class="paginate-container mt-3"><?= $pager->links() ?></div>
 
 </div>
 <?= $this->endSection() ?>

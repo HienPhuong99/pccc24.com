@@ -2,23 +2,22 @@
 
 namespace App\Controllers;
 
-use App\Entities\ProductProperty;
 use App\Models\CategoryModel;
 use App\Models\ProductModel;
-use App\Models\SettingModel;
 use App\Models\ProductPolicyModel;
 use App\Models\ProductPropertyModel;
-use CodeIgniter\Database\BaseBuilder;
+use CodeIgniter\Exceptions\PageNotFoundException;
 
 class ProductController extends BaseController
 {
     public function index(): string
     {
         $productModel    = new ProductModel();
-        $products = $productModel->paginate(20);
+        $products = $productModel->orderBy('sorted', 'ASC')->orderBy('id', 'DESC')->paginate(20);
         $data = [
             'products' => $products,
-            'pager' => $productModel->pager
+            'pager' => $productModel->pager,
+            'products_popular' => (new ProductModel())->where('popular', 1)->findAll(5, 0),
         ];
 
         return view('products/index', $data);
@@ -27,13 +26,20 @@ class ProductController extends BaseController
     public function show($slug, $id)
     {
         $productModel   = new ProductModel();
-        $product = $productModel->where('slug', $slug)->where('id', $id)->first();
+        $product = $productModel->find($id);
         if ($product) {
+            // Đổi tên sản phẩm làm đổi slug: chuyển URL cũ về URL mới
+            if ($product->slug !== $slug) {
+                return redirect()->to(url_to('products.show', $product->slug, $product->id), 301);
+            }
 
             $products = $productModel->where('category_id', $product->category_id)->findAll(4, 0);
             $categoryModel = new CategoryModel();
             $propertyModel = new ProductPropertyModel();
             $category = $categoryModel->find($product->category_id);
+            if (! $category) {
+                throw PageNotFoundException::forPageNotFound();
+            }
             $category->parent = null;
             if ($category->parent_id) {
                 $category->parent = $categoryModel->find($category->parent_id);
@@ -57,8 +63,7 @@ class ProductController extends BaseController
 
             return view('products/show', $data);
         } else {
-            $this->response->setStatusCode(404);
-            return view('errors/notfound');
+            throw PageNotFoundException::forPageNotFound();
         }
     }
 
@@ -68,7 +73,8 @@ class ProductController extends BaseController
     public function search()
     {
         $productModel   = new ProductModel();
-        $query          = $this->request->getVar('q');
+        $query          = $this->request->getGet('q');
+        $query          = is_string($query) ? trim($query) : '';
         $products       = $productModel->like('name', $query)->paginate(20);
         $productPopulars = $productModel->where('popular', 1)->findAll(5, 0);
 
@@ -76,8 +82,8 @@ class ProductController extends BaseController
             'products' => $products,
             'products_popular' => $productPopulars,
             'query' => $query,
-            'pager' => $productModel->pager
-
+            'pager' => $productModel->pager,
+            'metaRobots' => 'noindex, follow',
         ];
 
         return view('products/search', $data);

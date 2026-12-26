@@ -28,13 +28,13 @@
             <tr id="item-<?= $support->id ?>">
                 <td class="text-center"><?= $key + 1 ?></td>
                 <td>
-                    <?= $support->name ?>
+                    <?= esc($support->name) ?>
                 </td>
                 <td>
-                    <?= $support->support_type ?>
+                    <?= esc($support->support_type) ?>
 
                 </td>
-                <td><?= $support->content ?></td>
+                <td><?= esc(strip_tags((string) $support->content)) ?></td>
 
                 <td class="text-center">
                     <a href="<?= url_to('Admin\SupportController::edit', $support->id) ?>" class="btn btn-success btn-sm mt-1 mb-1" data-turbolinks="false">Sửa</a>

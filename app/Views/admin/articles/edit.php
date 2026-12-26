@@ -32,7 +32,7 @@
                     Tên tin tức
                 </label>
                 <input type="text" name="name" class="form-control required" id="name" placeholder="Nhập tên"
-                    value="<?= $article->name ?>">
+                    value="<?= esc($article->name) ?>">
             </div>
 
             <div class="form-group">
@@ -40,19 +40,19 @@
                     Tiêu đề
                 </label>
                 <input type="text" name="title" class="form-control required" id="title" placeholder="Nhập tiêu đề"
-                    value="<?=$article->title?>">
+                    value="<?= esc($article->title) ?>">
             </div>
 
             <div class="form-group">
                 <label>Mô tả</label>
                 <textarea name="description" class="form-control required" id="description"
-                    placeholder="Mô tả nhỏ"><?= $article->description ?></textarea>
+                    placeholder="Mô tả nhỏ"><?= esc($article->description) ?></textarea>
             </div>
             <div class="form-group">
                 <label for="canonical_url">Canonical URL <small class="text-muted">(để trống = tự trỏ chính URL bài viết)</small></label>
                 <input type="text" name="canonical_url" class="form-control" id="canonical_url"
                     placeholder="https://pccc24.com/..."
-                    value="<?= isset($article->canonical_url) ? $article->canonical_url : '' ?>">
+                    value="<?= esc($article->canonical_url ?? '') ?>">
             </div>
             <div class="form-group row">
                 <div class="col-md-6">
@@ -77,7 +77,7 @@
             <div class="form-group">
                 <div class="grid">
                     <label for="exampleInputFile">Hình ảnh</label>
-                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/*">
+                    <input type="file" class="upload-file" id="exampleInputFile" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
                 </div>
                 <div class="mt-2">
                     <?php if ($article->image_url) : ?>
@@ -91,7 +91,7 @@
             <div class="form-group">
                 <label>Nội dung</label>
                 <textarea name="content" class="form-control required editor" id="content"
-                    placeholder="Nội dung"><?= $article->content ?></textarea>
+                    placeholder="Nội dung"><?= esc($article->content) ?></textarea>
             </div>
         </div>
         <!-- /.card-body -->

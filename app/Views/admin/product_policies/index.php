@@ -5,7 +5,7 @@
 <?= $this->section('content') ?>
 <div>
     <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="<?= url_to('admin/services') ?>">Chính sách sản phẩm</a></li>
+        <li class="breadcrumb-item"><a href="<?= url_to('admin/product-policies') ?>">Chính sách sản phẩm</a></li>
     </ul>
 </div>
 <div class="mt-3">
@@ -27,7 +27,7 @@
                         <img src="<?= imagePath($product_policy->image_url) ?>" class="image-small">
                     <?php } ?>
                 </td>
-                <td><?= $product_policy->content ?></td>
+                <td><?= esc(strip_tags((string) $product_policy->content)) ?></td>
 
                 <td class="text-center">
                     <a href="<?= url_to('Admin\ProductPolicyController::edit', $product_policy->id) ?>" class="btn btn-success btn-sm mt-1 mb-1" data-turbolinks="false">Sửa</a>

@@ -71,6 +71,9 @@ class ProductPolicyController extends AdminBaseController
     {
         $productPolicyModel   = new ProductPolicyModel();
         $product_policy       = $productPolicyModel->find($id);
+        if (! $product_policy) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'product_policy'   => $product_policy
         ];

@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Controllers\Admin\AdminBaseController;
 use CodeIgniter\API\ResponseTrait;
 use App\Models\CategoryModel;
+use App\Models\ProductModel;
 use App\Libraries\Upload;
 
 class CategoryController extends AdminBaseController
@@ -58,7 +59,7 @@ class CategoryController extends AdminBaseController
 
         if (!$this->validate($fields)) {
             // The validation failed.
-            return $this->respond(['errors' => $this->validator->getErrors()]);
+            return $this->respond(['errors' => $this->validator->getErrors()], 400);
         }
 
         $file = $this->request->getFile('image');
@@ -82,6 +83,9 @@ class CategoryController extends AdminBaseController
         $categoryModel = new CategoryModel();
         $categories = $categoryModel->where('parent_id', null)->orderBy('sorted', 'ASC')->findAll();
         $category   = $categoryModel->find($id);
+        if (! $category) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $hasChildren = $categoryModel->where('parent_id', $id)->countAllResults();
         $data = [
             'categories' => $categories,
@@ -110,13 +114,13 @@ class CategoryController extends AdminBaseController
             'sorted'        => $this->request->getVar('sorted') ? intval($this->request->getVar('sorted')) : 999,
             'home_sorted' => $this->request->getVar('home_sorted') ? intval($this->request->getVar('home_sorted')) : 999,
             'popular'       => $this->request->getVar('popular') == 'on' ? 1 : 0,
-            'parent_id'     => intval($parent_id) > 0 ? $parent_id : null,
+            'parent_id'     => intval($parent_id) > 0 && (int) $parent_id !== (int) $id ? $parent_id : null,
             'slug'          => makeSlug($name)
         ];
 
         if (!$this->validate($fields)) {
             // The validation failed.
-            return $this->respond(['errors' => $this->validator->getErrors()]);
+            return $this->respond(['errors' => $this->validator->getErrors()], 400);
         }
 
         $file = $this->request->getFile('image');
@@ -138,6 +142,14 @@ class CategoryController extends AdminBaseController
     {
         $categoryModel = new CategoryModel();
         $category = $categoryModel->find($id);
+
+        // Xóa danh mục sẽ xóa cả danh mục con, nên chỉ cho xóa khi không còn sản phẩm nào
+        $ids   = array_column($categoryModel->select('id')->where('parent_id', $id)->asArray()->findAll(), 'id');
+        $ids[] = $id;
+        if ((new ProductModel())->whereIn('category_id', $ids)->countAllResults() > 0) {
+            return $this->respond(['message' => 'Danh mục còn sản phẩm. Hãy chuyển sản phẩm sang danh mục khác trước khi xóa.'], 409);
+        }
+
         if (isset($category->image_url)) {
             Upload::destroyPhoto($category->image_url);
         }

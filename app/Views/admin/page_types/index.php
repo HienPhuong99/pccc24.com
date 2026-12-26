@@ -28,10 +28,10 @@
             <tr id="item-<?= $page_type->id ?>">
                 <td class="text-center"><?= $key + 1 ?></td>
                 <td>
-                    <?= $page_type->name ?>
+                    <?= esc($page_type->name) ?>
                 </td>
 
-                <td><?= $page_type->description ?></td>
+                <td><?= esc(strip_tags((string) $page_type->description)) ?></td>
                 <td>
                     <?= $page_type->created_at ?>
                 </td>

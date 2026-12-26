@@ -36,7 +36,7 @@ class SettingController extends AdminBaseController
     public function create()
     {
         $fields = [
-            'setting_key'  => 'required',
+            'setting_key'  => 'required|alpha_dash|is_unique[settings.setting_key]',
             'setting_value'  => 'required',
             'setting_label'  => 'required',
         ];
@@ -75,6 +75,9 @@ class SettingController extends AdminBaseController
     {
         $settingModel   = new SettingModel();
         $setting        = $settingModel->find($id);
+        if (! $setting) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
         $data = [
             'setting'   => $setting
         ];
@@ -95,7 +98,6 @@ class SettingController extends AdminBaseController
             // The validation failed.
             return $this->respond(['errors' => $this->validator->getErrors()], 400);
         }
-        $settingKey = $this->request->getVar('setting_key');
         $settingValue = $this->request->getVar('setting_value');
 
         $data = [
@@ -109,8 +111,7 @@ class SettingController extends AdminBaseController
         $settingModel = new SettingModel();
         // Get the validated data.
         $settingModel->save($data);
-        $cache = \Config\Services::cache();
-        $cache->save($settingKey, $settingValue);
+        \Config\Services::cache()->delete($settingModel->find($id)->setting_key);
         return $this->respond(['message' => "Thành công"]);
     }
 
@@ -120,7 +121,11 @@ class SettingController extends AdminBaseController
     public function delete($id)
     {
         $settingModel = new SettingModel();
+        $setting = $settingModel->find($id);
         $settingModel->delete($id);
+        if ($setting) {
+            \Config\Services::cache()->delete($setting->setting_key);
+        }
         return $this->respond(['id' => $id]);
     }
 }

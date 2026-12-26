@@ -25,14 +25,14 @@
         <tr id="item-<?= $policy->id ?>">
             <td class="text-center"><?= $key + 1 ?></td>
             <td>
-                <?= $policy->name ?>
+                <?= esc($policy->name) ?>
             </td>
             <td>
                 <?php if ($policy->image_url) { ?>
                 <img src="<?= imagePath($policy->image_url) ?>" class="image-small">
                 <?php } ?>
             </td>
-            <td><?= $policy->description ?></td>
+            <td><?= esc(strip_tags((string) $policy->description)) ?></td>
             <td>
                 <?= $policy->created_at ?>
             </td>
@@ -45,6 +45,7 @@
         </tr>
         <?php endforeach ?>
     </table>
+    <div class="paginate-container mt-3"><?= $pager->links() ?></div>
 
 </div>
 <?= $this->endSection() ?>

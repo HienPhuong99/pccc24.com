@@ -4,27 +4,18 @@ namespace App\Controllers;
 
 use App\Models\PageModel;
 use App\Models\PageTypeModel;
-use CodeIgniter\Database\BaseBuilder;
+use CodeIgniter\Exceptions\PageNotFoundException;
 
 class PageController extends BaseController
 {
-    public function index(): string
-    {
-        $pageModel   = new PageModel();
-        $pages = $pageModel->orderBy('id', 'DESC')->paginate(20);
-        $data = [
-            'pages'  => $pages,
-            'pager'  => $pageModel->pager,
-        ];
-
-        return view('pages/index', $data);
-    }
-
     public function category($slug): string
     {
         $pageTypeModel   = new PageTypeModel();
         $pageModel   = new PageModel();
         $pageType = $pageTypeModel->where('slug', $slug)->first();
+        if (! $pageType) {
+            throw PageNotFoundException::forPageNotFound();
+        }
         $pages = $pageModel->where('page_type_id', $pageType->id)
             ->where('slug NOT LIKE', 'tac-gia-%')
             ->orderBy('id', 'DESC')->paginate(20);
@@ -44,6 +35,9 @@ class PageController extends BaseController
         $page = $pageModel->where('slug', $slug)->first();
         if ($page) {
             $pageType = $pageTypeModel->where('id', $page->page_type_id)->first();
+            if (! $pageType) {
+                throw PageNotFoundException::forPageNotFound();
+            }
             $pages    = $pageModel->where('page_type_id', $page->page_type_id)
                 ->where('slug NOT LIKE', 'tac-gia-%')
                 ->findAll();
@@ -55,7 +49,7 @@ class PageController extends BaseController
 
             return view('pages/show', $data);
         } else {
-            return view('pages/notfound');
+            throw PageNotFoundException::forPageNotFound();
         }
     }
 }
