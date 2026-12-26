@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Filters;
+
+use CodeIgniter\Filters\FilterInterface;
+use CodeIgniter\HTTP\RequestInterface;
+use CodeIgniter\HTTP\ResponseInterface;
+use CodeIgniter\Exceptions\PageNotFoundException;
+
+/**
+ * SpamQueryStringFilter
+ *
+ * Chặn các request có query string rác/spam (ví dụ: ?prize/18650319, ?promo/abc)
+ * mà bot bên ngoài tạo ra để lợi dụng Google index.
+ *
+ * Chiến lược: WHITELIST — chỉ cho phép các query parameter đã biết,
+ * chặn tất cả query lạ + query dạng path (không có dấu "=").
+ */
+class SpamQueryStringFilter implements FilterInterface
+{
+    /**
+     * Whitelist các query parameter key hợp lệ (lowercase).
+     * Bất kỳ parameter nào không nằm trong danh sách này sẽ bị chặn.
+     *
+     * Để thêm parameter mới, chỉ cần thêm vào mảng này.
+     */
+    private const ALLOWED_PARAMS = [
+        // ── App parameters ────────────────────────────────
+        'q',            // Tìm kiếm sản phẩm, ảnh
+        'sorted',       // Sắp xếp danh mục sản phẩm
+        'page',         // Phân trang (CI4 Pager)
+        'page_type',    // Lọc loại trang (admin)
+
+        // ── Marketing / Tracking parameters ───────────────
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_term',
+        'utm_content',
+        'fbclid',       // Facebook Click ID
+        'gclid',        // Google Click ID
+        'msclkid',      // Microsoft/Bing Click ID
+        'ref',          // Referral tracking
+    ];
+
+    /**
+     * Các prefix spam phổ biến dùng trong query dạng path (không có "=").
+     * Ví dụ: ?prize/18650319, ?lucky/xxx
+     */
+    private const SPAM_PREFIXES = [
+        'prize',
+        'promo',
+        'gift',
+        'lucky',
+        'voucher',
+        'khuyenmai',
+        'tragiai',
+        'bonus',
+        'reward',
+        'win',
+        'casino',
+        'slot',
+        'bet',
+        'lottery',
+        'jackpot',
+    ];
+
+    /**
+     * Chạy trước mọi controller. Kiểm tra query string và trả 404 nếu không hợp lệ.
+     *
+     * @param RequestInterface $request
+     * @param mixed            $arguments
+     *
+     * @return void
+     */
+    public function before(RequestInterface $request, $arguments = null)
+    {
+        $queryString = $_SERVER['QUERY_STRING'] ?? '';
+
+        // Không có query string → cho qua
+        if ($queryString === '') {
+            return;
+        }
+
+        // ── 1. Phát hiện query string dạng path (không có dấu "=") ──
+        //    Ví dụ: ?prize/18650319, ?random/path/here
+        if (strpos($queryString, '=') === false) {
+            // Kiểm tra spam prefix đã biết
+            $firstSegment = strtolower(explode('/', $queryString)[0]);
+            if (in_array($firstSegment, self::SPAM_PREFIXES, true)) {
+                throw PageNotFoundException::forPageNotFound();
+            }
+
+            // Bất kỳ query dạng path (chứa "/") mà không có "=" → chặn
+            if (strpos($queryString, '/') !== false) {
+                throw PageNotFoundException::forPageNotFound();
+            }
+
+            // Query không có "=" cũng không có "/" → kiểm tra whitelist
+            // Ví dụ: ?randomword → parse_str tạo key "randomword" với value ""
+        }
+
+        // ── 2. Validate tất cả query parameter keys theo whitelist ──
+        parse_str($queryString, $params);
+        foreach (array_keys($params) as $key) {
+            $lowerKey = strtolower($key);
+            if (!in_array($lowerKey, self::ALLOWED_PARAMS, true)) {
+                throw PageNotFoundException::forPageNotFound();
+            }
+        }
+    }
+
+    /**
+     * Không cần xử lý gì sau controller.
+     */
+    public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
+    {
+        // Nothing needed
+    }
+}

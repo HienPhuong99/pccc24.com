@@ -1,0 +1,44 @@
+html, body, * {
+    font-family: 'Roboto', sans-serif !important;
+}
+/* Trả lại font cho icon Boxicons (bị rule ép Roboto ở trên phá) */
+.bx, .bx::before,
+[class^="bx-"], [class^="bx-"]::before,
+[class*=" bx-"], [class*=" bx-"]::before {
+    font-family: 'boxicons' !important;
+}
+
+/* Test kích cỡ, màu, H1, H2, H3 */
+
+
+.content-body h1 {
+    font-size: 24px !important;
+    line-height: 1.5 !important;
+}
+
+.content-body h2 {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+    font-weight: 700 !important;
+    color: #0369a1 !important; 
+}
+
+.content-body h3 {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+    color: #e03f2d !important; 
+}
+
+.content-body p, .content-body li {
+    font-size: 16px !important; 
+    line-height: 1.6 !important;
+}
+
+.content-body li {
+    margin-bottom: 8px !important;
+}
+
+.content-body h3 span {
+    font-size: 16px !important;
+}

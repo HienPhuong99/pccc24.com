@@ -1,0 +1,39 @@
+.custom-scroll-bar{
+    scrollbar-width: 4px;
+    scrollbar-width: thin !important;
+  }
+  .custom-scroll-bar::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .custom-scroll-bar::-webkit-scrollbar-thumb {
+    background-color: rgb(229 231 235);
+    border-radius: 4px;
+    -webkit-border-radius: 5px;
+  }
+  .custom-scroll-bar::-moz-scrollbar {
+    width: 4px;
+  }
+  .custom-scroll-bar::-moz-scrollbar-track {
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+  }
+  .custom-scroll-bar::-moz-scrollbar-thumb {
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    background-color: rgb(229 231 235);
+  }
+  .custom-scroll-bar::-moz-scrollbar-thumb:window-inactive {
+    background-color: rgb(229 231 235);
+  }
+  
+  /* No scroll bar */
+  .paginate-container .pagination::-webkit-scrollbar,
+  .no-scrollbar::-webkit-scrollbar{
+    display: none;
+  }
+  .paginate-container .pagination,
+  .no-scrollbar{
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }

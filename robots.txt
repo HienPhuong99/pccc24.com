@@ -1,0 +1,41 @@
+User-agent: Googlebot
+Disallow: /nogooglebot/
+
+# Chặn crawl URL có query string spam
+Disallow: /*?prize
+Disallow: /*?promo
+Disallow: /*?gift
+Disallow: /*?lucky
+Disallow: /*?voucher
+Disallow: /*?casino
+Disallow: /*?slot
+Disallow: /*?bet
+Disallow: /*?lottery
+Disallow: /*?jackpot
+Disallow: /*?khuyenmai
+Disallow: /*?bonus
+Disallow: /*?reward
+Disallow: /*?win
+Disallow: /*?tragiai
+
+User-agent: *
+Allow: /
+
+# Chặn crawl URL có query string spam (tất cả bot)
+Disallow: /*?prize
+Disallow: /*?promo
+Disallow: /*?gift
+Disallow: /*?lucky
+Disallow: /*?voucher
+Disallow: /*?casino
+Disallow: /*?slot
+Disallow: /*?bet
+Disallow: /*?lottery
+Disallow: /*?jackpot
+Disallow: /*?khuyenmai
+Disallow: /*?bonus
+Disallow: /*?reward
+Disallow: /*?win
+Disallow: /*?tragiai
+
+Sitemap: https://pccc24.com/sitemap.xml

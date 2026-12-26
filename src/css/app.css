@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import './style.css';
+@import './styles.css';
+@import './admin/c2-confirm.css';
+@import './admin/custom-alert.css';
+@import './share/paginator.css';
+@import './share/lightbox.css';
+@import './response.css';
+@import 'owl.carousel/dist/assets/owl.carousel.css';
+@import './custom.css';

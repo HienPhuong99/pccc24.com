@@ -1,0 +1,582 @@
+import { createRoot } from "react-dom/client";
+import ProductPreview from './reactjs/components/products/ProductPreview.js'
+// Hàm lấy số hình của slider
+window.getInfo = function(event){
+  var element = event.target;         
+  var items = event.item.count;     
+  var item = event.item.index + 1;  
+  if (item > items) {
+    item = item - items
+  }
+  var $div = $(`<label>${item}/${items}</label>
+                <i class='fa fa-picture-o ml-1'></i>
+              `);
+
+  $(`#${element.id}`).parent('.counterOwlContainer').find('.counterOwl').html($div)
+}
+// Chức năng báo lỗi form sau khi submit lên server.
+window.parse_errors = function(errorText, form){
+  let error;
+  if (!errorText) return;
+  if(typeof(errorText) == "string"){
+    try {
+      error = JSON.parse(errorText);
+    } catch (e) {
+      return;
+    }
+  }
+  else{
+    error = errorText;
+  }
+  if (!error || !error.errors) return;
+  var fields = $(form).find('.required');
+  remove_errors();
+  $(fields).each(function(index, el) {
+    let atribute = $(el).attr('id');
+    if( atribute in error.errors){
+      var er = error.errors[atribute];
+        $(el).after(`<label class='label-error text-danger mt-1'>${er}</label>`);  
+    }
+  });
+}
+
+window.remove_errors = function(){
+  $(".label-error").remove();
+  $('.input-with-errors').removeClass('input-with-errors');
+}
+// Thông báo thành công
+window.showSuccess = function(){
+  let $div = $("<div class='message-popup message-success'><span>Thành công</span><span><i class='fa fa-check-circle-o'></i></span></div>");
+  $div.fadeOut(3000).remove();
+  $('body').append($div);
+}
+
+// Thông báo thất bại
+window.showError = function() {
+  let $div = $("<div class='message-popup message-danger'><span>Đã xảy ra lỗi</span><span><i class='fa fa-exclamation-triangle'></i></span></div>");
+  $div.fadeOut(3000).remove();
+  $('body').append($div);
+}
+
+// Áp dụng bộ lọc
+window.applyFilter = function(ids){
+  var paramValue = ids.toString();
+  var _href = replaceUrlParam('propertyId', paramValue );
+  _href = removeUrlParam("page", _href);
+  window.location.href = _href; 
+}
+
+// Xóa bộ lọc
+window.removeFilter = function(ids){ 
+  var property_ids = getUrlVars()['propertyId'];
+  if (property_ids){
+    property_ids = property_ids.includes('%2C') ? property_ids.split('%2C') : property_ids.split(',');
+    function isin(value) {
+      return !ids.includes(value);
+    }
+    var paramValue = property_ids.filter(isin).toString();
+    var _href = replaceUrlParam('propertyId', paramValue );
+    _href = removeUrlParam("page", _href);
+    window.location.href = _href;   
+  }
+}
+
+// Lấy danh sách params url
+window.getUrlVars = function() {
+    var vars = {};
+    var parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,key,value) {
+        vars[key] = value;
+    });
+    return vars;
+}
+
+// Xóa param url
+window.removeUrlParam = function(key, sourceURL) {
+    var rtn = sourceURL.split("?")[0],
+        param,
+        params_arr = [],
+        queryString = (sourceURL.indexOf("?") !== -1) ? sourceURL.split("?")[1] : "";
+    if (queryString !== "") {
+        params_arr = queryString.split("&");
+        for (var i = params_arr.length - 1; i >= 0; i -= 1) {
+            param = params_arr[i].split("=")[0];
+            if (param === key) {
+                params_arr.splice(i, 1);
+            }
+        }
+        rtn = rtn + "?" + params_arr.join("&");
+    }
+    return rtn;
+}
+
+// Thay đổi param url
+window.replaceUrlParam = function(paramName, paramValue){
+  var url = window.location.href;
+    if (paramValue == null) {
+        paramValue = '';
+    }
+    var pattern = new RegExp('\\b('+paramName+'=).*?(&|#|$)');
+    if (url.search(pattern)>=0) {
+        return url.replace(pattern,'$1' + paramValue + '$2');
+    }
+    url = url.replace(/[?#]$/,'');
+    return url + (url.indexOf('?')>0 ? '&' : '?') + paramName + '=' + paramValue;
+}
+
+window.onlyUnique = function(value, index, self) {
+  return self.indexOf(value) === index;
+}
+
+// Chức năng xem hình lớn
+;(function(window, undefined) {
+  "use strict";
+
+  var $ = window.jQuery;
+
+    $.lightbox = {version: '1.0'};
+    $.fn.lightbox = function(params) {
+        var defaultParams = {
+          hook: 'rel',
+          target: 'lightbox',
+          classname: '.lightbox-box',
+          markup: `<div class="lightbox-box"> 
+                <span class="lightbox-close"><span class="x-lightbox"></span></span>
+                <div id="lightbox-container"> 
+                </div> 
+                <div class="lightbox-gallery-container">{gallery_markup}</div>
+                <a class="lightbox-next no-close" href="javascript:"><i class="arrow right"></i></a> 
+            <a class="lightbox-prev no-close" href="javascript:"><i class="arrow left"></i></a> 
+              </div>`,   
+          gallery_markup: `<div class="lightbox-gallery"> 
+                <span id="currentGalleryPage"></span>/<span id="totalGalleryPage"></span>
+                <div id="list-gallery-container">
+                  <div id="list-gallery">{gallery}</div> 
+                </div>
+              </div>`,
+          image_markup: `<img id="lightboxImage" src="{path}" />`,     
+        };
+
+        params = $.extend({}, defaultParams, params); 
+
+        var settings = params;
+        /**
+    * Initialize lightbox.
+    */
+    $.lightbox.initialize = function(){
+      var lightbox_images = [];  
+          var set_position = 0;
+      var target = settings.target;
+      var images = []
+      $('img').each(function(){
+        if($(this).data('id') == target){
+          images.push(this)
+        }
+      })  
+
+      
+      images.forEach((n, i) =>{   
+        lightbox_images.push($(n).data('href')); 
+      }); 
+      
+      lightbox_images = lightbox_images.filter(onlyUnique);
+
+      set_position = lightbox_images.indexOf($(this).data('href'))
+      $.lightbox._build_overlay(lightbox_images, set_position);
+      $.lightbox.open(lightbox_images, set_position);
+    };
+
+    $.lightbox.open = function(lightbox_images, set_position){  
+      
+      var img = settings.image_markup.replace(/{path}/g, lightbox_images[set_position]);
+    
+      $(settings.classname).find("#lightbox-container").html(img);
+      $.lightbox._showLightbox(lightbox_images, set_position);
+    };
+
+    $.lightbox.close = function(event){
+      $(settings.classname).remove();
+    };
+
+    $.lightbox._showLightbox = function (lightbox_images, set_position){
+      var count = lightbox_images.length;   
+      
+      //var set_position = 0;
+      $.lightbox._showCurrentPage(set_position + 1, count)
+      let currentImage;
+
+      $(settings.classname).find('.lightbox-click').each(function(idx, el){
+        if($(el).data('index') == set_position + 1){
+          currentImage = el;
+        }
+      })
+      
+      $(settings.classname).find('.lightbox-click').click(function(){
+        let src = $(this).attr('src');
+        set_position = $(this).data('index');
+        $.lightbox._showCurrentPage(set_position, count);
+        $('.lightbox-click').removeClass('current')
+        $(this).addClass('current');
+        var img = settings.image_markup.replace(/{path}/g, src);
+        set_position = lightbox_images.indexOf(src);
+        $(settings.classname).find("#lightbox-container").html(img);
+
+        // Trượt hình lên xuống
+        if ($('#list-gallery').children().length > 6) {
+          
+            if ($(this).index() >= 5 && $(this).index() < count){
+              $('#list-gallery').css('top', - ($(this).index() - 2) * 53 + 'px')
+            } else if ($(this).index() == count) {
+              $('#list-gallery').css('top', -(count - 5) * 53 + 'px')
+            } else {
+              $('#list-gallery').css('top', '0')
+            }
+          }
+      })    
+      
+      $(settings.classname).find(".lightbox-close").click(function(){
+        $.lightbox.close();
+      })
+
+      $(currentImage).trigger('click');
+
+      $(settings.classname).click(function(e){
+        var targets = ["A", "I", "IMG"];
+        if(!targets.includes(e.target.tagName)){          
+          $.lightbox.close();
+        }
+      })
+
+      $(settings.classname).find(".lightbox-next").click(function(){        
+        set_position = set_position + 1;        
+        if(set_position > count - 1)
+          set_position = 0;
+        var img = settings.image_markup.replace(/{path}/g,lightbox_images[set_position]);
+        
+        $(settings.classname).find("#lightbox-container").html(img);
+
+        $.lightbox._showCurrentPage(set_position + 1, count);
+        $('.lightbox-click').removeClass('current')
+        $('.lightbox-click').each(function(inx, el){
+          if($(el).data('index') == set_position + 1){
+            $(el).addClass('current')
+          }
+        })
+        if (count > 7) {
+            if (set_position >= 3 && set_position  < count - 1){
+              $('#list-gallery').css('top', -(set_position - 2) * 53 + 'px')
+            } else if (set_position == count - 1) {
+              $('#list-gallery').css('top', -(count - 4) * 53 + 'px')
+            } else {
+              $('#list-gallery').css('top', '0')
+            }
+        }
+      })
+
+      $(settings.classname).find(".lightbox-prev").click(function(){        
+        set_position = set_position - 1;
+        if(set_position < 0)
+          set_position = count - 1;
+        var img = settings.image_markup.replace(/{path}/g,lightbox_images[set_position]);
+        
+        $(settings.classname).find("#lightbox-container").html(img);
+        $.lightbox._showCurrentPage(set_position + 1, count);
+
+        $('.lightbox-click').removeClass('current')
+        $('.lightbox-click').each(function(inx, el){
+          if($(el).data('index') == set_position + 1){
+            $(el).addClass('current')
+          }
+        })
+
+        if (count > 7) {
+            if (set_position >= 3 && set_position < count - 1){
+              $('#list-gallery').css('top', -(set_position - 2) * 53 + 'px')
+            } else if (set_position == count - 1) {
+              $('#list-gallery').css('top', -(count - 4) * 53 + 'px')
+            } else {
+              $('#list-gallery').css('top', '0')
+            }
+          }
+      })
+
+      if(count < 2){
+        $(settings.classname).find(".lightbox-prev").hide();
+        $(settings.classname).find(".lightbox-next").hide();
+      }
+      
+      
+      $(settings.classname).show();
+    };
+
+    $.lightbox._showCurrentPage = function(current, total){
+      $(settings.classname).find("#currentGalleryPage").html(current)
+      $(settings.classname).find('#totalGalleryPage').html(total)
+    }
+
+    $.lightbox._build_overlay = function(lightbox_images, position){
+            
+      var galleryInner = "";
+      var classname = '';
+      var img_src = '';
+      
+      for (var i = 0; i < lightbox_images.length; i++) {
+        if(lightbox_images[i].match(/\b(jpg|jpeg|png|gif)\b/gi)){
+          img_src = lightbox_images[i];
+          
+        }
+        if(i == position){
+          classname = 'current';
+        }
+        else{
+          classname = '';
+        }
+        galleryInner += "<img id='"+ (i+1).toString() +"' data-index='"+ (i+1).toString() +"' src='" + img_src + "' alt='' class='lightbox-click " + classname + "'/>";
+      };    
+
+      var gallery = settings.gallery_markup.replace(/{gallery}/g, galleryInner);            
+      
+      settings.markup = settings.markup.replace(/{gallery_markup}/g, gallery)
+
+      if($('body').find(settings.classname).length == 0)
+      {
+        $('body').append(settings.markup);
+      }
+
+      $('#list-gallery').html(galleryInner)
+      $(".lightbox-gallery-container").html(gallery)
+          
+    };
+
+    return $(this).unbind('click').bind('click', $.lightbox.initialize);
+    };
+})(window);
+
+/**
+ * Format tiền tệ
+ *
+ */
+window.formatMoney = function(
+  amount,
+  decimalCount = 0,
+  decimal = '.',
+  thousands = ',',
+) {
+  try {
+    decimalCount = Math.abs(decimalCount);
+    decimalCount = isNaN(decimalCount) ? 2 : decimalCount;
+
+    const negativeSign = amount < 0 ? '-' : '';
+
+    let i = parseInt(
+      (amount = Math.abs(Number(amount) || 0).toFixed(decimalCount)),
+    ).toString();
+    let j = i.length > 3 ? i.length % 3 : 0;
+
+    return (
+      negativeSign +
+      (j ? i.substr(0, j) + thousands : '') +
+      i.substr(j).replace(/(\d{3})(?=\d)/g, '$1' + thousands) +
+      (decimalCount
+        ? decimal +
+          Math.abs(amount - i)
+            .toFixed(decimalCount)
+            .slice(2)
+        : '')
+    );
+  } catch (e) {
+    console.log(e);
+  }
+};
+
+// Image Path
+window.imagePath = (photoPath) => {
+  var path = `${baseUrl}uploads/${photoPath}`;
+  return path;
+}
+// Kiểm tra current route
+window.route = function(link){
+  var currentLink = window.location.pathname;
+  return currentLink === link;
+}
+/// Route path
+/// arguments: name, object paramater
+window.routePath = function() {
+  // arguments = 'name', object{'name': "name 1", 'value': 'value 1'}
+  let params = arguments;
+
+  if(params.length == 0){
+    console.error('Invalid route name')
+    return;
+  }
+
+  let object = null;
+  let name = params[0];
+
+  if(params[1] != undefined){
+    object = params[1];
+  }
+
+  if(name === 'root'){
+    return '/';
+  }
+
+  if(name === 'login') {
+    return '/login';
+  }
+
+  if( name === 'register') {
+    return '/register';
+  }
+
+  if( name === 'users.show' ){
+    return `/users/${object.id}`;
+  }
+
+  if( name === 'products.show' ){
+    return `/${object.slug}/${object.id}.html`;
+  }
+
+  if(name === 'products.redirect'){
+    return `/product/redirect/${object.id}`
+  }
+
+  if( name === 'categories.show' ){
+    return `/product/${object.slug}.html`;
+  }
+
+  if(name==='articles.show'){
+    return `/tin-tuc/${object.slug}/${object.id}.html`
+  }
+  
+  if( name === 'pages.show') {
+    return `/page/${object.slug}/${object.id}.html`
+  }
+
+  if( name === 'checkout') {
+    return `/checkout`
+  }
+
+  if( name === 'carts.index') {
+    return `/carts`
+  }
+
+  if(name === 'account') {
+    return '/users/info'
+  }
+
+  if(name === 'orders.index') {
+    return '/orders'
+  }
+
+  if(name === 'change-password') {
+    return '/passwords/edit'
+  }
+}
+
+window.priceProduct = (price) => {
+  if(price > 0){
+    return formatMoney(price) + "đ";
+  }
+  else{
+    return "Liên hệ";
+  }
+}
+// Split array
+window.makeArraySlider = (lists, perChunk) => {  
+
+  const inputArray = lists ?? []
+
+  const result = inputArray.reduce((resultArray, item, index) => { 
+    const chunkIndex = Math.floor(index/perChunk)
+
+    if(!resultArray[chunkIndex]) {
+      resultArray[chunkIndex] = [] // start a new chunk
+    }
+
+    resultArray[chunkIndex].push(item)
+
+    return resultArray
+  }, [])
+
+  return result;
+}
+
+// Xem nhanh sản phẩm
+window.previewProduct = (id) => {
+  if(window.innerWidth > 768){
+    axios.get(`/v1/products/${id}`)
+    .then((response) => {
+      let containerPreviewProduct = document.getElementById('ProductPreviewApp');
+      const r = createRoot(containerPreviewProduct)
+      r.render(<ProductPreview product={response.data}/>);
+      $("#preview-box").removeClass('hidden')
+    })
+  }
+  else{
+    window.location.href = routePath('products.redirect', {id: id})
+  }
+}
+// Thêm vào giỏ hàng
+window.addCart = (id, q=1) => {
+  event.preventDefault();
+    var action = '/v1/carts';
+    var formData = {
+      'product_id': id,
+      'quantity': q
+    }
+    axios.post(action,
+      formData
+    )
+    .then((response)=>{
+        
+      $(".countCart").html(response.data.count)
+      let message = 'Thành công';
+      if (response.data.message){
+        message = response.data.message;          
+      }
+      
+      let conf = {            
+        title: "Thông báo",
+        body: message,
+      };
+
+      CustomAlert(conf);  
+        
+    })
+    .catch((error) => {     
+      let conf = {            
+        title: "Thông báo",
+        body: "Hệ thống đang gặp sự cố, vui lòng thử lại sau!",
+        danger: true,
+      };
+
+      CustomAlert(conf);               
+    }); 
+}
+//
+window.closePreview = () => {
+  $("#preview-box").addClass('hidden')
+}
+
+window.hideFilter = () => {
+  $("#filterCategory").addClass('hidden');
+    $(".popup-fixed-content-bars").removeClass('show')
+}
+
+window.closeMenu = () => {
+  $('.menu-mobile').addClass('hidden')
+}
+
+/* Show copied text */
+window.copyClipboard = function(control){
+	let span = document.createElement('span')
+	span.className = "tooltiptext show";
+	span.innerHTML = "Copied";
+	if(control.dataset.value){
+		navigator.clipboard.writeText(control.dataset.value);
+		control.appendChild(span)
+		setTimeout(() => {
+			span.remove();
+		}, 1000)
+	}
+}

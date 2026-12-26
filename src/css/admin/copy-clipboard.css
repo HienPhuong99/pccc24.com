@@ -1,0 +1,38 @@
+/**
+Copy to clipboard
+*/
+.tooltip-clipboard {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+}
+.tooltip-clipboard .tooltiptext{
+    visibility: hidden;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 0px 6px;
+    font-size: 13px;
+    position: absolute;
+    z-index: 1;
+    bottom: 150%;
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+}
+.tooltip-clipboard .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+}
+.tooltip-clipboard .tooltiptext.show {
+    visibility: visible;
+    opacity: 1;
+}
+/* End Copy clipboard */
