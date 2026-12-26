@@ -68,9 +68,9 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chỉ có trên máy, ch
      AND table_name IN ('articles','categories','pages','page_types','photos','policies','products','services','settings','sliders','users');
    ```
    Thiếu bảng nào thì chạy cho bảng đó, trước khi tải mã lên: ``ALTER TABLE `ten_bang` ADD `updated_at` DATETIME NULL;``
-3. Kiểm tra hosting có **PHP 8.2 trở lên** (nên 8.3), đã bật `intl`, `mbstring`, `mysqli`. Trang thật đang chạy PHP 8.1.34, bản mới không chạy được trên đó. Nếu phải ở lại PHP 8.1, xem khung cuối mục này.
+3. **Đổi PHP trước:** trong cPanel, mục MultiPHP Manager, chuyển tên miền từ PHP 8.1 sang **PHP 8.3** (`ea-php83`), bật `intl`, `mbstring`, `mysqli`. Mở lại trang thật để chắc chắn vẫn chạy: mã cũ đã thử được trên PHP 8.3 nên trang không bị gián đoạn. Không nên chọn 8.2 vì bản này hết hạn vá bảo mật ngày 31/12/2026.
 4. Tải lên toàn bộ mã, gồm cả `vendor/` (thư mục này không nằm trong git, lấy từ máy). **Giữ nguyên** trên máy chủ: `.env`, `writable/`, `public/uploads/` (chỉ thêm file `public/uploads/.htaccess`).
-5. Trong cPanel, mục MultiPHP Manager, chọn lại PHP 8.2+ cho tên miền **sau khi** tải lên, vì `.htaccess` trong bản này còn ghi PHP 8.1. Trang sẽ báo lỗi trong lúc giữa bước 4 và bước 5, nên làm vào giờ vắng khách.
+5. `.htaccess` trong bản này đã ghi sẵn `ea-php83`. **Hosting không có PHP 8.3 thì phải sửa 2 chỗ `ea-php83`** ở cuối `.htaccess` thành bản đang chọn (ví dụ `ea-php84`, cũng đã thử đạt) trước khi tải lên, nếu không máy chủ có thể trả mã PHP ra dạng chữ.
 6. **Xóa trên máy chủ** (tải đè không tự xóa): `public/scan.php`, `public/sitemap.xml`, `public/error_log`, `public/static/jquery-3.5.1.min.js`, `sitemap.xml` và `robots.txt` ở thư mục gốc. Còn `public/sitemap.xml` thì sitemap mới không hiện ra.
 7. Mở thử trang chủ, một sản phẩm, một bài viết, `/san-pham`, `/sitemap.xml`, `/llms.txt`, đăng nhập quản trị (phải đăng nhập lại một lần), lưu thử một bài.
 8. Trong Google Search Console, gửi lại `https://pccc24.com/sitemap.xml`.
@@ -86,7 +86,7 @@ git commit -m "Quay lại CodeIgniter 4.4.3"
 composer install
 ```
 
-Bỏ qua bước 5. Bản này còn 31 cảnh báo bảo mật của CodeIgniter cũ, nên chỉ dùng tạm.
+Bỏ qua bước 3, và sửa 2 chỗ `ea-php83` trong `.htaccess` về `ea-php81`. Bản này còn 31 cảnh báo bảo mật của CodeIgniter cũ, nên chỉ dùng tạm.
 
 ## 7. Việc cần chủ trang quyết định
 
