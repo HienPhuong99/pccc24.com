@@ -213,12 +213,6 @@ $( document ).ready(function(){
         });         
       }
     });
-  	// Xóa dữ liệu
-  	// Xóa tài nguyên DELETE method
-	$(".destroy-item-resource").click(function(event) {
-	    destroyItem(event, event.target);
-	});
-
 	// Xem trước hình ảnh khi upload
 	$(".upload-file").change(function() {
   		readURL(this);
@@ -254,89 +248,7 @@ window.showSuccessMessage = function(message){
   $(".notification").removeAttr('style').removeClass("bg-danger").addClass("bg-success").html(message).delay(3000).fadeOut();
 }
 
-// Xóa bằng method DELETE
-window.destroyItem = function(event, ctr){
-  if (event && event.preventDefault) event.preventDefault();
-  var $el = ctr ? ($(ctr).closest('a').length ? $(ctr).closest('a') : $(ctr)) : $(event ? (event.currentTarget || event.target) : this).closest('a');
-  var href = $el.attr('href');
-  if (!href) return;
-
-  var performDelete = function() {
-    var csrfToken = $('meta[name="csrf-token"]').attr('content') || '';
-    var csrfName = $('meta[name="csrf-token-name"]').attr('content') || 'csrf_test_name';
-    var csrfData = { _method: 'DELETE' };
-    if (csrfToken && csrfName) {
-      csrfData[csrfName] = csrfToken;
-    }
-
-    axios({
-      method: 'delete',
-      url: href,
-      data: csrfData,
-      headers: {
-        'X-CSRF-TOKEN': csrfToken,
-        'X-Requested-With': 'XMLHttpRequest'
-      }
-    })
-    .then(response => {
-      var id = (response && response.data && response.data.id) ? response.data.id : null;
-      if (!id) {
-        var parts = href.split('/');
-        id = parts[parts.length - 1];
-      }
-      if (id) {
-        $("#item-" + id).slideUp(500, function() { $(this).remove(); });
-      }
-      if (typeof showSuccess === 'function') {
-        showSuccess();
-      }
-    })
-    .catch(function (error) {
-      // Fallback post with _method=DELETE
-      axios.post(href, csrfData, {
-        headers: {
-          'X-CSRF-TOKEN': csrfToken,
-          'X-Requested-With': 'XMLHttpRequest'
-        }
-      })
-      .then(response => {
-        var id = (response && response.data && response.data.id) ? response.data.id : null;
-        if (!id) {
-          var parts = href.split('/');
-          id = parts[parts.length - 1];
-        }
-        if (id) {
-          $("#item-" + id).slideUp(500, function() { $(this).remove(); });
-        }
-        if (typeof showSuccess === 'function') {
-          showSuccess();
-        }
-      })
-      .catch(function(err) {
-        if (typeof showError === 'function') {
-          showError();
-        }
-      });
-    });
-  };
-
-  let conf = {            
-      title: "Thông báo",
-      body: "Xóa mục này?",
-      btn_yes: "Xóa",
-      btn_no: "Hủy"
-  };
-
-  if (typeof CustomConfirm === 'function') {
-    CustomConfirm(conf, (confirmed) => {          
-      if (confirmed) {
-        performDelete();
-      }
-    });
-  } else if (confirm("Bạn có chắc chắn muốn xóa mục này không?")) {
-    performDelete();
-  }
-}
+// destroyItem (xóa bằng method DELETE) nằm trong app/Views/layouts/admin.php
 
 
 window.copyImagePathClipboard =  function(path) {

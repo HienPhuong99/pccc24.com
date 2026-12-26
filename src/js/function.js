@@ -320,7 +320,7 @@ window.onlyUnique = function(value, index, self) {
       var img_src = '';
       
       for (var i = 0; i < lightbox_images.length; i++) {
-        if(lightbox_images[i].match(/\b(jpg|jpeg|png|gif)\b/gi)){
+        if(lightbox_images[i].match(/\b(jpg|jpeg|png|gif|webp)\b/gi)){
           img_src = lightbox_images[i];
           
         }
@@ -390,8 +390,9 @@ window.formatMoney = function(
 
 // Image Path
 window.imagePath = (photoPath) => {
-  var path = `${baseUrl}uploads/${photoPath}`;
-  return path;
+  if(!photoPath) return `${baseUrl}images/no-image.png`;
+  if(/^https?:\/\//.test(photoPath)) return photoPath;
+  return `${baseUrl}uploads/${photoPath}`;
 }
 // Kiểm tra current route
 window.route = function(link){
@@ -433,23 +434,19 @@ window.routePath = function() {
   }
 
   if( name === 'products.show' ){
-    return `/${object.slug}/${object.id}.html`;
-  }
-
-  if(name === 'products.redirect'){
-    return `/product/redirect/${object.id}`
+    return `/san-pham/${object.slug}/${object.id}`;
   }
 
   if( name === 'categories.show' ){
-    return `/product/${object.slug}.html`;
+    return `/san-pham/${object.slug}`;
   }
 
   if(name==='articles.show'){
-    return `/tin-tuc/${object.slug}/${object.id}.html`
+    return `/tin-tuc/${object.slug}/${object.id}`
   }
   
   if( name === 'pages.show') {
-    return `/page/${object.slug}/${object.id}.html`
+    return `/pages/${object.slug}`
   }
 
   if( name === 'checkout') {
@@ -502,58 +499,19 @@ window.makeArraySlider = (lists, perChunk) => {
 }
 
 // Xem nhanh sản phẩm
+let previewRoot = null;
 window.previewProduct = (id) => {
-  if(window.innerWidth > 768){
-    axios.get(`/v1/products/${id}`)
-    .then((response) => {
-      let containerPreviewProduct = document.getElementById('ProductPreviewApp');
-      const r = createRoot(containerPreviewProduct)
-      r.render(<ProductPreview product={response.data}/>);
-      $("#preview-box").removeClass('hidden')
-    })
-  }
-  else{
-    window.location.href = routePath('products.redirect', {id: id})
-  }
-}
-// Thêm vào giỏ hàng
-window.addCart = (id, q=1) => {
-  event.preventDefault();
-    var action = '/v1/carts';
-    var formData = {
-      'product_id': id,
-      'quantity': q
+  axios.get(`/v1/products/${id}`)
+  .then(({data}) => {
+    if(window.innerWidth <= 768){
+      window.location.href = routePath('products.show', data);
+      return;
     }
-    axios.post(action,
-      formData
-    )
-    .then((response)=>{
-        
-      $(".countCart").html(response.data.count)
-      let message = 'Thành công';
-      if (response.data.message){
-        message = response.data.message;          
-      }
-      
-      let conf = {            
-        title: "Thông báo",
-        body: message,
-      };
-
-      CustomAlert(conf);  
-        
-    })
-    .catch((error) => {     
-      let conf = {            
-        title: "Thông báo",
-        body: "Hệ thống đang gặp sự cố, vui lòng thử lại sau!",
-        danger: true,
-      };
-
-      CustomAlert(conf);               
-    }); 
+    previewRoot = previewRoot || createRoot(document.getElementById('ProductPreviewApp'));
+    previewRoot.render(<ProductPreview product={data}/>);
+    $("#preview-box").removeClass('hidden')
+  })
 }
-//
 window.closePreview = () => {
   $("#preview-box").addClass('hidden')
 }
@@ -565,6 +523,8 @@ window.hideFilter = () => {
 
 window.closeMenu = () => {
   $('.menu-mobile').addClass('hidden')
+  $('body').removeClass('overflow-hidden')
+  $('.show-menu').attr('aria-expanded', false).trigger('focus')
 }
 
 /* Show copied text */

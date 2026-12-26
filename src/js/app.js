@@ -3,12 +3,10 @@ import 'owl.carousel';
 import './function.js';
 import './custom-alert.js';
 import './custom-confirm.js';
-import './reactjs/components/home/PopularProduct.jsx'
 //import './reactjs/components/footer/FooterApp.jsx'
 //import './reactjs/components/carts/CartIndexApp.jsx'
 //import './reactjs/components/checkout/CheckoutIndexApp.jsx'
 import './reactjs/components/search/SortSearch.jsx'
-import './reactjs/components/products/ProductFilter.jsx'
 //import './reactjs/components/auth/Auth.jsx'
 //import './reactjs/components/ads/AdApp.jsx'
 import './reactjs/components/support/SupportApp.jsx'
@@ -33,26 +31,31 @@ $( document ).ready(function(){
 
 	  });
 	}
-	$(".out-circle .close-icon").click( function(){
-		$(".def-content").toggleClass('unsee')
-		$(this).toggleClass('unsee')
+	const toggleSupport = () => {
+		const open = $(".def-content").toggleClass('unsee').hasClass('unsee') === false;
+		$(".out-circle .close-icon").toggleClass('unsee', !open).attr('aria-expanded', open);
+	}
+	$(".out-circle .close-icon, .def-header .close-icon").on('click', toggleSupport)
+	$('.show-menu').on('click', function(){
+		$('.menu-mobile').removeClass('hidden').find('a, button').first().trigger('focus');
+		$('body').addClass('overflow-hidden');
+		$(this).attr('aria-expanded', true);
 	})
-	$(".def-header .close-icon").click( function(){
-		$(".def-content").toggleClass('unsee')
-		$(".out-circle .close-icon").toggleClass('unsee')
-	})
-	$('.show-menu').click(function(){
-		$('.menu-mobile').removeClass('hidden');
+	$(document).on('keydown', (e) => {
+		if (e.key !== 'Escape') return;
+		if ($('.menu-mobile').is(':visible')) closeMenu();
+		if ($('#preview-box').is(':visible')) closePreview();
+		if ($.lightbox && $.lightbox.close) $.lightbox.close();
 	})
 
 	$("#toggle-menu-ct-mobile").click(function(){
-		$(".menu-ct-mobile").toggleClass('hidden')
+		$(this).attr('aria-expanded', !$(".menu-ct-mobile").toggleClass('hidden').hasClass('hidden'))
 	})
 
 	$(".show-ct-child-mobile").click(function(){
 		var $parent = $(this).parents('.li-parent');
 		var $ul = $parent.find('ul');
-		$ul.toggleClass('hidden')
+		$(this).attr('aria-expanded', !$ul.toggleClass('hidden').hasClass('hidden'))
 	})
 	$('.btn-style').on('mouseenter', function (e) {
 		var parentOffset = $(this).offset(),

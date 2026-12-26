@@ -55,7 +55,8 @@
   color: #fff;
   background: #fc4069;
 }
-.has-dropdown:hover .dropdown-menu-hide {
+.has-dropdown:hover .dropdown-menu-hide,
+.has-dropdown:focus-within .dropdown-menu-hide {
   display: block;
   margin-top: 0;
   z-index: 30;
@@ -79,7 +80,8 @@
   transition: all 0.3s ease 0s;
   position: absolute;
 }
-.dropdown-menu li.dropdown-submenu:hover .dropdown-menu {
+.dropdown-menu li.dropdown-submenu:hover .dropdown-menu,
+.dropdown-menu li.dropdown-submenu:focus-within .dropdown-menu {
   left: 100%;
   top: 0;
   z-index: 30;
@@ -132,7 +134,8 @@
 .itemProduct:hover {
   @apply opacity-75;
 }
-.itemProduct:hover .previewProduct {
+.itemProduct:hover .previewProduct,
+.itemProduct:focus-within .previewProduct {
   display: block;
 }
 .previewProduct {

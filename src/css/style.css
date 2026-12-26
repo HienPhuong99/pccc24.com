@@ -95,7 +95,8 @@ svg:not(:root) {
 .def-content .item.messenger > a .img {
   background: #31adff;
 }
-.def-content .item.mail > a .img {
+.def-content .item.mail > a .img,
+.def-content .item.email > a .img {
   background: #16a34a;
 }
 .def-content .item > a .detail {

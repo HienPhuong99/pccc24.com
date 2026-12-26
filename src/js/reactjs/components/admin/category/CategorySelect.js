@@ -36,6 +36,7 @@ function CategorySelect(props){
 	const selectCategory = (category) => {
 		let parents = categories.filter((c) => c.parent_id == category.id);
 		if(category.parent_id == null){
+			setParentId(category.id);
 			setCategories2(parents);
 		}
         if(parents.length > 0 && category.parent_id == null){
@@ -46,7 +47,8 @@ function CategorySelect(props){
 	}
 
 	const changeCategory = (e, level) => {
-		//selectCategoryChange(e.target.value, level);
+		const category = categories.find((c) => c.id == e.target.value);
+		if (category) selectCategory(category);
 	}
 
     return (
@@ -56,20 +58,16 @@ function CategorySelect(props){
                 <select value={parentId} required={true}  name="parent_id" size="10" className="w-full" onChange={(e)=>changeCategory(e, 1)}>
                     
                     {categories1 && categories1.map((c, i) => {
-                        return <option key={i} value={c.id} 
-                                    
-                                        onClick={()=>selectCategory(c)}>{c.name}</option>
+                        return <option key={i} value={c.id}>{c.name}</option>
                     })}
                 </select>
             </div>
             {categories2.length > 0 &&
             <div className="col-4">		
-                <select value={categoryId} name="category_children_id" onChange={()=>{}} required={true} size="10"  className="w-full">
+                <select value={categoryId} name="category_children_id" onChange={(e)=>changeCategory(e, 2)} required={true} size="10"  className="w-full">
                     
                     {categories2 && categories2.map((c2, j) => {
-                        return <option key={j} value={c2.id} 
-                        
-                                        onClick={()=>selectCategory(c2)}>{c2.name}</option>
+                        return <option key={j} value={c2.id}>{c2.name}</option>
                     })}
                 </select>
             </div>

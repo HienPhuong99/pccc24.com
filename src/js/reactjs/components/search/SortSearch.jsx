@@ -44,19 +44,18 @@ function SortSearch(props){
 
 	return (
 		<div className="relative">
-			<span className="flex gap-2 cursor-pointer items-center justify-between" onClick={() => setShowBox(!showBox)}>
+			<button type="button" aria-label="Sắp xếp" aria-expanded={showBox} className="flex gap-2 cursor-pointer items-center justify-between" onClick={() => setShowBox(!showBox)}>
 				<span className="sm:block xs-s:hidden">Sắp xếp theo:</span>
 				<span className="sm:block xs-s:hidden">{currentSelected ? currentSelected.name : "Mặc định"}</span>
 				<Icon name="filter" className="sm:h-5 sm:w-5 xs-s:h-6 xs-s:w-6"/>
-
-			</span>
+			</button>
 			{showBox &&
 				<div className="absolute right-0 z-20 top-8">
 					<div className="relative p-3 w-36 z-20 bg-white rounded shadow">
 					{sortedLists.map((_sort, index) => {
-						return <div onClick={() => changeSorted(_sort.id)} key={index} className="py-1 cursor-pointer hover:text-sky-500">
+						return <button type="button" onClick={() => changeSorted(_sort.id)} key={index} className="block w-full text-left py-1 cursor-pointer hover:text-sky-500">
 							{_sort.name}
-		                </div>
+		                </button>
 					})}				
 					</div>	
 					<div onClick={() => setShowBox(false)} className="fixed inset-0 bg-black opacity-0 z-10"></div>

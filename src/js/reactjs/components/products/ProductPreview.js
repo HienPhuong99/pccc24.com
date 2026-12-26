@@ -1,46 +1,26 @@
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import Icon from '@/reactjs/widgets/Icon'
 function ProductPreview({product}){
-
-	const [quantity, setQuantity] = useState(1)
-
-	const changeQuantity = (e) => {
-		setQuantity(e.target.value)
-	
-	}
-
-	const upQuantity= (e) => {
-		setQuantity(prevQuantity => prevQuantity + 1)
-	}
-
-	const downQuantity = (e) => {
-		setQuantity(quantity == 1 ? 1 : quantity - 1)
-	}
-	
-	const addCartPreview = () => {
-		window.addCart(product.id, quantity)
-	}
 	return (
 		<React.Fragment>
-			<span onClick={() => closePreview()} className="rounded-full border bg-slate-100 cursor-pointer hover:text-white hover:bg-amber-200 flex items-center justify-center p-2 absolute -top-5 -right-5 z-20">
+			<button type="button" aria-label="Đóng" onClick={() => closePreview()} className="rounded-full border bg-slate-100 cursor-pointer hover:text-white hover:bg-amber-200 flex items-center justify-center p-2 absolute -top-5 -right-5 z-20">
                 <Icon name="close" className="w-4 h-4"/>
-
-            </span>
+            </button>
 			<div className="p-5 max-h-full ">
 				<div className="grid grid-cols-4 max-h-full">
 					<div className="col-span-2 max-h-full">
 						<div className='w-full flex items-center justify-center h-full pr-4'>
-							<img className="preview-image" src={imagePath(product.image_url)} />
+							<img className="preview-image" src={imagePath(product.image_url)} alt={product.name} />
 						</div>
 					</div>
 					<div className="col-span-2">
-						<h1 className="text-xl">
+						<h2 className="text-xl">
 							<a href={routePath('products.show', {slug: product.slug, id: product
 								.id})}>
 								{product.name}
 							</a>
 
-						</h1>
+						</h2>
 
 						<div className="text-slate-400 mt-2 flex gap-4">
 							{product.product_code && 

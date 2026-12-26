@@ -42,3 +42,25 @@ html, body, * {
 .content-body h3 span {
     font-size: 16px !important;
 }
+
+/* Cột nội dung co được, bảng rộng cuộn ngang thay vì đẩy vỡ trang */
+.right-content { min-width: 0; }
+.content-body iframe { max-width: 100%; }
+@media (max-width: 1024px) {
+    .content-body table { display: block; max-width: 100%; overflow-x: auto; }
+}
+
+/* Viền rõ khi dùng bàn phím */
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid #0369a1;
+    outline-offset: 2px;
+}
+
+/* Hiện sẵn băng chuyền trước khi JS chạy (thư viện mặc định ẩn hẳn) */
+.owl-carousel:not(.owl-loaded) { display: flex; gap: 15px; overflow: hidden; }
+.owl-carousel:not(.owl-loaded) > * { flex: 0 0 calc(50% - 7.5px); min-width: 0; }
+#sliders:not(.owl-loaded) > * { flex-basis: 100%; }
+@media (min-width: 890px) {
+    .SLIDER-PRODUCT-CT:not(.owl-loaded) > * { flex-basis: calc(20% - 12px); }
+    #service-sliders:not(.owl-loaded) > * { flex-basis: calc(25% - 11.25px); }
+}
