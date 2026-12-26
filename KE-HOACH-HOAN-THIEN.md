@@ -90,6 +90,8 @@ Bỏ qua bước 3, và sửa 2 chỗ `ea-php83` trong `.htaccess` về `ea-php8
 
 ### Các lần sau: đẩy code bằng một lệnh
 
+**Chỉ dùng khi đã được IT đồng ý.** Lệnh bắt gõ xác nhận `DONG Y` mỗi lần, nếu không sẽ dừng.
+
 Dùng [git-ftp](https://github.com/git-ftp/git-ftp): chỉ gửi file đã đổi từ lần đẩy trước, tự xóa file đã bỏ, không cần SSH.
 
 Cài một lần, sau khi đã giải nén file zip ở bước 4:

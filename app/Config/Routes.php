@@ -44,6 +44,7 @@ $routes->get('/', 'HomeController::index');
 $routes->get('/contacts', 'HomeController::contact');
 $routes->get('/pages/type/(:segment)', 'PageController::category/$1', ['as' => "pages.category"]);
 $routes->get('/pages/(:segment)', 'PageController::show/$1', ['as' => "pages.show"]);
+$routes->addRedirect('pages/(:segment)/(:any)', 'pages/$1', 301); // địa chỉ cũ có phần thừa phía sau
 $routes->get('/san-pham', 'ProductController::index', ['as' => "products.index"]);
 $routes->get('/san-pham/tim-kiem', 'ProductController::search', ['as' => "products.search"]);
 $routes->get('/san-pham/(:segment)/(:num)', 'ProductController::show/$1/$2', ['as' => "products.show"]);

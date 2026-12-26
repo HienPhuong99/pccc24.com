@@ -13,6 +13,11 @@ PATH="$HOME/bin/curl-ftp:$HOME/bin:$PATH"
 loi() { echo "LỖI: $*" >&2; exit 1; }
 composer() { if [ -f /c/php/composer.phar ]; then php /c/php/composer.phar "$@"; else command composer "$@"; fi; }
 sach() { [ -z "$(git status --porcelain --untracked-files=no)" ] || loi "còn thay đổi chưa commit."; }
+# Web thật cần xin quyền IT: phải tự gõ xác nhận mỗi lần, không có cờ bỏ qua
+xac_nhan() {
+    read -r -p "Sắp thay đổi WEB THẬT. Đã được IT đồng ý thì gõ DONG Y: " tl || true
+    [ "${tl:-}" = "DONG Y" ] || loi "chưa xác nhận nên không gửi gì."
+}
 co_cau_hinh() {
     command -v git-ftp >/dev/null || loi "chưa cài git-ftp (https://github.com/git-ftp/git-ftp)."
     git config git-ftp.url >/dev/null || loi "chưa cài đặt. Chạy: git len-host cai-dat <máy-chủ-ftp> <tài-khoản>"
@@ -35,10 +40,10 @@ goi)
     git archive --format=zip -o "$ra" HEAD -- .htaccess app public composer.json composer.lock preload.php spark logo.png img m writable
     php -r '$z=new ZipArchive;$z->open($argv[1]);foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator("vendor",FilesystemIterator::SKIP_DOTS)) as $f)$z->addFile($f,strtr($f,"\\","/"));$z->close()||exit(1);' "$ra"
     echo "Đã tạo $ra ($(git rev-parse --short HEAD))" ;;
-lan-dau) sach; co_cau_hinh; git-ftp catchup -P ;;
+lan-dau) sach; co_cau_hinh; xac_nhan; git-ftp catchup -P ;;
 xem)     sach; co_cau_hinh; git-ftp push -P --dry-run ;;
 day)
-    sach; co_cau_hinh
+    sach; co_cau_hinh; xac_nhan
     php vendor/bin/phpunit --no-progress || loi "test chưa đạt nên không đẩy."
     thu_vien_gon
     git-ftp push -P ;;
