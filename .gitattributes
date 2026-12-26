@@ -1,0 +1,3 @@
+# Bash không chạy được file xuống dòng kiểu CRLF
+cong-cu/*.sh text eol=lf
+.git-ftp-* text eol=lf

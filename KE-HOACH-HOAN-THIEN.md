@@ -69,7 +69,7 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chỉ có trên máy, ch
    ```
    Thiếu bảng nào thì chạy cho bảng đó, trước khi tải mã lên: ``ALTER TABLE `ten_bang` ADD `updated_at` DATETIME NULL;``
 3. **Đổi PHP trước:** trong cPanel, mục MultiPHP Manager, chuyển tên miền từ PHP 8.1 sang **PHP 8.3** (`ea-php83`), bật `intl`, `mbstring`, `mysqli`. Mở lại trang thật để chắc chắn vẫn chạy: mã cũ đã thử được trên PHP 8.3 nên trang không bị gián đoạn. Không nên chọn 8.2 vì bản này hết hạn vá bảo mật ngày 31/12/2026.
-4. Tải lên toàn bộ mã, gồm cả `vendor/` (thư mục này không nằm trong git, lấy từ máy). **Giữ nguyên** trên máy chủ: `.env`, `writable/`, `public/uploads/` (chỉ thêm file `public/uploads/.htaccess`).
+4. Chạy `git len-host goi`. Lệnh này tạo `pccc24-len-host.zip` cạnh thư mục dự án (khoảng 10 MB, có sẵn `vendor/`, không có `.env`, ảnh hay dữ liệu). Trong cPanel, File Manager, tải file zip vào `public_html` rồi **Extract** đè lên. `.env` và ảnh trong `public/uploads/` trên máy chủ được giữ nguyên.
 5. `.htaccess` trong bản này đã ghi sẵn `ea-php83`. **Hosting không có PHP 8.3 thì phải sửa 2 chỗ `ea-php83`** ở cuối `.htaccess` thành bản đang chọn (ví dụ `ea-php84`, cũng đã thử đạt) trước khi tải lên, nếu không máy chủ có thể trả mã PHP ra dạng chữ.
 6. **Xóa trên máy chủ** (tải đè không tự xóa): `public/scan.php`, `public/sitemap.xml`, `public/error_log`, `public/static/jquery-3.5.1.min.js`, `sitemap.xml` và `robots.txt` ở thư mục gốc. Còn `public/sitemap.xml` thì sitemap mới không hiện ra.
 7. Mở thử trang chủ, một sản phẩm, một bài viết, `/san-pham`, `/sitemap.xml`, `/llms.txt`, đăng nhập quản trị (phải đăng nhập lại một lần), lưu thử một bài.
@@ -87,6 +87,31 @@ composer install
 ```
 
 Bỏ qua bước 3, và sửa 2 chỗ `ea-php83` trong `.htaccess` về `ea-php81`. Bản này còn 31 cảnh báo bảo mật của CodeIgniter cũ, nên chỉ dùng tạm.
+
+### Các lần sau: đẩy code bằng một lệnh
+
+Dùng [git-ftp](https://github.com/git-ftp/git-ftp): chỉ gửi file đã đổi từ lần đẩy trước, tự xóa file đã bỏ, không cần SSH.
+
+Cài một lần, sau khi đã giải nén file zip ở bước 4:
+
+1. Trong cPanel, FTP Accounts, tạo tài khoản FTP riêng chỉ vào được `public_html`. Với tài khoản này, thư mục trong lệnh dưới là dấu chấm `.`.
+2. `git len-host cai-dat <máy-chủ-ftp> <tài-khoản> .` (dùng tài khoản chính của cPanel thì bỏ dấu chấm cuối).
+3. `git len-host lan-dau` để ghi nhận hosting đang chạy đúng commit hiện tại.
+
+Hằng ngày:
+
+| Việc | Lệnh |
+|---|---|
+| Lưu thay đổi | `git add` rồi `git commit` |
+| Xem trước file nào sẽ đổi | `git len-host xem` |
+| Đẩy lên trang thật | `git len-host` |
+| Quay lại bản trước | `git revert HEAD` rồi `git len-host` |
+
+- Lệnh tự chạy test trước, test hỏng thì không đẩy. Còn thay đổi chưa commit cũng không đẩy.
+- Mật khẩu FTP không được lưu, mỗi lần đẩy sẽ hỏi. Đường truyền có mã hóa; chứng chỉ máy chủ không hợp lệ thì lệnh dừng.
+- `.env`, ảnh tải lên và cơ sở dữ liệu không bao giờ bị đụng tới. Có migration mới thì vẫn phải chạy riêng.
+- Đổi thư viện (`composer.lock`) thì gửi lại cả `vendor/`, mất vài phút, nên làm lúc vắng khách.
+- Máy mới: cần git-ftp trong `~/bin`, và chạy `bash cong-cu/len-host.sh` một lần để có lệnh `git len-host`.
 
 ## 7. Việc cần chủ trang quyết định
 
