@@ -91,3 +91,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     #lightbox-container { padding: 0; }
     #lightbox-container img { max-width: 100%; }
 }
+
+/* Màn 890-1023px (điện thoại lớn xoay ngang): thu khoảng cách menu để trang không tràn ngang */
+@media (min-width: 890px) and (max-width: 1023px) { .main-menu li a { padding-inline: 7px; } }

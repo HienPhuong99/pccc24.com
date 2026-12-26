@@ -159,6 +159,8 @@ Lighthouse 13.9.1, giả lập điện thoại mạng 4G chậm, trên máy, m�
 - [x] Số điện thoại công ty trong bài viết và sản phẩm bấm gọi được. Link Zalo và email trong hộp hỗ trợ hết sai.
 - [x] Tìm "bình co2", "bình 4kg" ra đúng sản phẩm (trước đây trống).
 - [x] Di động: tên sản phẩm hiện 3 dòng để thấy dung tích, cả hàng menu bấm được, hộp hỗ trợ không tràn khi xoay ngang, ảnh phóng to hết bề ngang, trang Giới thiệu hết bị ép cột.
+- [x] Nút gọi ở góc phải đầu trang trên di động, lấy số "Hỗ trợ bán hàng" trong Cài đặt. Trong Tag Manager, trình kích hoạt `tel:` tự bắt được nút này; muốn đếm riêng thì dùng bộ chọn CSS `.call-top`.
+- [x] Trang không còn tràn ngang ở màn rộng 890-1023px (điện thoại lớn xoay ngang).
 
 ### Đề xuất tiếp, xếp theo lợi ích
 
@@ -169,8 +171,7 @@ Chưa làm vì cần chủ trang, IT hoặc người chạy quảng cáo quyết
    - Hai trình kích hoạt kiểu "Click - Just Links": Click URL bắt đầu bằng `tel:`, và Click URL khớp `zalo\.me|m\.me`.
    - Thử bằng chế độ Preview, xong mới xóa đoạn mã trong `app/Views/services/show.php`.
    - Kiểm tra trước trong Tag Manager xem đã có thẻ nào như vậy chưa, để không đếm hai lần.
-2. **Nút gọi ở đầu trang trên di động.** Màn hình đầu hiện có 2 nút Zalo nhưng muốn gọi phải bấm hai lần. Góc phải đầu trang đang trống, đủ chỗ cho một nút gọi.
-3. **Bật LiteSpeed Cache cho khách chưa đăng nhập**, giữ khoảng 5 phút. Máy chủ thật đang chạy LiteSpeed nên không cần đổi hosting. Phải loại trừ `/admin`, và nên để IT bật.
-4. **Thay ảnh sản phẩm in chữ "Hết hàng"** nếu hàng đã về, hoặc xếp các sản phẩm đó xuống cuối. Tìm "bình" hiện ra toàn ảnh này trước.
-5. **Rà lại số thẻ trong Tag Manager.** Sau khi tối ưu, thẻ quảng cáo là phần nặng còn lại; bỏ thẻ không còn dùng thì nhanh hơn mà không mất số liệu.
-6. **Viết mô tả ảnh (`alt`)** cho ảnh trong bài: giúp Google Hình ảnh, không ảnh hưởng tốc độ.
+2. **Bật LiteSpeed Cache cho khách chưa đăng nhập**, giữ khoảng 5 phút. Máy chủ thật đang chạy LiteSpeed nên không cần đổi hosting. Phải loại trừ `/admin`, và nên để IT bật.
+3. **Thay ảnh sản phẩm in chữ "Hết hàng"** nếu hàng đã về, hoặc xếp các sản phẩm đó xuống cuối. Tìm "bình" hiện ra toàn ảnh này trước.
+4. **Rà lại số thẻ trong Tag Manager.** Sau khi tối ưu, thẻ quảng cáo là phần nặng còn lại; bỏ thẻ không còn dùng thì nhanh hơn mà không mất số liệu.
+5. **Viết mô tả ảnh (`alt`)** cho ảnh trong bài: giúp Google Hình ảnh, không ảnh hưởng tốc độ.
