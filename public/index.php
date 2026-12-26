@@ -32,6 +32,11 @@ if (version_compare(PHP_VERSION, $minPhpVersion, '<')) {
 // Path to the front controller (this file)
 define('FCPATH', __DIR__ . DIRECTORY_SEPARATOR);
 
+// Công cụ theo dõi hỏi bằng HEAD: trả như GET (máy chủ tự bỏ phần thân), nếu không CodeIgniter báo 404
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'HEAD') {
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+}
+
 // Ensure the current directory is pointing to the front controller's directory
 if (getcwd() . DIRECTORY_SEPARATOR !== FCPATH) {
     chdir(FCPATH);

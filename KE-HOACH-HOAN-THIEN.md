@@ -47,29 +47,46 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chỉ có trên máy, ch
 - [x] Ảnh sản phẩm không bị méo; ảnh có `alt`, tải chậm khi cần.
 - [x] Dùng được bằng bàn phím và trình đọc màn hình.
 - [x] Không chặn hiển thị vì JS; bộ nhớ đệm dài cho CSS/JS có mã phiên bản.
-- [x] Menu quản trị mở được trên điện thoại.
+- [x] Menu quản trị mở được trên điện thoại và máy tính bảng.
 
 ## 5. Kiểm thử
 
-- [x] Test tự động cho các lỗi ở mục 1 đến 3.
+- [x] Test tự động trong mã nguồn (`tests/unit/SeoHelperTest.php`): hàm SEO và bộ lọc tham số quảng cáo. Chạy bằng `php vendor/bin/phpunit`.
+- [x] Các lỗi còn lại ở mục 1 đến 3: kiểm tra bằng script trên bản chạy thử ở máy, không kèm trong mã nguồn.
+- [x] Hai vòng rà soát độc lập: sửa 19 lỗi được xác nhận.
 - [x] Trình duyệt thật: desktop, tablet, điện thoại; so với bản gốc.
 
 ## 6. Đưa lên hosting (làm theo thứ tự)
 
+**Nên làm ngay, không cần chờ bản mới:** xóa `public/scan.php` trên máy chủ.
+
 1. **Sao lưu** mã và cơ sở dữ liệu đang chạy.
-2. Kiểm tra hosting có **PHP 8.2 trở lên** (nên 8.3). Trang thật đang chạy PHP 8.1.34, bản mới không chạy được trên đó.
-   Muốn ở lại PHP 8.1: `git revert` commit "nâng CodeIgniter", rồi chạy `composer install`. Đã thử cách này trên PHP 8.1.34: đạt 101/101 kiểm tra chức năng.
-3. Tải lên toàn bộ mã, gồm cả `vendor/`. **Giữ nguyên** trên máy chủ: `.env`, `writable/`, `public/uploads/` (chỉ thêm file `public/uploads/.htaccess`).
-4. Trong cPanel, mục MultiPHP Manager, chọn lại PHP 8.2+ cho tên miền **sau khi** tải lên, vì `.htaccess` trong bản này còn ghi PHP 8.1.
-5. **Xóa trên máy chủ** (tải đè không tự xóa): `public/scan.php`, `public/sitemap.xml`, `public/error_log`, `public/static/jquery-3.5.1.min.js`, `sitemap.xml` và `robots.txt` ở thư mục gốc. Còn `public/sitemap.xml` thì sitemap mới không hiện ra.
-6. Trong phpMyAdmin, chạy câu chỉ đọc sau. Kết quả phải có đủ 11 dòng:
+2. Trong phpMyAdmin, chạy câu chỉ đọc sau. Kết quả phải có đủ 11 dòng:
    ```sql
    SELECT table_name FROM information_schema.columns
    WHERE table_schema = DATABASE() AND column_name = 'updated_at'
      AND table_name IN ('articles','categories','pages','page_types','photos','policies','products','services','settings','sliders','users');
    ```
-7. Mở thử trang chủ, một sản phẩm, một bài viết, `/san-pham`, `/sitemap.xml`, `/llms.txt`, đăng nhập quản trị, lưu thử một bài.
+   Thiếu bảng nào thì chạy cho bảng đó, trước khi tải mã lên: ``ALTER TABLE `ten_bang` ADD `updated_at` DATETIME NULL;``
+3. Kiểm tra hosting có **PHP 8.2 trở lên** (nên 8.3), đã bật `intl`, `mbstring`, `mysqli`. Trang thật đang chạy PHP 8.1.34, bản mới không chạy được trên đó. Nếu phải ở lại PHP 8.1, xem khung cuối mục này.
+4. Tải lên toàn bộ mã, gồm cả `vendor/` (thư mục này không nằm trong git, lấy từ máy). **Giữ nguyên** trên máy chủ: `.env`, `writable/`, `public/uploads/` (chỉ thêm file `public/uploads/.htaccess`).
+5. Trong cPanel, mục MultiPHP Manager, chọn lại PHP 8.2+ cho tên miền **sau khi** tải lên, vì `.htaccess` trong bản này còn ghi PHP 8.1. Trang sẽ báo lỗi trong lúc giữa bước 4 và bước 5, nên làm vào giờ vắng khách.
+6. **Xóa trên máy chủ** (tải đè không tự xóa): `public/scan.php`, `public/sitemap.xml`, `public/error_log`, `public/static/jquery-3.5.1.min.js`, `sitemap.xml` và `robots.txt` ở thư mục gốc. Còn `public/sitemap.xml` thì sitemap mới không hiện ra.
+7. Mở thử trang chủ, một sản phẩm, một bài viết, `/san-pham`, `/sitemap.xml`, `/llms.txt`, đăng nhập quản trị (phải đăng nhập lại một lần), lưu thử một bài.
 8. Trong Google Search Console, gửi lại `https://pccc24.com/sitemap.xml`.
+
+**Nếu phải ở lại PHP 8.1**, chạy lần lượt trên máy trước bước 4. Lệnh đầu báo 2 xung đột là đúng dự kiến:
+
+```bash
+git revert --no-commit 1aafee0
+git checkout --theirs app/Config/App.php
+git add app/Config/App.php
+git rm tests/unit/SeoHelperTest.php
+git commit -m "Quay lại CodeIgniter 4.4.3"
+composer install
+```
+
+Bỏ qua bước 5. Bản này còn 31 cảnh báo bảo mật của CodeIgniter cũ, nên chỉ dùng tạm.
 
 ## 7. Việc cần chủ trang quyết định
 

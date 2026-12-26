@@ -59,6 +59,10 @@ class AuthController extends AdminBaseController
 
         // Đổi mã phiên để mã có từ trước khi đăng nhập không dùng lại được
         session()->regenerate(true);
+        // Mã lượt đăng nhập: xóa khi đăng xuất, để mọi mã phiên cũ của lượt này hết hiệu lực
+        $loginId = bin2hex(random_bytes(16));
+        $cache->save('admin_login_' . $loginId, 1, 0);
+        session()->set('admin_login_id', $loginId);
         session()->set('admin_logined', [
             'id' => $user->id,
             'name' => $user->name,
@@ -73,7 +77,10 @@ class AuthController extends AdminBaseController
      */
     public function logout()
     {
-        session()->remove('admin_logined');
+        if ($loginId = session()->get('admin_login_id')) {
+            cache()->delete('admin_login_' . $loginId);
+        }
+        session()->remove(['admin_logined', 'admin_login_id']);
         return redirect()->to('/admin/login');
     }
 }

@@ -84,7 +84,7 @@
         // Mở / đóng menu trái
         $(document).on('click', '.toogle-menu-main', function(event) {
             event.preventDefault();
-            $('body').toggleClass(window.innerWidth < 768 ? 'sidebar-open' : 'sidebar-collapse');
+            $('body').toggleClass(window.innerWidth < 992 ? 'sidebar-open' : 'sidebar-collapse');
         });
     </script>
     <script type="text/javascript" src="/static/tinymce/tinymce.min.js"></script>

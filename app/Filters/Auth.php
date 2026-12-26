@@ -10,8 +10,9 @@ class Auth implements FilterInterface
 {
     public function before(RequestInterface $request, $arguments = null)
     {
-        // Do something here
-        if (!session()->get('admin_logined')) {
+        $loginId = session()->get('admin_login_id');
+        if (!session()->get('admin_logined') || !$loginId || !cache()->get('admin_login_' . $loginId)) {
+            session()->remove(['admin_logined', 'admin_login_id']);
             return redirect()->to(route_to('admin/login'));
         }
 

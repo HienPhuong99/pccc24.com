@@ -16,6 +16,9 @@ class Upload
 
     public static function upload($file)
     {
+        if ($file && !$file->isValid() && $file->getError() !== UPLOAD_ERR_NO_FILE) {
+            throw new UploadException('Ảnh quá lớn hoặc tải lên bị lỗi.', 400);
+        }
         if ($file && $file->isValid() && !$file->hasMoved()) {
             $extension = self::IMAGE_TYPES[$file->getMimeType()] ?? null;
             if ($extension === null) {
