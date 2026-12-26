@@ -15,7 +15,7 @@
         <?php foreach ($products_popular as $ph) : ?>
             <a class="w-full flex gap-2 mb-5" href="<?= url_to('products.show',  $ph->slug,  $ph->id) ?>">
                 <div class="min-w-[120px] w-[120px] border rounded">
-                    <img class="w-full max-h-full rounded" src="<?= imagePath($ph->image_url) ?>" alt="<?= $ph->name ?>" />
+                    <img class="w-full max-h-full rounded" src="<?= imagePath($ph->image_url) ?>" alt="" loading="lazy" />
                 </div>
                 <div class="">
                     <div class="limit-line limit-line-3 text-base mb-2">

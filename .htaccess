@@ -1,32 +1,30 @@
 RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-RewriteEngine On
 RewriteBase /
-RewriteCond %{HTTP_HOST} ^www.pccc24.com [NC]
-RewriteRule ^(.*)$ https://pccc24.com/$1 [L,R=301]
 
-RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteCond %{THE_REQUEST} /public/([^\s?]*) [NC]
-RewriteRule ^ %1 [L,NE,R=302]
+# Một bước duy nhất về https://pccc24.com (tên miền khác, ví dụ bản chạy thử, không bị ảnh hưởng)
+RewriteCond %{HTTP_HOST} ^(www\.)?pccc24\.com$ [NC]
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://pccc24.com/$1 [L,NE,R=301]
+
+# Bỏ dấu / ở cuối URL, trừ thư mục có thật
+RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} !-d
+RewriteCond %{REQUEST_URI} ^/+([^/].*?)/+$
+RewriteRule ^ /%1 [L,R=301]
+
+# URL cũ
+RewriteRule ^(nap-binh-chua-chay|dich-vu/nap-binh-chua-chay(/6)?|dich-vu/bao-tri-nap-sac)$ /dich-vu/bao-tri-sua-chua-he-thong-pccc [L,R=301]
+RewriteRule ^(gioi-thieu/nha-thau-thi-cong-phong-chay/118|dich-vu/thi-cong-lap-dat)$ /dich-vu/thi-cong-lap-dat-he-thong-pccc [L,R=301]
+RewriteRule ^gioi-thieu$ /pages/gioi-thieu [L,R=301]
+RewriteRule ^contact$ /contacts [L,R=301]
+
 RewriteRule ^((?!public/).*)$ public/$1 [L,NC]
-
-AllowOverride All
-Redirect 301 /nap-binh-chua-chay https://pccc24.com/dich-vu/nap-binh-chua-chay/6
-
-Redirect 301 /gioi-thieu/nha-thau-thi-cong-phong-chay/118 https://pccc24.com/dich-vu/thi-cong-lap-dat
-
-Redirect 301  /gioi-thieu https://pccc24.com/pages/gioi-thieu
-
-Redirect 301  /contact https://pccc24.com/contacts
 
 <IfModule !mod_rewrite.c>
 	ErrorDocument 404 /404.php
 </IfModule>
 
-<FilesMatch ".(ttf|otf|eot|woff)$">
+<FilesMatch "\.(ttf|otf|eot|woff2?)$">
 	<IfModule mod_headers.c>
 		Header set Access-Control-Allow-Origin "*" 
 	</IfModule>
@@ -35,7 +33,7 @@ Redirect 301  /contact https://pccc24.com/contacts
 <IfModule mod_deflate.c>
 	SetOutputFilter DEFLATE
 	SetEnvIfNoCase Request_URI \
-	\.(?:gif|jpe?g|png)$ no-gzip dont-vary
+	\.(?:gif|jpe?g|png|webp|woff2)$ no-gzip dont-vary
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -44,10 +42,13 @@ Redirect 301  /contact https://pccc24.com/contacts
 	ExpiresByType image/gif "access 2 month"
 	ExpiresByType image/jpeg "access 2 month"
 	ExpiresByType image/png "access 2 month"
-	ExpiresByType text/css "access plus 20 minutes"
-	ExpiresByType application/x-javascript "access plus 20 minutes"
-	ExpiresByType text/javascript "access plus 20 minutes"
-	ExpiresByType application/javascript "access plus 20 minutes"
+	ExpiresByType image/webp "access 2 month"
+	ExpiresByType font/woff2 "access plus 1 year"
+	# CSS/JS có ?id= đổi theo nội dung nên lưu lâu được
+	ExpiresByType text/css "access plus 1 year"
+	ExpiresByType application/x-javascript "access plus 1 year"
+	ExpiresByType text/javascript "access plus 1 year"
+	ExpiresByType application/javascript "access plus 1 year"
 	ExpiresByType image/x-icon "access plus 20 minutes"
 	ExpiresByType image/icon "access plus 20 minutes"
 	ExpiresByType application/x-ico "access plus 20 minutes"

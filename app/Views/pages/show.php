@@ -1,6 +1,10 @@
 <?= $this->extend('layouts/app') ?>
 <?= $this->section('page_title') ?>
-<?= isset($service) ? $service->name : "Dịch vụ phòng cháy chữa cháy" ?>
+<?= plainEsc($page->title ?: $page->name) ?>
+<?= $this->endSection() ?>
+
+<?= $this->section('seo') ?>
+<?= seoTags($page->title ?: $page->name, $page->description, $page->image_url, 'website', [breadcrumbLd([$page_type->name => url_to('pages.category', $page_type->slug), $page->name => current_url()])], $page->content) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>

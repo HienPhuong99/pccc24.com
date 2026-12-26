@@ -1,6 +1,13 @@
 <?= $this->extend('layouts/app') ?>
 <?= $this->section('page_title') ?>
-<?= isset($serviceType) ? $serviceType['name'] : "Dịch vụ phòng cháy chữa cháy" ?>
+<?= isset($service_type) ? plainEsc($service_type->name) : "Dịch vụ phòng cháy chữa cháy" ?>
+<?= $this->endSection() ?>
+
+<?= $this->section('seo') ?>
+<?= seoTags($service_type->name ?? 'Dịch vụ phòng cháy chữa cháy', $service_type->description ?? '', null, 'website', [
+    breadcrumbLd(['Dịch vụ' => url_to('services.index')] + (isset($service_type) ? [$service_type->name => url_to('services.category', $service_type->slug)] : [])),
+    rowListLd($service_type->name ?? 'Dịch vụ', $services, 'services.show'),
+]) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -19,12 +26,12 @@
                 </li>
                 <li>
                     <a href="<?= url_to('services.index') ?>">
-                        Dịch vụ
+                        <?= isset($service_type) ? 'Dịch vụ' : '<h1>Dịch vụ</h1>' ?>
                     </a>
                 </li>
                 <?php if (isset($service_type)) : ?>
                     <li>
-                        <?= $service_type->name ?>
+                        <h1><?= $service_type->name ?></h1>
                     </li>
                 <?php endif ?>
             </ul>
@@ -34,9 +41,9 @@
             <?php foreach ($services as $service) : ?>
                 <div class="sm:flex xs-s:grid gap-5 mt-4 sm:mb-10 xs-s:mb-5 xs-s:border-b sm:border-none xs-s:pb-5 sm:pb-0">
                     <a href="<?= url_to('services.show', $service->slug, $service->id) ?>"
-                        class="sm:w-40 xs-s:w-full min-w-[10rem]">
+                        class="sm:w-40 xs-s:w-full min-w-[10rem]" tabindex="-1" aria-hidden="true">
                         <?php if ($service->image_url) : ?>
-                            <img src="<?= imagePath($service->image_url) ?>" class="h-full w-full rounded object-cover">
+                            <img src="<?= esc(imagePath($service->image_url)) ?>" loading="lazy" alt="<?= plainEsc($service->name) ?>" class="h-full w-full rounded object-cover">
                         <?php else : ?>
                             <div class="w-full h-24 rounded bg-slate-100 md:block xs-s:hidden"></div>
                         <?php endif ?>

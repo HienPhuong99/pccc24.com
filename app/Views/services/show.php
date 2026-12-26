@@ -1,23 +1,20 @@
 <?= $this->extend('layouts/app') ?>
 <?= $this->section('page_title') ?>
-<?= !empty($service->title) ? $service->title : $service->name ?>
+<?= plainEsc($service->title ?: $service->name) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('seo') ?>
-<meta name="description" content="<?= $service->description ?>" />
-<meta property="og:title" content="<?= $service->title ?>" />
-<meta property="og:url" content="<?= url_to('services.show', $service->slug, $service->id) ?>" />
-<meta property="og:description" content="<?= $service->description ?>" />
-<?php if ($service->image_url) { ?>
-    <meta property="og:image" content="<?= imagePath($service->image_url) ?>">
-<?php } ?>
+<?= seoTags($service->title ?: $service->name, $service->description, $service->image_url, 'website', [
+    breadcrumbLd(['Dịch vụ' => url_to('services.index')] + (isset($service_type) ? [$service_type->name => url_to('services.category', $service_type->slug)] : []) + [$service->name => current_url()]),
+    serviceLd($service),
+], $service->content) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 <!-- Event snippet for Người liên hệ conversion page --> 
  
  <script>
- gtag('event', 'conversion', {'send_to': 'AW-17975864228/_paGCOL60P8bEKTXx_tC'}); 
+ if (typeof gtag === 'function') gtag('event', 'conversion', {'send_to': 'AW-17975864228/_paGCOL60P8bEKTXx_tC'}); 
  </script>
 
 <div class="flex gap-10 mt-4">

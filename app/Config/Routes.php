@@ -37,6 +37,9 @@ $routes->group('v1', ['namespace' => 'App\Controllers\V1'], static function ($ro
     $routes->get('supports', 'SupportController::index', ['as' => 'v1.supports.index']);
 });
 
+$routes->get('sitemap.xml', 'SeoController::sitemap');
+$routes->get('llms.txt', 'SeoController::llms');
+
 $routes->get('/', 'HomeController::index');
 $routes->get('/contacts', 'HomeController::contact');
 $routes->get('/pages/type/(:segment)', 'PageController::category/$1', ['as' => "pages.category"]);

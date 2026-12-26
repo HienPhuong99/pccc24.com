@@ -43,6 +43,7 @@ class CategoryController extends BaseController
             $productPopulars = $productModelPopular->where('popular', 1)->findAll(5, 0);
             $data = [
                 'category'  => $category,
+                'parent'    => $category->parent_id ? $categoryModel->find($category->parent_id) : null,
                 'products' => $products,
                 'products_popular' => $productPopulars,
                 'sorted' => $sorted,

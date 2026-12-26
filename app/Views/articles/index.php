@@ -3,6 +3,10 @@
 <?= "Tin tức phòng cháy chữa cháy" ?>
 <?= $this->endSection() ?>
 
+<?= $this->section('seo') ?>
+<?= seoTags('Tin tức phòng cháy chữa cháy', '', null, 'website', [breadcrumbLd(['Tin tức' => url_to('articles.index')]), rowListLd('Tin tức', $articles, 'articles.show')]) ?>
+<?= $this->endSection() ?>
+
 <?= $this->section('content') ?>
 
 <div class="flex gap-10 mt-4">
@@ -19,7 +23,7 @@
                 </li>
                 <li>
                     <a href="<?= url_to('articles.index') ?>">
-                        Tin tức
+                        <h1>Tin tức</h1>
                     </a>
                 </li>
             </ul>
@@ -29,11 +33,10 @@
             <?php foreach ($articles as $article) : ?>
             <div class="sm:flex xs-s:grid gap-5 mt-4 sm:mb-10 xs-s:mb-5 xs-s:border-b sm:border-none xs-s:pb-5 sm:pb-0">
                 <a href="<?= url_to('articles.show', $article->slug, $article->id) ?>"
-                    class="sm:w-40 xs-s:w-full min-w-[10rem]">
+                    class="sm:w-40 xs-s:w-full min-w-[10rem]" tabindex="-1" aria-hidden="true">
 
-<!-- Thêm vô -->
                     <?php if ($article->image_url) : ?>
-                    <img src="<?= imagePath($article->image_url) ?>" width="600" height="400" alt="<?= $article->name ?>" class="h-full w-full rounded object-cover">
+                    <img src="<?= imagePath($article->image_url) ?>" width="600" height="400" loading="lazy" alt="<?= plainEsc($article->name) ?>" class="h-full w-full rounded object-cover">
                     <?php else : ?>
                     <div class="w-full h-24 rounded bg-slate-100 md:block xs-s:hidden"></div>
                     <?php endif ?>

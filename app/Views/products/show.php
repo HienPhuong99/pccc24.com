@@ -1,16 +1,14 @@
 <?= $this->extend('layouts/app') ?>
 <?= $this->section('page_title') ?>
-<?= $product->title ?>
+<?= plainEsc($product->title ?: $product->name) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('seo') ?>
-<meta name="description" content="<?= $product->description ?>" />
-<meta property="og:title" content="<?= $product->title ?>" />
-<meta property="og:url" content="<?= url_to('products.show', $product->slug, $product->id) ?>" />
-<meta property="og:description" content="<?= $product->description ?>" />
-<?php if ($product->image_url) { ?>
-<meta property="og:image" content="<?= imagePath($product->image_url) ?>">
-<?php } ?>
+<?= seoTags($product->title ?: $product->name, $product->description, $product->image_url, 'product', [
+    breadcrumbLd(($category->parent ? [$category->parent->name => url_to('categories.show', $category->parent->slug)] : [])
+        + [$category->name => url_to('categories.show', $category->slug), $product->name => current_url()]),
+    productLd($product, $category, $properties),
+], $product->content) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -54,7 +52,7 @@
                 <div class="md:pr-5 xs-s:pr-0">
                     <div class="max-h-[360px] flex items-center justify-center bg-white relative rounded shadow">
                         <img data-id="lightbox-<?= $product->id ?>" src="<?= imagePath($product->image_url) ?>"
-                            alt="<?= $product->name ?>" class="img-product-responsive max-h-[360px] lightbox"
+                            alt="<?= plainEsc($product->name) ?>" fetchpriority="high" class="img-product-responsive max-h-[360px] lightbox"
                             data-href="<?= imagePath($product->image_url) ?>">
 
                     </div>
@@ -85,40 +83,16 @@
                         <?php endforeach ?>
                     </table>
                     <?php endif ?>
-                    <!-- <form class="formAjax" action="<?= url_to('v1.carts.store') ?>" method="POST">
-
-                        <input type="hidden" name="product_id" value="<?= $product->id ?>">
-                        <div class="flex gap-3 quantity-box">
-                            <span>Số lượng:</span>
-                            <span class="qty-down rounded cursor-pointer border hover:bg-slate-100 p-2 w-8 h-8 flex items-center justify-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15"></path>
-                                </svg>
-                            </span>
-                            <input type="text" name="quantity" class="quantity border rounded w-20 text-center" value="1">
-                            <span class="qty-up rounded cursor-pointer border hover:bg-slate-100 p-2 w-8 h-8 flex items-center justify-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15">
-                                    </path>
-                                </svg>
-                            </span>
-                        </div>
-                        <div class="mt-4">
-                            <button class="cursor-pointer hover:bg-violet-400 bg-violet-500 text-white text-lg justify-center items-center w-64 flex py-1 rounded btn-cart-show">
-                                Thêm vào giỏ hàng
-                            </button>
-                        </div>
-                    </form> -->
                     <div class="flex items-center gap-1">
                         <span class="text-base text-gray-600">Hỗ trợ bán hàng</span>
                         <span class="lg:text-xl md:text-lg xs-s:text-base text-red-pccc">
-                            <?= getSettingKey('phone_sale') ?>
+                            <?= phoneLinks(getSettingKey('phone_sale')) ?>
                         </span>
                     </div>
                     <div class="mt-2 flex items-center gap-1">
                         <span class="text-base text-gray-600">Hỗ trợ kỹ thuật</span>
                         <span class="lg:text-xl md:text-lg xs-s:text-base text-red-pccc">
-                            <?= getSettingKey('phone_technique') ?>
+                            <?= phoneLinks(getSettingKey('phone_technique')) ?>
                         </span>
                     </div>
                 </div>
@@ -126,7 +100,7 @@
                 <div class="product-policy my-5 p-4 rounded bg-white-100">
                     <?php foreach ($product_policies as $product_policy) : ?>
                     <div class="flex items-center gap-2 my-2">
-                        <img src="<?= imagePath($product_policy->image_url) ?>" class="w-8 h-8" />
+                        <img src="<?= esc(imagePath($product_policy->image_url)) ?>" class="w-8 h-8" alt="" loading="lazy" />
                         <?= $product_policy->content ?>
                     </div>
                     <?php endforeach ?>
@@ -136,8 +110,8 @@
                 <div class="mt-5 flex gap-4 items-center social">
                     <span>Chia sẻ:</span>
                     <a class="mr-3"
-                        href="http://www.facebook.com/sharer.php?u=<?= url_to('products.show', $product->slug, $product->id) ?>"
-                        target="_blank" title="Share Facebook" rel="nofollow">
+                        href="https://www.facebook.com/sharer.php?u=<?= url_to('products.show', $product->slug, $product->id) ?>"
+                        target="_blank" title="Share Facebook" rel="nofollow noopener">
                         <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
                             <rect fill="#1877f2" height="512" rx="15%" width="512" />
                             <path
@@ -149,7 +123,7 @@
 
                     <a class="mr-3"
                         href="https://twitter.com/share?url=<?= url_to('products.show', $product->slug, $product->id) ?>"
-                        target="_blank" title="Share Twitter" rel="nofollow">
+                        target="_blank" title="Share Twitter" rel="nofollow noopener">
                         <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
                             <rect fill="#1da1f2" height="512" rx="15%" width="512" />
                             <path
@@ -160,7 +134,7 @@
 
                     <a class="mr-3"
                         href="https://www.linkedin.com/sharing/share-offsite/?url=<?= url_to('products.show', $product->slug, $product->id) ?>"
-                        target="_blank" title="Share Linkedin" rel="nofollow">
+                        target="_blank" title="Share Linkedin" rel="nofollow noopener">
                         <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="m116 3h-104a8.91 8.91 0 0 0 -9 8.8v104.42a8.91 8.91 0 0 0 9 8.78h104a8.93 8.93 0 0 0 9-8.81v-104.42a8.93 8.93 0 0 0 -9-8.77z"
@@ -187,7 +161,7 @@
     </div>
 </div>
 <script>
-$(document).ready(function($) {
+document.addEventListener('DOMContentLoaded', function() {
     $('.lightbox').each(function() {
         $(this).lightbox({
             target: $(this).data('id')

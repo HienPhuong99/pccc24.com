@@ -15,11 +15,11 @@
             <a class="block w-full bg-white shadow-sm overflow-hidden mb-5 border hover:opacity-90 transition-opacity" style="border-radius: 6px;" href="<?= url_to('articles.show',  $pa->slug,  $pa->id) ?>">
                 
                 <div class="w-full h-44 overflow-hidden bg-slate-100" style="border-top-left-radius: 6px; border-top-right-radius: 6px;">
-                    <img class="w-full h-full object-cover" style="border-top-left-radius: 6px; border-top-right-radius: 6px;" src="<?= imagePath($pa->image_url) ?>" width="600" height="400" alt="<?= $pa->name ?>" />
+                    <img class="w-full h-full object-cover" style="border-top-left-radius: 6px; border-top-right-radius: 6px;" src="<?= imagePath($pa->image_url) ?>" width="600" height="400" loading="lazy" alt="" />
                 </div>
                 
                 <div class="p-3 pt-1 text-center">
-                    <span class="limit-line limit-line-3 text-base font-semibold block" style="color: #000000;">
+                    <span class="limit-line limit-line-3 text-base font-semibold" style="color: #000000;">
                         <?= $pa->name ?>
                     </span>
                 </div>

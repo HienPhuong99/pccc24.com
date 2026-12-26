@@ -10,10 +10,10 @@
     </div>
 </div>
 <div class="mb-5 border p-2">
-    <?php foreach ($pages as $page) : ?>
-        <a class="w-full flex gap-2 my-3" href="<?= !empty($page->url) ? $page->url : url_to("pages.show", $page->slug) ?>">
+    <?php foreach ($pages as $item) : ?>
+        <a class="w-full flex gap-2 my-3" href="<?= esc(!empty($item->url) ? $item->url : url_to("pages.show", $item->slug)) ?>">
             <span class="limit-line limit-line-4 text-base">
-                <?= $page->name ?>
+                <?= $item->name ?>
             </span>
         </a>
     <?php endforeach ?>

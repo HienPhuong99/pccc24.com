@@ -6,13 +6,7 @@ use App\Models\PageModel;
 use App\Models\SettingModel;
 use App\Models\SupportModel;
 use CodeIgniter\Database\BaseBuilder;
-use CodeIgniter\HTTP\UserAgent;
 
-function checkMobileAgent()
-{
-    $agent = new UserAgent();
-    return $agent->isMobile();
-}
 function getSettingKey($key, $escape = true)
 {
     // Fallback mặc định cho các key quan trọng — chống bị sửa DB
@@ -62,6 +56,10 @@ function getZaloSupports()
 
 function getInitCategory()
 {
+    static $roots;
+    if ($roots !== null) {
+        return $roots;
+    }
     // Get Category
     $categoryModel = new CategoryModel();
     $categories = $categoryModel->select("id,slug,name,parent_id")->orderBy('sorted', 'ASC')->findAll();
@@ -95,10 +93,10 @@ function getInitFooter()
 {
     // Get menu
     $pageTypeModel  = new PageTypeModel();
-    $footerMenu     = $pageTypeModel->where('position', 2)->findAll();
+    $footerMenu     = $pageTypeModel->whereIn('position', [2, 3])->orderBy('sorted', 'ASC')->findAll();
     $pageModel      = new PageModel();
     $pages          = $pageModel->whereIn('page_type_id', static function (BaseBuilder $builder) {
-        $builder->select('id')->from('page_types')->where('position', 2);
+        $builder->select('id')->from('page_types')->whereIn('position', [2, 3]);
     })->where('slug NOT LIKE', 'tac-gia-%')
     ->findAll();
 

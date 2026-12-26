@@ -1,6 +1,10 @@
 <?= $this->extend('layouts/app') ?>
 <?= $this->section('page_title') ?>
-<?= isset($page_type) ? $page_type->name : "Dịch vụ phòng cháy chữa cháy" ?>
+<?= plainEsc($page_type->name) ?>
+<?= $this->endSection() ?>
+
+<?= $this->section('seo') ?>
+<?= seoTags($page_type->name, '', null, 'website', [breadcrumbLd([$page_type->name => url_to('pages.category', $page_type->slug)])]) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -19,7 +23,7 @@
                 </li>
                 <li>
                     <a href="<?= url_to('pages.category', $page_type->slug) ?>">
-                        <?= $page_type->name ?>
+                        <h1><?= $page_type->name ?></h1>
                     </a>
                 </li>
             </ul>

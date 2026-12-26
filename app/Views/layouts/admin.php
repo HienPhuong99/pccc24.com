@@ -14,7 +14,7 @@
     </script>
     <link href="<?= mix('/css/admin.css'); ?>" rel="stylesheet">
     <link href='/static/boxicons/css/boxicons.min.css' rel='stylesheet'>
-    <script src="/static/jquery-3.5.1.min.js"></script>
+    <script src="/static/jquery-3.7.1.min.js"></script>
     <script src="<?= mix('/js/admin.js') ?>"></script>
     <script>
         if (window.axios) {

@@ -36,7 +36,7 @@ abstract class BaseController extends Controller
      *
      * @var array
      */
-    protected $helpers = ['mix', 'init_data', 'custom'];
+    protected $helpers = ['mix', 'init_data', 'custom', 'seo'];
 
     /**
      * Be sure to declare properties for any property fetch you initialized.

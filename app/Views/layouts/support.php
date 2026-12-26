@@ -2,14 +2,14 @@
     <div class="def-content element unsee">
         <div class="def-header">
             Liên hệ với chúng tôi
-            <div class="close-icon" title="Đóng">
+            <button type="button" class="close-icon" title="Đóng" aria-label="Đóng">
                 <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-x"
                     viewBox="0 0 16 16">
                     <path
                         d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z">
                     </path>
                 </svg>
-            </div>
+            </button>
         </div>
 
         <div class="py-2" id="SupportApp"></div>
@@ -31,14 +31,14 @@
                 Hỗ trợ
             </p>
         </div>
-        <div class="close-icon element unsee">
+        <button type="button" class="close-icon element unsee" aria-label="Mở hoặc đóng hộp hỗ trợ" aria-expanded="false">
             <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-x"
                 viewBox="0 0 16 16">
                 <path
                     d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z">
                 </path>
             </svg>
-        </div>
+        </button>
     </div>
 </div>
 
@@ -46,15 +46,15 @@
 <div class="zalo-live-fixed ">
     <div class="gap-2 grid">
         <?php foreach (getZaloSupports() as $index => $support): ?>
-            <a href="https://zalo.me/<?= str_replace(' ', '', $support->content) ?>" title="Zalo" target="_blank">
-                <img src="/images/zalonew_<?= $index + 1 ?>.png" alt="Chat zalo">
+            <a href="https://zalo.me/<?= str_replace(' ', '', $support->content) ?>" title="Zalo" target="_blank" rel="noopener">
+                <img src="/images/zalonew_<?= $index % 2 + 1 ?>.png" alt="Chat Zalo <?= esc($support->content) ?>" width="50" height="50">
             </a>
         <?php endforeach; ?>
     </div>
 </div>
 
 
-<button class="scroll-top scroll-to-target" data-target="html">
+<button type="button" aria-label="Lên đầu trang" class="scroll-top scroll-to-target" data-target="html">
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
         class="w-6 h-6">
         <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"></path>

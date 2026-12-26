@@ -3,6 +3,10 @@
 Liên hệ
 <?= $this->endSection() ?>
 
+<?= $this->section('seo') ?>
+<?= seoTags('Liên hệ', '', null, 'website', [breadcrumbLd(['Liên hệ' => current_url()]), ['@type' => 'ContactPage', 'name' => 'Liên hệ', 'url' => current_url(), 'about' => ['@id' => base_url('#doanh-nghiep')]]]) ?>
+<?= $this->endSection() ?>
+
 <?= $this->section('content') ?>
 <div class="mt-4">
     <div class="crumb-box flex h-10 items-center">
@@ -13,21 +17,20 @@ Liên hệ
                 </a>
             </li>
             <li>
-                Liên hệ
+                <h1>Liên hệ</h1>
             </li>
         </ul>
     </div>
 </div>
 <div class="flex">
-    <div class="w-[460px] min-w-[460px]">
+    <div class="w-full max-w-[460px]">
         <b class="text-lg text-gray-800"><?= getSettingKey('company') ?></b>
-        <p>Địa chỉ: <span class="adr"><?= getSettingKey('address', false) ?></span></p>
-        <p>Điện thoại: <span class="tel"><?= getSettingKey('phone') ?></span></p>
-        <p>Email: <span class="email"><?= getSettingKey('email') ?></span></p>
-        <p>Website: <a class="url fn" href="http://pccc24.com">http://pccc24.com</a></p>
+        <div>Địa chỉ: <span class="adr"><?= getSettingKey('address', false) ?></span></div>
+        <p>Điện thoại: <span class="tel"><?= phoneLinks(getSettingKey('phone')) ?></span></p>
+        <p>Email: <span class="email"><?= emailLink(getSettingKey('email')) ?></span></p>
+        <p>Website: <a class="url fn" href="https://pccc24.com">http://pccc24.com</a></p>
         <p>GPKD: <span class="tel"><?= getSettingKey('gpkd') ?></span></p>
 
     </div>
-    <div class="w-full"></div>
 </div>
 <?= $this->endSection() ?>
