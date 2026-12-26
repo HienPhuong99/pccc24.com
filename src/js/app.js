@@ -260,6 +260,12 @@ $( document ).ready(function(){
 	    });
 	}
 
+	// Tên cho nút băng chuyền; bảng cuộn ngang dùng được bằng bàn phím
+	$('.owl-dots').each((_, box) => $(box).children().each((i, el) => $(el).attr('aria-label', `Ảnh ${i + 1}`)))
+	$('.owl-prev').attr('aria-label', 'Trước')
+	$('.owl-next').attr('aria-label', 'Sau')
+	$('.content-body').filter((_, el) => el.scrollWidth > el.clientWidth).attr('tabindex', 0)
+
 	$(".formAjax").on('submit', function(event) {
 	  event.preventDefault();
 	  var action = $(this).attr('action');

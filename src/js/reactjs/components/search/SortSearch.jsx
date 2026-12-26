@@ -44,7 +44,7 @@ function SortSearch(props){
 
 	return (
 		<div className="relative">
-			<button type="button" aria-label="Sắp xếp" aria-expanded={showBox} className="flex gap-2 cursor-pointer items-center justify-between" onClick={() => setShowBox(!showBox)}>
+			<button type="button" aria-label={`Sắp xếp theo: ${currentSelected ? currentSelected.name : 'Mặc định'}`} aria-expanded={showBox} className="flex gap-2 cursor-pointer items-center justify-between" onClick={() => setShowBox(!showBox)}>
 				<span className="sm:block xs-s:hidden">Sắp xếp theo:</span>
 				<span className="sm:block xs-s:hidden">{currentSelected ? currentSelected.name : "Mặc định"}</span>
 				<Icon name="filter" className="sm:h-5 sm:w-5 xs-s:h-6 xs-s:w-6"/>

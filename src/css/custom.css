@@ -47,7 +47,7 @@ html, body, * {
 .right-content { min-width: 0; }
 .content-body iframe { max-width: 100%; }
 @media (max-width: 1024px) {
-    .content-body table { display: block; max-width: 100%; overflow-x: auto; }
+    .content-body:has(table) { overflow-x: auto; }
 }
 
 /* Viền rõ khi dùng bàn phím */
