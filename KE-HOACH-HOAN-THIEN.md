@@ -14,7 +14,7 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chưa đưa lên web th�
 - [ ] Xin quyền IT, rồi đưa lên hosting theo mục 6 (đủ 9 bước, đúng thứ tự).
 - [ ] Xóa `public/scan.php` trên máy chủ. Việc này làm ngay được, không cần chờ bản mới.
 - [ ] Đổi mật khẩu quản trị và cơ sở dữ liệu (mục 7).
-- [ ] Đo cú bấm gọi và Zalo trong Tag Manager (mục 8, đề xuất 1): quan trọng nhất cho Google Ads.
+- [ ] Sửa trình kích hoạt Zalo trong Tag Manager (mục 8, đề xuất 1): nút Zalo `0961599114` đang không được đo.
 - [ ] Sau khi lên hosting: chạy `spark anh:webp` một lần, bật LiteSpeed Cache, gửi lại sitemap.
 - [ ] Thử trên điện thoại thật: mọi kiểm tra di động tới giờ là giả lập.
 - [ ] Các mục nội dung ở mục 7 (link TikTok, mô tả trang, giá, hỏi đáp) và ảnh "Hết hàng" ở mục 8.
@@ -144,7 +144,7 @@ Hằng ngày:
 ## 7. Việc cần chủ trang quyết định
 
 - [ ] Đổi mật khẩu quản trị và cơ sở dữ liệu: mã nguồn cũ có mật khẩu mẫu yếu trong `app/Database/Seeds/Admin.php`, và file `env` ở thư mục gốc có một mật khẩu trông như thật.
-- [ ] Đo chuyển đổi Google Ads theo cú bấm gọi/Zalo: xem mục 8, việc quan trọng nhất cho quảng cáo.
+- [ ] Sửa phần đo cú bấm Zalo cho Google Ads: xem mục 8, đề xuất 1.
 - [ ] Link TikTok đang trỏ về trang chủ `tiktok.com`, cần link kênh thật.
 - [ ] Viết mô tả riêng cho: Sản phẩm, Dịch vụ, Tin tức, Liên hệ, 3 loại dịch vụ, và khóa `site_description` (trang chủ) trong Cài đặt. Khi chưa có, trang tự ghép mô tả từ tên các mục đang hiển thị.
 - [ ] Nhập giá cho sản phẩm bán lẻ: chỉ sản phẩm có giá mới có dữ liệu Product cho Google.
@@ -201,11 +201,11 @@ Lighthouse 13.9.1, giả lập điện thoại mạng 4G chậm, trên máy, m�
 
 Chưa làm vì cần chủ trang, IT hoặc người chạy quảng cáo quyết định.
 
-1. **Đo cú bấm gọi và Zalo trong Tag Manager.** Mã chuyển đổi hiện đặt ở trang dịch vụ không ghi được gì vì `gtag` chưa được nạp; nếu sau này nạp `gtag` thì mỗi lượt *xem* trang dịch vụ lại bị tính là một liên hệ. Cách làm, theo thứ tự:
-   - Trong Tag Manager, tạo thẻ Google Ads Conversion: ID `17975864228`, nhãn `_paGCOL60P8bEKTXx_tC`, cùng thẻ Conversion Linker cho mọi trang.
-   - Hai trình kích hoạt kiểu "Click - Just Links": Click URL bắt đầu bằng `tel:`, và Click URL khớp `zalo\.me|m\.me`.
-   - Thử bằng chế độ Preview, xong mới xóa đoạn mã trong `app/Views/services/show.php`.
-   - Kiểm tra trước trong Tag Manager xem đã có thẻ nào như vậy chưa, để không đếm hai lần.
+1. **Sửa một trình kích hoạt Zalo trong Tag Manager. Không tạo thêm thẻ.** Kiểm tra bản công khai số 5 của `GTM-W8N3QQH4` ngày 31/12/2026: thẻ Google Ads và GA4 cho cú bấm gọi và Zalo đã có sẵn, tạo thêm sẽ đếm hai lần.
+   - Nút Zalo `0961599114` trên web đang không được đo, vì trình kích hoạt theo dõi số `0971707114` không còn trên web. Vào Triggers, sửa bộ chọn CSS sang `0961599114` ở cả hai chỗ, thử bằng Preview rồi Submit. Bộ chọn đúng: `a[href*="zalo.me/0961599114"], a[href*="zalo.me/0961599114"] *`
+   - Tên sự kiện GA4 của nút này đang là `nut_zalo_0886322114`, nên đổi cho khớp số.
+   - Thẻ đo cú gọi bắt mọi link `tel:`. Web thật hiện không có link `tel:` ở trang chủ và Liên hệ; bản mới có, nên số cuộc gọi ghi nhận sẽ tăng sau khi đưa lên. Báo trước cho người chạy quảng cáo.
+   - Đoạn mã chuyển đổi trong `app/Views/services/show.php` không ghi gì vì `gtag` không có trên trang. Nên xóa: nếu sau này `gtag` được nạp, mỗi lượt xem trang dịch vụ sẽ bị tính là một liên hệ.
 2. **Bật LiteSpeed Cache cho khách chưa đăng nhập**, giữ khoảng 5 phút. Máy chủ thật đang chạy LiteSpeed nên không cần đổi hosting. Phải loại trừ `/admin`, và nên để IT bật.
 3. **Thay ảnh sản phẩm in chữ "Hết hàng"** nếu hàng đã về, hoặc xếp các sản phẩm đó xuống cuối. Tìm "bình" hiện ra toàn ảnh này trước.
 4. **Rà lại số thẻ trong Tag Manager.** Sau khi tối ưu, thẻ quảng cáo là phần nặng còn lại; bỏ thẻ không còn dùng thì nhanh hơn mà không mất số liệu.
