@@ -101,6 +101,8 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chưa đưa lên web th�
    Lệnh không đổi ảnh gốc và chạy lại bao nhiêu lần cũng được. Chưa chạy thì trang vẫn đúng, chỉ là còn dùng ảnh gốc nặng. Ảnh tải lên sau này tự có bản WebP. Muốn bỏ: xóa thư mục `public/uploads/_w`.
 9. Trong Google Search Console, gửi lại `https://pccc24.com/sitemap.xml`.
 
+**Đã đối chiếu 729 địa chỉ trong sitemap cũ** (trang và ảnh, dữ liệu 26/12/2026): không địa chỉ nào đang có nội dung mà bản mới làm mất. 91 địa chỉ đổi tên, trước đây báo lỗi hoặc trang trống, nay chuyển hướng về đúng trang. 229 địa chỉ của nội dung đã xóa từ trước trả mã 404; Google Search Console có thể báo các địa chỉ này, đó là bình thường.
+
 **Nếu phải ở lại PHP 8.1**, chạy lần lượt trên máy trước bước 4. Lệnh đầu báo 2 xung đột là đúng dự kiến:
 
 ```bash
