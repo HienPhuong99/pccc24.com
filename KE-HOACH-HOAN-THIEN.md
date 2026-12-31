@@ -149,7 +149,8 @@ Hằng ngày:
 - [ ] Đổi mật khẩu quản trị và cơ sở dữ liệu: mã nguồn cũ có mật khẩu mẫu yếu trong `app/Database/Seeds/Admin.php`, và file `env` ở thư mục gốc có một mật khẩu trông như thật.
 - [ ] Sửa phần đo cú bấm Zalo cho Google Ads: xem mục 8, đề xuất 1.
 - [ ] Link TikTok đang trỏ về trang chủ `tiktok.com`, cần link kênh thật.
-- [ ] Viết mô tả riêng cho: Sản phẩm, Dịch vụ, Tin tức, Liên hệ, 3 loại dịch vụ, và khóa `site_description` (trang chủ) trong Cài đặt. Khi chưa có, trang tự ghép mô tả từ tên các mục đang hiển thị.
+- [x] Mô tả riêng cho trang Sản phẩm và Tin tức (chủ trang duyệt 31/12/2026).
+- [ ] Viết mô tả riêng cho: Dịch vụ, Liên hệ, 3 loại dịch vụ, và khóa `site_description` (trang chủ) trong Cài đặt. Khi chưa có, trang tự ghép mô tả từ tên các mục đang hiển thị.
 - [ ] Nhập giá cho sản phẩm bán lẻ: chỉ sản phẩm có giá mới có dữ liệu Product cho Google.
 - [ ] Thêm phần hỏi đáp thật (giá nạp bình, thời gian thi công, hồ sơ nghiệm thu) ở trang dịch vụ: đây là phần giúp nhiều nhất cho AEO và GEO.
 - [ ] Mô tả ảnh (`alt`) còn thiếu trong nội dung trang Giới thiệu, sửa trong trình soạn thảo.

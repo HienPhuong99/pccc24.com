@@ -4,7 +4,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('seo') ?>
-<?= seoTags('Tin tức phòng cháy chữa cháy', '', null, 'website', [breadcrumbLd(['Tin tức' => url_to('articles.index')]), rowListLd('Tin tức', $articles, 'articles.show')], listText('Tin tức phòng cháy chữa cháy', $articles)) ?>
+<?= seoTags('Tin tức phòng cháy chữa cháy', 'Quy định PCCC, cách chọn, kiểm tra và sử dụng bình chữa cháy, kinh nghiệm thi công PCCC nhà xưởng từ Hoàng Quân Phát.', null, 'website', [breadcrumbLd(['Tin tức' => url_to('articles.index')]), rowListLd('Tin tức', $articles, 'articles.show')]) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>

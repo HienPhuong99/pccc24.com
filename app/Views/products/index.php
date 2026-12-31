@@ -4,7 +4,7 @@ Sản phẩm phòng cháy chữa cháy
 <?= $this->endSection() ?>
 
 <?= $this->section('seo') ?>
-<?= seoTags('Sản phẩm phòng cháy chữa cháy', '', null, 'website', [breadcrumbLd(['Sản phẩm' => url_to('products.index')]), productListLd('Sản phẩm', $products)], listText('Sản phẩm phòng cháy chữa cháy', $products)) ?>
+<?= seoTags('Sản phẩm phòng cháy chữa cháy', 'Bình chữa cháy, vòi, máy bơm, thiết bị báo cháy, đèn thoát hiểm và dụng cụ bảo hộ PCCC. Bán sỉ và lẻ tại Hoàng Quân Phát, gọi 0982765114.', null, 'website', [breadcrumbLd(['Sản phẩm' => url_to('products.index')]), productListLd('Sản phẩm', $products)]) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
