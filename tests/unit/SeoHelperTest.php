@@ -93,6 +93,15 @@ final class SeoHelperTest extends CIUnitTestCase
         }
     }
 
+    public function testBrokenPhoneLinksInContentAreRepaired(): void
+    {
+        $this->assertSame('<a class="x" href="tel:0982765114" rel="a">0982.765.114</a>', fixPhoneLinks('<a class="x" href="tel:%200982765114" rel="a">0982.765.114</a>'));
+        $this->assertSame('<a href="tel:0982765114" aria-label="Gọi 0982765114"><img src="g.png" alt=""></a>', fixPhoneLinks('<a href="tel: 0982765114"><img src="g.png" alt=""></a>'));
+        foreach (['<a href="tel:0982765114">Gọi</a>', '<a href="/x">tel: 098</a>', '<a href="tel:">Gọi</a>'] as $same) {
+            $this->assertSame($same, fixPhoneLinks($same));
+        }
+    }
+
     public function testContentImagesGetSizeWebpAndLazyLoading(): void
     {
         $dir = FCPATH . 'uploads/';

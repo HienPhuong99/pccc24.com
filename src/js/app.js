@@ -302,6 +302,13 @@ $( document ).ready(function(){
 		$(el).attr({ 'data-id': `anh-bai-${i}`, 'data-href': big }).lightbox({ target: `anh-bai-${i}` })
 	})
 
+	// Ảnh xem lớn mở được bằng bàn phím
+	$('.xem-lon, img.lightbox').attr({ tabindex: 0, role: 'button' }).each((_, el) => {
+		el.setAttribute('aria-label', `Xem ảnh lớn ${el.alt}`.trim());
+	}).on('keydown', (e) => {
+		if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(e.currentTarget).trigger('click'); }
+	})
+
 	// Cuộn tới đâu hiện tới đó: chỉ ẩn tạm phần nằm dưới màn hình lúc mở trang, nên không chậm nội dung đầu trang
 	if (!quiet) {
 		const reveal = new IntersectionObserver((entries) => entries.filter((e) => e.isIntersecting).forEach(({ target }, i) => {

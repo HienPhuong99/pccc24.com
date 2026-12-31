@@ -120,11 +120,24 @@ function linkOwnPhones(string $html, ?array $own = null): string
     }, $html) ?? $html;
 }
 
+/** Link gọi trong bài: bỏ dấu cách thừa trong số; link chỉ có ảnh thì thêm tên cho trình đọc màn hình */
+function fixPhoneLinks(string $html): string
+{
+    return preg_replace_callback('~<a\b([^>]*?)\shref\s*=\s*(["\'])\s*tel:([^"\']*)\2([^>]*)>(.*?)</a>~is', static function ($m) {
+        $number = preg_replace('/[^\d+]/', '', rawurldecode($m[3]));
+        if ($number === '') {
+            return $m[0];
+        }
+        $named = plain($m[5]) !== '' || stripos($m[1] . $m[4], 'aria-label') !== false;
+
+        return "<a{$m[1]} href=\"tel:{$number}\"" . ($named ? '' : ' aria-label="Gọi ' . $number . '"') . "{$m[4]}>{$m[5]}</a>";
+    }, $html) ?? $html;
+}
+
 /** Nội dung soạn trong trang quản trị: thêm cỡ ảnh, bản WebP và tải chậm; chữ và bố cục giữ nguyên. $first: ảnh đầu tiên nằm ngay đầu trang nên tải luôn */
 function contentHtml($html, bool $first = true): string
 {
-
-    $html = linkOwnPhones((string) $html);
+    $html = linkOwnPhones(fixPhoneLinks((string) $html));
 
     return (string) preg_replace_callback('#<img\b[^>]*>#i', static function ($m) use (&$first) {
         $tag   = $m[0];

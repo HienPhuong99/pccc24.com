@@ -223,6 +223,7 @@ Tất cả nằm trong `src/css/motion.css` và một đoạn cuối `src/js/app
 - [x] Chuyển trang mờ dần, thanh tiến độ đọc bài, đầu trang di động đổ bóng khi cuộn (trình duyệt cũ tự bỏ qua).
 - [x] Máy bật "giảm chuyển động" thì tắt hết, kể cả băng chuyền tự chạy.
 - [x] Ảnh trong bài viết, dịch vụ hiện dần khi cuộn; bấm vào để xem lớn, tiện đọc bảng và bản vẽ trên điện thoại.
+- [x] Link gọi trong bài có dấu cách thừa (`tel:%200982...`, 30 link) tự sửa khi hiển thị, nên bấm gọi và đo chuyển đổi đều đúng số. Ảnh xem lớn mở được bằng bàn phím.
 - [x] Đo lại sau khi thêm hiệu ứng: Trang chủ 98, Danh mục 100, Tin tức 99, Dịch vụ 99, Bài viết 142 và Dịch vụ 8 đều 100, bằng lúc trước. Xê dịch trang chủ trên di động (có từ trước) từ 0,051 còn 0.
 - [x] Rà soát độc lập và sửa 9 lỗi hiệu ứng. Đã thử Chromium, WebKit và Firefox.
 - [x] Bản xem thử tĩnh cho GitHub Pages ở nhánh `gh-pages`: https://hienphuong99.github.io/pccc24.com/ (không tìm kiếm, sắp xếp, quản trị; đã chặn lập chỉ mục và bỏ thẻ quảng cáo).
