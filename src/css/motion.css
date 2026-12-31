@@ -3,6 +3,7 @@
 
 /* Nút tiêu đề mục: màu loang ra từ chỗ con trỏ (app.js đặt vị trí cho <span>) */
 .btn-style { overflow: hidden; }
+.btn-style:has(:focus-visible) { outline: 2px solid #0369a1; outline-offset: 2px; }
 .btn-style .text { position: relative; z-index: 1; }
 .btn-style > span { position: absolute; width: 220%; aspect-ratio: 1; border-radius: 50%; background: #b91c1c; translate: -50% -50%; scale: 0; }
 .img-product-responsive.lightbox { cursor: zoom-in; }
@@ -47,6 +48,7 @@
     .itemProduct img, .anh-phong img, .home-support img, .img-product-responsive, .social svg, .zalo-live-fixed img, .out-circle { transition: scale .35s ease-out; }
     .main-menu li a, .dropdown-menu li a, .owl-nav button, .popular-label { transition: background-color .2s, color .2s; }
     .main-menu li a { border-radius: 3px; }
+    .footer-link li a { display: inline-block; }
     .dropdown-menu li a > span, .dropdown-menu li a > svg, .footer-link li a { transition: translate .2s ease-out; }
     .owl-theme .owl-dots .owl-dot span { transition: width .3s, background-color .3s; }
     .owl-theme .owl-dots .owl-dot.active span { width: 22px; }
@@ -55,6 +57,8 @@
 
     @media (hover: hover) {
         .itemProduct:hover { transform: translateY(-5px); }
+        /* Dải đệm giữ chuột trong thẻ khi thẻ nhấc lên, nếu không thẻ nhấp nháy ở mép dưới */
+        .itemProduct:hover::after { content: ""; position: absolute; inset: 100% 0 auto; height: 6px; }
         .itemProduct:hover img, .anh-phong:hover img, .home-support > *:hover img { scale: 1.07; }
         .img-product-responsive:hover, .out-circle:hover, .zalo-live-fixed a:hover img { scale: 1.05; }
         .social a:hover svg { scale: 1.15; }
@@ -63,11 +67,13 @@
         .itemProduct:hover .previewProduct { animation: phong-to .2s ease-out; }
     }
     /* Chạm: phản hồi ngay dưới ngón tay */
-    .itemProduct:active, .call-top:active, .show-menu:active, .out-circle:active, .zalo-live-fixed a:active { scale: .96; }
+    .itemProduct:active img { scale: .95; }
+    .call-top:active, .show-menu:active, .out-circle:active, .zalo-live-fixed a:active { scale: .96; }
 
     /* Menu và hộp mở ra */
+    /* Menu thả xuống chỉ mờ dần, không dời: dời thì hở khe với nhãn, chuột rơi vào khe là menu đóng */
     .has-dropdown:hover .dropdown-menu-hide, .has-dropdown:focus-within .dropdown-menu-hide,
-    .dropdown-submenu:hover > .dropdown-menu, .dropdown-submenu:focus-within > .dropdown-menu,
+    .dropdown-submenu:hover > .dropdown-menu, .dropdown-submenu:focus-within > .dropdown-menu { animation: hien-dan .2s; }
     .sort-box, .menu-ct-mobile, .menu-ct-mobile ul { animation: mo-xuong .2s ease-out; }
     .lightbox-box { animation: hien-dan .2s; }
     #lightboxImage { animation: phong-to .25s ease-out; }
@@ -76,7 +82,7 @@
     /* Menu di động trượt vào/ra, hộp xem nhanh phóng vào/ra */
     .menu-mobile, #preview-box { transition: opacity .2s, display .2s allow-discrete; }
     .menu-mobile > div:first-child { transition: translate .25s ease-out; }
-    #preview-box > div:first-child { transition: scale .2s ease-out; }
+    #preview-box > div:first-child { transition: scale .2s ease-out; transform-origin: 0 0; }
     .menu-mobile.hidden, #preview-box.hidden { opacity: 0; pointer-events: none; }
     .menu-mobile.hidden > div:first-child { translate: -100%; }
     #preview-box.hidden > div:first-child { scale: .92; }
@@ -91,11 +97,12 @@
 
     /* Đầu trang dính trên di động: đổ bóng dần khi cuộn. Bài viết: thanh tiến độ đọc */
     @supports (animation-timeline: scroll()) {
+        /* Viết rời từng thuộc tính: bản dựng xếp "animation" gộp ra sau và xóa mất animation-timeline */
         @keyframes do-bong { to { box-shadow: 0 2px 10px rgb(0 0 0 / 18%); } }
         @keyframes doc-bai { from { transform: scaleX(0); } }
         @media (max-width: 889px) {
-            .header { animation: do-bong linear both; animation-timeline: scroll(); animation-range: 0 90px; }
+            .header { animation-name: do-bong; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(); animation-range: 0 90px; }
         }
-        body:has(.content-body > h1)::before { content: ""; position: fixed; inset: 0 0 auto; height: 3px; z-index: 45; background: #f71616; transform-origin: left; animation: doc-bai linear; animation-timeline: scroll(); }
+        body:has(.content-body > h1)::before { content: ""; position: fixed; inset: 0 0 auto; height: 3px; z-index: 45; background: #f71616; transform-origin: left; animation-name: doc-bai; animation-timing-function: linear; animation-timeline: scroll(); }
     }
 }

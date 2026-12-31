@@ -300,7 +300,7 @@ $( document ).ready(function(){
 		const reveal = new IntersectionObserver((entries) => entries.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
 			$(target).css('--tre', `${Math.min(i, 5) * 0.07}s`).removeClass('cho-hien').addClass('da-hien');
 			reveal.unobserve(target);
-		}), { rootMargin: '0px 0px -40px' })
+		}))
 		$('.category-collection-slider, .home-support > a, .content-body .itemProduct, [data-hien]')
 			.filter((_, el) => el.getBoundingClientRect().top > innerHeight)
 			.addClass('cho-hien').each((_, el) => reveal.observe(el))

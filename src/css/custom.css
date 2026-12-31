@@ -52,12 +52,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* Hiện sẵn băng chuyền trước khi JS chạy (thư viện mặc định ẩn hẳn) */
 .owl-carousel:not(.owl-loaded) { display: flex; gap: 15px; overflow: hidden; }
-.owl-carousel:not(.owl-loaded) > * { flex: 0 0 calc(50% - 7.5px); min-width: 0; }
-#sliders:not(.owl-loaded) > * { flex-basis: 100%; }
-@media (min-width: 890px) {
-    .SLIDER-PRODUCT-CT:not(.owl-loaded) > * { flex-basis: calc(20% - 12px); }
-    #service-sliders:not(.owl-loaded) > * { flex-basis: calc(25% - 11.25px); }
-}
+/* Số cột chờ khớp số cột của băng chuyền trong app.js, nếu không trang giật khi JS chạy */
+.owl-carousel:not(.owl-loaded) > * { flex: 0 0 calc((100% - (var(--cot, 1) - 1) * 15px) / var(--cot, 1)); min-width: 0; }
+@media (min-width: 300px) { .SLIDER-PRODUCT-CT { --cot: 2; } }
+@media (min-width: 540px) { #service-sliders { --cot: 2; } }
+@media (min-width: 680px) { .SLIDER-PRODUCT-CT, #service-sliders { --cot: 3; } }
+@media (min-width: 890px) { .SLIDER-PRODUCT-CT, #service-sliders { --cot: 4; } }
+@media (min-width: 1000px) { .SLIDER-PRODUCT-CT { --cot: 5; } }
 
 /* Màn cảm ứng: chạm vào nhãn thì mở danh mục, không rời trang */
 @media (hover: none) { .has-dropdown > a { pointer-events: none; } }

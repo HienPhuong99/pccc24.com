@@ -21,8 +21,6 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chưa đưa lên web th�
 
 **Người viết mã có thể làm tiếp:**
 
-- [ ] Đo lại Lighthouse sau khi thêm hiệu ứng (mục 9), so với bảng ở mục 8.
-- [ ] Rà soát độc lập phần hiệu ứng, nhất là Firefox (mới thử Chromium và WebKit).
 - [ ] Trang chi tiết dịch vụ và bài viết: chưa có hiệu ứng cho ảnh trong bài.
 
 **Chạy lại dự án trên máy khác:** cần PHP 8.3 (`intl`, `mbstring`, `mysqli`, `gd` có WebP), MariaDB và một bản sao cơ sở dữ liệu. Chạy `composer install`, tự tạo `.env` (kho mã không chứa file này), rồi `php spark serve`. Sửa giao diện trong `src/` thì chạy `npm install` và `npx mix --production`. Ảnh trong `public/uploads/` cũng không nằm trong kho mã.
@@ -209,3 +207,6 @@ Tất cả nằm trong `src/css/motion.css` và một đoạn cuối `src/js/app
 - [x] Nút gọi trên di động rung nhẹ hai lần khi mở trang. Chạm vào thẻ hay nút có phản hồi ngay.
 - [x] Chuyển trang mờ dần, thanh tiến độ đọc bài, đầu trang di động đổ bóng khi cuộn (trình duyệt cũ tự bỏ qua).
 - [x] Máy bật "giảm chuyển động" thì tắt hết, kể cả băng chuyền tự chạy.
+- [x] Đo lại sau khi thêm hiệu ứng: Trang chủ 98, Danh mục 100, Tin tức 99, Dịch vụ 99, bằng lúc trước. Xê dịch trang chủ trên di động (có từ trước) từ 0,051 còn 0.
+- [x] Rà soát độc lập và sửa 9 lỗi hiệu ứng. Đã thử Chromium, WebKit và Firefox.
+- [x] Bản xem thử tĩnh cho GitHub Pages ở nhánh `gh-pages`: https://hienphuong99.github.io/pccc24.com/ (không tìm kiếm, sắp xếp, quản trị; đã chặn lập chỉ mục và bỏ thẻ quảng cáo).
