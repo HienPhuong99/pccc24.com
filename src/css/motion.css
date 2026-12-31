@@ -45,6 +45,7 @@
     /* Thẻ sản phẩm, ảnh tin, liên kết */
     .btn-style > span { transition: scale .45s ease-out; }
     .itemProduct { transition: transform .25s ease-out, box-shadow .25s ease-out; }
+    #service-sliders img { transition: transform .3s ease-out; }
     .itemProduct img, .anh-phong img, .home-support img, .img-product-responsive, .social svg, .zalo-live-fixed img, .out-circle { transition: scale .35s ease-out; }
     .main-menu li a, .dropdown-menu li a, .owl-nav button, .popular-label { transition: background-color .2s, color .2s; }
     .main-menu li a { border-radius: 3px; }
@@ -62,6 +63,7 @@
         .itemProduct:hover img, .anh-phong:hover img, .home-support > *:hover img { scale: 1.07; }
         .img-product-responsive:hover, .out-circle:hover, .zalo-live-fixed a:hover img { scale: 1.05; }
         .social a:hover svg { scale: 1.15; }
+        #service-sliders .owl-item:hover img { transform: scale(1.12) rotate(-6deg); }
         .dropdown-menu li:hover > a > span, .dropdown-menu li:hover > a > svg { translate: 4px; }
         .footer-link li a:hover { translate: 4px; }
         .itemProduct:hover .previewProduct { animation: phong-to .2s ease-out; }
@@ -69,6 +71,10 @@
     /* Chạm: phản hồi ngay dưới ngón tay */
     .itemProduct:active img { scale: .95; }
     .call-top:active, .show-menu:active, .out-circle:active, .zalo-live-fixed a:active { scale: .96; }
+
+    /* Nút xem nhanh nhấp nháy trong lúc chờ dữ liệu */
+    @keyframes cho-tai { 50% { opacity: .25; } }
+    .dang-tai svg { animation: cho-tai .7s ease-in-out infinite; }
 
     /* Menu và hộp mở ra */
     /* Menu thả xuống chỉ mờ dần, không dời: dời thì hở khe với nhãn, chuột rơi vào khe là menu đóng */

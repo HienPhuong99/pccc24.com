@@ -93,6 +93,7 @@ $( document ).ready(function(){
 	      nav:true, 
 	      autoplay:!quiet,
 	      smartSpeed:600,
+	      animateOut:quiet ? false : 'fadeOut', // banner mờ dần sang ảnh kế; vuốt tay vẫn trượt
 	      autoplayTimeout:5000,
 	      autoplayHoverPause:true,	      
 	    });	

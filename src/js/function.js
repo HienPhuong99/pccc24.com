@@ -498,7 +498,8 @@ window.makeArraySlider = (lists, perChunk) => {
 
 // Xem nhanh sản phẩm
 window.previewProduct = (id) => {
-  $.getJSON(`/v1/products/${id}`).done((product) => {
+  const $button = $(window.event?.currentTarget).addClass('dang-tai')
+  $.getJSON(`/v1/products/${id}`).always(() => $button.removeClass('dang-tai')).done((product) => {
     if(window.innerWidth <= 768){
       window.location.href = routePath('products.show', product);
       return;
