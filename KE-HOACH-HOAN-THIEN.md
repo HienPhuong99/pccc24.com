@@ -22,6 +22,7 @@ Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chưa đưa lên web th�
 **Người viết mã có thể làm tiếp:**
 
 - [ ] Chữ link `http://pccc24.com` ở chân trang nên đổi thành chữ mô tả (Lighthouse SEO đang 92 vì mục này). Chưa đổi vì yêu cầu giữ nguyên chữ hiển thị.
+- [ ] Nâng TinyMCE 5.10.9 trong quản trị lên bản 6 hoặc mới hơn, vì dòng 5 không còn nhận bản vá miễn phí. Chỉ quản trị viên đăng nhập mới dùng nên chưa gấp. Bản mới có thể lọc HTML khác đi, phải thử mở và lưu lại bài cũ trước khi đổi.
 
 **Chạy lại dự án trên máy khác:** cần PHP 8.3 (`intl`, `mbstring`, `mysqli`, `gd` có WebP), MariaDB và một bản sao cơ sở dữ liệu. Chạy `composer install`, tự tạo `.env` (kho mã không chứa file này), rồi `php spark serve`. Sửa giao diện trong `src/` thì chạy `npm install` và `npx mix --production`. Ảnh trong `public/uploads/` cũng không nằm trong kho mã.
 
