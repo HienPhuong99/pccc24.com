@@ -1,4 +1,4 @@
-<div class="main-widget">
+<div class="main-widget" role="complementary" aria-label="Hỗ trợ">
     <div class="def-content element unsee">
         <div class="def-header">
             Liên hệ với chúng tôi
@@ -65,7 +65,7 @@
 </div>
 
 
-<div class="zalo-live-fixed ">
+<div class="zalo-live-fixed" role="complementary" aria-label="Chat Zalo">
     <div class="gap-2 grid">
         <?php foreach (array_values(array_filter(getSupports(), static fn ($s) => $s->support_type === 'zalo')) as $index => $support): ?>
             <a href="<?= esc(supportLink($support)) ?>" title="Zalo" target="_blank" rel="noopener">
