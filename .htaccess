@@ -17,6 +17,8 @@ RewriteRule ^(nap-binh-chua-chay|dich-vu/nap-binh-chua-chay(/6)?|dich-vu/bao-tri
 RewriteRule ^(gioi-thieu/nha-thau-thi-cong-phong-chay/118|dich-vu/thi-cong-lap-dat)$ /dich-vu/thi-cong-lap-dat-he-thong-pccc [L,R=301]
 RewriteRule ^gioi-thieu$ /pages/gioi-thieu [L,R=301]
 RewriteRule ^contact$ /contacts [L,R=301]
+# Ảnh trong bài cũ còn ghi thư mục trước khi chuyển
+RewriteRule ^(?:img/uploads/upload|upload)/(.+)$ /uploads/upload/$1 [L,R=301]
 
 RewriteRule ^((?!public/).*)$ public/$1 [L,NC]
 
