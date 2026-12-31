@@ -1,9 +1,31 @@
 # Kế hoạch hoàn thiện PCCC24
 
 Lập ngày 26/12/2026 từ bản sao hosting `pccc24-20261226.zip`.
-Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chỉ có trên máy, chưa push).
+Nhánh làm việc: `hoan-thien/seo-bao-mat-giao-dien` (chưa đưa lên web thật).
 
 **Phạm vi đã chốt:** sửa lỗi giao diện nhưng giữ phong cách; chỉ sửa SEO kỹ thuật, không đổi chữ hiển thị; giữ CodeIgniter, được nâng phiên bản; commit từng phần.
+
+## 0. Còn lại, làm tiếp từ đây (cập nhật 31/12/2026)
+
+**Mã nguồn:** xong mục 1 đến 5, 8 và 9. Chưa có gì được đưa lên web thật.
+
+**Cần chủ trang hoặc IT:**
+
+- [ ] Xin quyền IT, rồi đưa lên hosting theo mục 6 (đủ 9 bước, đúng thứ tự).
+- [ ] Xóa `public/scan.php` trên máy chủ. Việc này làm ngay được, không cần chờ bản mới.
+- [ ] Đổi mật khẩu quản trị và cơ sở dữ liệu (mục 7).
+- [ ] Đo cú bấm gọi và Zalo trong Tag Manager (mục 8, đề xuất 1): quan trọng nhất cho Google Ads.
+- [ ] Sau khi lên hosting: chạy `spark anh:webp` một lần, bật LiteSpeed Cache, gửi lại sitemap.
+- [ ] Thử trên điện thoại thật: mọi kiểm tra di động tới giờ là giả lập.
+- [ ] Các mục nội dung ở mục 7 (link TikTok, mô tả trang, giá, hỏi đáp) và ảnh "Hết hàng" ở mục 8.
+
+**Người viết mã có thể làm tiếp:**
+
+- [ ] Đo lại Lighthouse sau khi thêm hiệu ứng (mục 9), so với bảng ở mục 8.
+- [ ] Rà soát độc lập phần hiệu ứng, nhất là Firefox (mới thử Chromium và WebKit).
+- [ ] Trang chi tiết dịch vụ và bài viết: chưa có hiệu ứng cho ảnh trong bài.
+
+**Chạy lại dự án trên máy khác:** cần PHP 8.3 (`intl`, `mbstring`, `mysqli`, `gd` có WebP), MariaDB và một bản sao cơ sở dữ liệu. Chạy `composer install`, tự tạo `.env` (kho mã không chứa file này), rồi `php spark serve`. Sửa giao diện trong `src/` thì chạy `npm install` và `npx mix --production`. Ảnh trong `public/uploads/` cũng không nằm trong kho mã.
 
 ## 1. Bảo mật
 
@@ -175,3 +197,15 @@ Chưa làm vì cần chủ trang, IT hoặc người chạy quảng cáo quyết
 3. **Thay ảnh sản phẩm in chữ "Hết hàng"** nếu hàng đã về, hoặc xếp các sản phẩm đó xuống cuối. Tìm "bình" hiện ra toàn ảnh này trước.
 4. **Rà lại số thẻ trong Tag Manager.** Sau khi tối ưu, thẻ quảng cáo là phần nặng còn lại; bỏ thẻ không còn dùng thì nhanh hơn mà không mất số liệu.
 5. **Viết mô tả ảnh (`alt`)** cho ảnh trong bài: giúp Google Hình ảnh, không ảnh hưởng tốc độ.
+
+## 9. Hiệu ứng (31/12/2026)
+
+Tất cả nằm trong `src/css/motion.css` và một đoạn cuối `src/js/app.js`, không thêm thư viện. Muốn bỏ hết: xóa dòng `@import './motion.css'` trong `src/css/app.css` và đoạn "Cuộn tới đâu hiện tới đó" trong `app.js`, rồi build lại.
+
+- [x] Cuộn tới đâu hiện tới đó, các thẻ hiện lần lượt. Chỉ áp dụng cho phần nằm dưới màn hình lúc mở trang, nên không làm chậm nội dung đầu trang; tắt JavaScript thì mọi thứ vẫn hiện.
+- [x] Thẻ sản phẩm nhấc lên, đổ bóng, ảnh phóng nhẹ; trước đây chỉ mờ đi.
+- [x] Nút tiêu đề mục loang màu từ con trỏ: mã JS có sẵn từ đầu nhưng thiếu CSS nên chưa bao giờ chạy.
+- [x] Menu di động trượt vào và ra, mũi tên xoay; menu thả xuống, hộp xem nhanh, ảnh phóng to, hộp sắp xếp mở ra êm.
+- [x] Nút gọi trên di động rung nhẹ hai lần khi mở trang. Chạm vào thẻ hay nút có phản hồi ngay.
+- [x] Chuyển trang mờ dần, thanh tiến độ đọc bài, đầu trang di động đổ bóng khi cuộn (trình duyệt cũ tự bỏ qua).
+- [x] Máy bật "giảm chuyển động" thì tắt hết, kể cả băng chuyền tự chạy.

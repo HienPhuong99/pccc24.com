@@ -1,0 +1,101 @@
+/* Hiệu ứng trang khách. Chỉ dùng opacity/transform nên không xô lệch trang.
+   Máy bật "giảm chuyển động" thì toàn bộ phần này tắt. */
+
+/* Nút tiêu đề mục: màu loang ra từ chỗ con trỏ (app.js đặt vị trí cho <span>) */
+.btn-style { overflow: hidden; }
+.btn-style .text { position: relative; z-index: 1; }
+.btn-style > span { position: absolute; width: 220%; aspect-ratio: 1; border-radius: 50%; background: #b91c1c; translate: -50% -50%; scale: 0; }
+.img-product-responsive.lightbox { cursor: zoom-in; }
+/* Chừa chỗ cho thẻ nhấc lên và bóng đổ trong băng chuyền, vị trí thẻ giữ nguyên */
+.SLIDER-PRODUCT-CT .owl-stage-outer { padding-block: 8px 20px; margin-block: -8px -20px; }
+
+@media (hover: hover) {
+    .btn-style:hover > span { scale: 1; }
+    .itemProduct:hover { box-shadow: 0 10px 22px -8px rgb(0 0 0 / 28%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .out-circle .main-icon svg { animation: none; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    /* Chuyển trang mờ dần (Chrome, Edge, Safari mới; trình duyệt khác bỏ qua) */
+    @view-transition { navigation: auto; }
+    ::view-transition-group(root) { animation-duration: .18s; }
+
+    @keyframes noi-len { from { opacity: 0; translate: 0 22px; } }
+    @keyframes mo-xuong { from { opacity: 0; translate: 0 10px; } }
+    @keyframes phong-to { from { opacity: 0; scale: .85; } }
+    @keyframes hien-dan { from { opacity: 0; } }
+    @keyframes ke-ngang { from { transform: scaleX(0); } }
+    @keyframes rung-chuong { 0%, 50%, 100% { rotate: 0deg; } 10%, 30% { rotate: -16deg; } 20%, 40% { rotate: 16deg; } }
+
+    /* Cuộn tới đâu hiện tới đó. app.js chỉ gắn .cho-hien cho phần đang nằm dưới màn hình */
+    .cho-hien { opacity: 0; }
+    .da-hien:not(.category-collection-slider) { animation: noi-len .5s ease-out backwards; animation-delay: var(--tre, 0s); }
+    .da-hien .border-tab:before { animation: ke-ngang .7s ease-out; transform-origin: left; }
+    .da-hien .popular-label { animation: noi-len .4s ease-out; }
+    .da-hien .owl-item { animation: noi-len .5s ease-out backwards; }
+    .da-hien .owl-item:nth-child(2) { animation-delay: .07s; }
+    .da-hien .owl-item:nth-child(3) { animation-delay: .14s; }
+    .da-hien .owl-item:nth-child(4) { animation-delay: .21s; }
+    .da-hien .owl-item:nth-child(n+5) { animation-delay: .28s; }
+
+    /* Thẻ sản phẩm, ảnh tin, liên kết */
+    .btn-style > span { transition: scale .45s ease-out; }
+    .itemProduct { transition: transform .25s ease-out, box-shadow .25s ease-out; }
+    .itemProduct img, .anh-phong img, .home-support img, .img-product-responsive, .social svg, .zalo-live-fixed img, .out-circle { transition: scale .35s ease-out; }
+    .main-menu li a, .dropdown-menu li a, .owl-nav button, .popular-label { transition: background-color .2s, color .2s; }
+    .main-menu li a { border-radius: 3px; }
+    .dropdown-menu li a > span, .dropdown-menu li a > svg, .footer-link li a { transition: translate .2s ease-out; }
+    .owl-theme .owl-dots .owl-dot span { transition: width .3s, background-color .3s; }
+    .owl-theme .owl-dots .owl-dot.active span { width: 22px; }
+    [aria-expanded] > svg, [aria-expanded] > .show-more-ct-mobile { transition: rotate .2s; }
+    .show-ct-child-mobile[aria-expanded="true"] > svg, #toggle-menu-ct-mobile[aria-expanded="true"] > .show-more-ct-mobile { rotate: 180deg; }
+
+    @media (hover: hover) {
+        .itemProduct:hover { transform: translateY(-5px); }
+        .itemProduct:hover img, .anh-phong:hover img, .home-support > *:hover img { scale: 1.07; }
+        .img-product-responsive:hover, .out-circle:hover, .zalo-live-fixed a:hover img { scale: 1.05; }
+        .social a:hover svg { scale: 1.15; }
+        .dropdown-menu li:hover > a > span, .dropdown-menu li:hover > a > svg { translate: 4px; }
+        .footer-link li a:hover { translate: 4px; }
+        .itemProduct:hover .previewProduct { animation: phong-to .2s ease-out; }
+    }
+    /* Chạm: phản hồi ngay dưới ngón tay */
+    .itemProduct:active, .call-top:active, .show-menu:active, .out-circle:active, .zalo-live-fixed a:active { scale: .96; }
+
+    /* Menu và hộp mở ra */
+    .has-dropdown:hover .dropdown-menu-hide, .has-dropdown:focus-within .dropdown-menu-hide,
+    .dropdown-submenu:hover > .dropdown-menu, .dropdown-submenu:focus-within > .dropdown-menu,
+    .sort-box, .menu-ct-mobile, .menu-ct-mobile ul { animation: mo-xuong .2s ease-out; }
+    .lightbox-box { animation: hien-dan .2s; }
+    #lightboxImage { animation: phong-to .25s ease-out; }
+    .def-content { transform-origin: calc(100% - 27px) calc(100% + 28px); }
+
+    /* Menu di động trượt vào/ra, hộp xem nhanh phóng vào/ra */
+    .menu-mobile, #preview-box { transition: opacity .2s, display .2s allow-discrete; }
+    .menu-mobile > div:first-child { transition: translate .25s ease-out; }
+    #preview-box > div:first-child { transition: scale .2s ease-out; }
+    .menu-mobile.hidden, #preview-box.hidden { opacity: 0; pointer-events: none; }
+    .menu-mobile.hidden > div:first-child { translate: -100%; }
+    #preview-box.hidden > div:first-child { scale: .92; }
+    @starting-style {
+        .menu-mobile:not(.hidden), #preview-box:not(.hidden) { opacity: 0; }
+        .menu-mobile:not(.hidden) > div:first-child { translate: -100%; }
+        #preview-box:not(.hidden) > div:first-child { scale: .92; }
+    }
+
+    /* Nút gọi trên di động rung nhẹ hai lần khi mở trang rồi thôi */
+    .call-top svg { animation: rung-chuong 1s ease-in-out 1.5s 2; }
+
+    /* Đầu trang dính trên di động: đổ bóng dần khi cuộn. Bài viết: thanh tiến độ đọc */
+    @supports (animation-timeline: scroll()) {
+        @keyframes do-bong { to { box-shadow: 0 2px 10px rgb(0 0 0 / 18%); } }
+        @keyframes doc-bai { from { transform: scaleX(0); } }
+        @media (max-width: 889px) {
+            .header { animation: do-bong linear both; animation-timeline: scroll(); animation-range: 0 90px; }
+        }
+        body:has(.content-body > h1)::before { content: ""; position: fixed; inset: 0 0 auto; height: 3px; z-index: 45; background: #f71616; transform-origin: left; animation: doc-bai linear; animation-timeline: scroll(); }
+    }
+}

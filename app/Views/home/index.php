@@ -161,8 +161,8 @@
     </div>
     <div class="grid md:grid-cols-4 xs-s:grid-cols-2 gap-6 mt-5">
         <?php foreach ($articles as $article) : ?>
-            <a href="<?= url_to('articles.show', $article->slug, $article->id) ?>" class="col-span-1 grid">
-                <div class="md:h-48 xs-s:h-32">
+            <a href="<?= url_to('articles.show', $article->slug, $article->id) ?>" class="col-span-1 grid anh-phong" data-hien>
+                <div class="md:h-48 xs-s:h-32 overflow-hidden">
                     <?php if ($article->image_url) : ?>
                         <img <?= imageAttrs($article->image_url, '(min-width: 768px) 25vw, 50vw') ?> loading="lazy" alt="<?= plainEsc($article->name) ?>" class="h-full w-full object-cover">
                     <?php endif ?>

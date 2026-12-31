@@ -132,9 +132,6 @@
   border-bottom: 2px solid #ebebeb !important;
 }
 @media (hover: hover) {
-  .itemProduct:hover {
-    @apply opacity-75;
-  }
   .itemProduct:hover .previewProduct,
   .itemProduct:focus-within .previewProduct {
     display: block;

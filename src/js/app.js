@@ -1,6 +1,7 @@
 import 'owl.carousel';
 import './function.js';
 $( document ).ready(function(){
+	const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	$(window).on('scroll', function () {
 		var scroll = $(window).scrollTop();
 		if (scroll < 245) {
@@ -90,7 +91,8 @@ $( document ).ready(function(){
 	      responsiveClass:true,     
 	      dots:true,
 	      nav:true, 
-	      autoplay:true,
+	      autoplay:!quiet,
+	      smartSpeed:600,
 	      autoplayTimeout:5000,
 	      autoplayHoverPause:true,	      
 	    });	
@@ -292,4 +294,15 @@ $( document ).ready(function(){
 		maps.unobserve(target);
 	}), { rootMargin: '300px' })
 	$('iframe[data-src]').each((_, el) => maps.observe(el))
+
+	// Cuộn tới đâu hiện tới đó: chỉ ẩn tạm phần nằm dưới màn hình lúc mở trang, nên không chậm nội dung đầu trang
+	if (!quiet) {
+		const reveal = new IntersectionObserver((entries) => entries.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
+			$(target).css('--tre', `${Math.min(i, 5) * 0.07}s`).removeClass('cho-hien').addClass('da-hien');
+			reveal.unobserve(target);
+		}), { rootMargin: '0px 0px -40px' })
+		$('.category-collection-slider, .home-support > a, .content-body .itemProduct, [data-hien]')
+			.filter((_, el) => el.getBoundingClientRect().top > innerHeight)
+			.addClass('cho-hien').each((_, el) => reveal.observe(el))
+	}
 })
