@@ -295,13 +295,20 @@ $( document ).ready(function(){
 	}), { rootMargin: '300px' })
 	$('iframe[data-src]').each((_, el) => maps.observe(el))
 
+	// Ảnh trong bài bấm vào xem lớn (bỏ qua ảnh nhỏ và ảnh đã là liên kết); dùng bản WebP lớn nhất
+	const articleImages = $('.content-body img').not('a img').filter((_, el) => el.getAttribute('width') >= 300)
+	articleImages.addClass('xem-lon').each((i, el) => {
+		const big = el.srcset ? el.srcset.split(', ').pop().split(' ')[0] : el.src;
+		$(el).attr({ 'data-id': `anh-bai-${i}`, 'data-href': big }).lightbox({ target: `anh-bai-${i}` })
+	})
+
 	// Cuộn tới đâu hiện tới đó: chỉ ẩn tạm phần nằm dưới màn hình lúc mở trang, nên không chậm nội dung đầu trang
 	if (!quiet) {
 		const reveal = new IntersectionObserver((entries) => entries.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
 			$(target).css('--tre', `${Math.min(i, 5) * 0.07}s`).removeClass('cho-hien').addClass('da-hien');
 			reveal.unobserve(target);
 		}))
-		$('.category-collection-slider, .home-support > a, .content-body .itemProduct, [data-hien]')
+		$('.category-collection-slider, .home-support > a, .content-body .itemProduct, [data-hien]').add(articleImages)
 			.filter((_, el) => el.getBoundingClientRect().top > innerHeight)
 			.addClass('cho-hien').each((_, el) => reveal.observe(el))
 	}

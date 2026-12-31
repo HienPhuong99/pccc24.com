@@ -6,7 +6,7 @@
 .btn-style:has(:focus-visible) { outline: 2px solid #0369a1; outline-offset: 2px; }
 .btn-style .text { position: relative; z-index: 1; }
 .btn-style > span { position: absolute; width: 220%; aspect-ratio: 1; border-radius: 50%; background: #b91c1c; translate: -50% -50%; scale: 0; }
-.img-product-responsive.lightbox { cursor: zoom-in; }
+.img-product-responsive.lightbox, .xem-lon { cursor: zoom-in; }
 /* Chừa chỗ cho thẻ nhấc lên và bóng đổ trong băng chuyền, vị trí thẻ giữ nguyên */
 .SLIDER-PRODUCT-CT .owl-stage-outer { padding-block: 8px 20px; margin-block: -8px -20px; }
 
