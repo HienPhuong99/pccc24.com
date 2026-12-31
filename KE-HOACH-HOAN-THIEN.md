@@ -152,6 +152,21 @@ Hằng ngày:
 - [ ] Mô tả ảnh (`alt`) còn thiếu trong nội dung trang Giới thiệu, sửa trong trình soạn thảo.
 - [ ] Màu chữ cam ở giá và chữ trắng trên nền đỏ chưa đạt độ tương phản khuyến nghị; giữ nguyên vì yêu cầu giữ phong cách.
 
+- [ ] Sửa 13 link hoặc ảnh hỏng trong nội dung (bảng dưới), vào quản trị sửa từng bài. Quét từ bản sao dữ liệu 26/12/2026, chỉ gồm link nội bộ.
+
+| Trang chứa | Link hoặc ảnh hỏng |
+|---|---|
+| Sản phẩm 402 | `/san-pham/bao-tay-cao-su/566`, `/tieu-chuan-va-luat-pccc/su-dung-bao-quan-binh-chua-chay-mot-cach-an-toan/56` |
+| Sản phẩm 479 | Địa chỉ `http://localhost:8080/...`, khách không mở được |
+| Sản phẩm 583 | `/upload/van-buom-tin-hieu-shinyi-wbsr.jpg` |
+| Sản phẩm 586 | `/upload/d500.jpg` |
+| Sản phẩm 588 | `/dich-vu/thay-the-bao-tri-sua-chua-binh-chua-chay/5`, ảnh `/img/uploads/upload/VanXaKhiARVXSHINYI.jpg` |
+| Sản phẩm 607 | `/tin-tuc/cung-cap-thiet-bi-phong-chay-chua-chay/72`, `/tin-tuc/lap-binh-chua-chay-tren-xe-o-to-dung-cach/99` |
+| Sản phẩm 683 | Ảnh `/img/uploads/upload/tu-hop-dung-thiet-bi-pccc-theo-yeu-cau.jpg` |
+| Tin tức 83 và 166 | `/san-pham/binh-bot-chua-chay-abc` |
+| Tin tức 134 | `/dich-vu/mua-binh-chua-chay-va-nap-binh-chua-chay-tai-lai-thieu/29` |
+| Tin tức 171 | Một ảnh có địa chỉ là đoạn văn, bắt đầu bằng "Nhà xưởng linh kiện điện tử..." |
+
 ## 8. Tốc độ, di động và quảng cáo (đo trên dữ liệu thật)
 
 ### Kết quả đo
@@ -208,6 +223,6 @@ Tất cả nằm trong `src/css/motion.css` và một đoạn cuối `src/js/app
 - [x] Chuyển trang mờ dần, thanh tiến độ đọc bài, đầu trang di động đổ bóng khi cuộn (trình duyệt cũ tự bỏ qua).
 - [x] Máy bật "giảm chuyển động" thì tắt hết, kể cả băng chuyền tự chạy.
 - [x] Ảnh trong bài viết, dịch vụ hiện dần khi cuộn; bấm vào để xem lớn, tiện đọc bảng và bản vẽ trên điện thoại.
-- [x] Đo lại sau khi thêm hiệu ứng: Trang chủ 98, Danh mục 100, Tin tức 99, Dịch vụ 99, bằng lúc trước. Xê dịch trang chủ trên di động (có từ trước) từ 0,051 còn 0.
+- [x] Đo lại sau khi thêm hiệu ứng: Trang chủ 98, Danh mục 100, Tin tức 99, Dịch vụ 99, Bài viết 142 và Dịch vụ 8 đều 100, bằng lúc trước. Xê dịch trang chủ trên di động (có từ trước) từ 0,051 còn 0.
 - [x] Rà soát độc lập và sửa 9 lỗi hiệu ứng. Đã thử Chromium, WebKit và Firefox.
 - [x] Bản xem thử tĩnh cho GitHub Pages ở nhánh `gh-pages`: https://hienphuong99.github.io/pccc24.com/ (không tìm kiếm, sắp xếp, quản trị; đã chặn lập chỉ mục và bỏ thẻ quảng cáo).
